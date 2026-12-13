@@ -1,7 +1,7 @@
 """프로젝트 전체 종합 문서(REPORT.md, 저장소 루트)를 만든다. 계획서, 세 구현, 종합판, 점검과 검증, 재현 절차를 한 문서에 모은다.
 
 사용 (프로젝트 루트에서):  gemini/.venv/bin/python final_synthesis/src/08_master_report.py
-입력: final_synthesis/results/*.csv (03_analyze.py, 03b_raw.py), final_synthesis/output/<init>/area_summary.csv, config/final_method.yaml
+입력: final_synthesis/results/*.csv (03_analyze.py, 03b_raw.py, 03c_acc.py), final_synthesis/output/<init>/area_summary.csv, config/final_method.yaml
 출력: REPORT.md, final_synthesis/charts/master_raw_vs_final.{json,png} (ztd-charts)
 수치는 모두 결과 표에서 읽는다. 문장 속 서술은 각 구현의 보고서와 계획서에서 옮겼다.
 """
@@ -33,6 +33,28 @@ dash = lambda s: s.replace("-", "–")
 def table(head, rows, align=None):
     align = align or ["---"] + ["---:"] * (len(head) - 1)
     return "\n".join(["| " + " | ".join(head) + " |", "| " + " | ".join(align) + " |"] + ["| " + " | ".join(map(str, r)) + " |" for r in rows]) + "\n"
+
+
+def ACC_NOTES(A):
+    """acc.csv에서 읽은 수치로 쓴 해설."""
+    g = lambda p, l, m: A.loc[(p, l, m)]
+    sig = lambda r: ("유의하게 높아짐" if r["diff_lo"] > 0 else "유의하게 낮아짐") if (r["diff_lo"] > 0 or r["diff_hi"] < 0) else "유의하지 않음"
+    d = lambda r: f"{r['diff']:+.3f} [{r['diff_lo']:+.3f}, {r['diff_hi']:+.3f}]"
+    tw, tm = g("t15m_week", "W03", "acc_spatial"), g("t15m_mon", "M01", "acc_spatial")
+    ttw, ttm = g("t15m_week", "W03", "acc_temporal"), g("t15m_mon", "M01", "acc_temporal")
+    hw, hm = g("t15m_week", "W03", "hit1090"), g("t15m_mon", "M01", "hit1090")
+    ps, pt, ph = g("prcp_week", "W03", "acc_spatial"), g("prcp_week", "W03", "acc_temporal"), g("prcp_week", "W03", "hit1090")
+    ms, mt, mh = g("prcp_mon", "M01", "acc_spatial"), g("prcp_mon", "M01", "acc_temporal"), g("prcp_mon", "M01", "hit1090")
+    return [
+        f"- **기온의 공간 ACC는 보정으로 유의하게 오른다**(W03 차이 {d(tw)}, M01 {d(tm)}). 원시의 격자별 계통 오차 패턴이 지워지기 때문이다. "
+        f"시간 ACC는 W03 {ttw['raw']:.2f}→{ttw['final']:.2f}, M01 {ttm['raw']:.2f}→{ttm['final']:.2f}로 오르지만 원시와의 차이는 W03 {sig(ttw)}, M01 {sig(ttm)}이다(구간이 넓다).",
+        f"- **기온의 10–90% 적중률**은 원시 W03 {hw['raw']:.2f}, M01 {hm['raw']:.2f}로 0.80보다 낮다(범위가 좁고 중심이 차갑다). 보정 후 {hw['final']:.2f}, {hm['final']:.2f}로 오른다. "
+        "주별은 보정 후에도 0.80에 못 미쳐 앙상블 범위가 좁다(과신).",
+        f"- **강수 주별은 ACC가 오르지 않는다.** W03 시간 ACC {pt['raw']:.2f}→{pt['final']:.2f}({sig(pt)}), 공간 ACC {ps['raw']:.2f}→{ps['final']:.2f}({sig(ps)}). "
+        f"승산 보정이 격자마다 다른 비율로 편차를 늘리거나 줄이기 때문으로 보인다. 적중률은 원시 {ph['raw']:.2f}(범위가 넓다)에서 혼합 후 {ph['final']:.2f}로 0.80에 맞는다.",
+        f"- **강수 월별은 ACC와 적중률이 함께 오른다**(M01 공간 ACC {ms['raw']:.2f}→{ms['final']:.2f}, 시간 ACC {mt['raw']:.2f}→{mt['final']:.2f}, 적중률 {mh['raw']:.2f}→{mh['final']:.2f}).",
+        "- 이 적중률은 멤버의 경험 분위수(선형 보간)로 센 값이고 달력 월 균형 평균이다. PIT로 세고 단순 평균한 6.4절의 '80% 구간 포함률'보다 약 0.02–0.04 낮게 나온다.",
+    ]
 
 
 # ------------------------------------------------------------------ ztd-charts: 원시 대 보정
@@ -244,6 +266,27 @@ add("- 3멤버 과거재현 구간(2022년 32회)은 원시와 보정 모두 기
 add("- 대시보드의 [원시 대 보정](final_synthesis/dashboard/index.html#raw) 구역에서 리드별 그림, 목표 시작월×리드 평균 오차, 신뢰도 곡선, 격자 RPSS 지도, 최근 발행분 지도를 원시와 보정으로 바꿔 볼 수 있다.\n")
 
 # ------------------------------------------------------------------ 8. 검증과 점검
+add("### 7.1 ACC와 10–90% 범위 적중률\n")
+add("앙상블 평균의 편차가 관측 편차와 얼마나 같이 움직이는지(ACC)와, 관측이 예측 분포의 10–90 백분위 범위에 드는 비율(적중률)을 원시와 보정으로 비교했다"
+    "([02c_acc.py](final_synthesis/src/02c_acc.py), [03c_acc.py](final_synthesis/src/03c_acc.py)).\n")
+add("- **편차**: 1991–2020 같은 달력 구간 ERA5 평균과의 차이. 예측과 관측에 같은 평년을 쓰므로 원시의 계통 오차와 온난화 추세도 ACC에 반영된다.")
+add("- **시간 ACC**: 격자마다 230회 발행분의 편차 시계열 상관(피어슨)을 구해 cos 위도 가중 영역 평균. **공간 ACC**: 발행분·리드마다 403격자 편차 패턴의 가중 상관을 구해 달력 월 균형 평균.")
+add("- **10–90% 적중률**: 관측이 10–90 백분위 범위(양끝 포함) 안에 든 비율. 알맞은 값은 0.80이고, 낮으면 범위가 좁아 과신, 높으면 넓다. 강수 주별 보정은 평년 혼합분포의 분위수, ACC는 혼합 전 M1 앙상블 평균이다.")
+add("- 구간은 다른 지표와 같은 발행 8회 블록 재표집 2,000회의 90% 구간이고, '보정 − 원시'는 같은 재표집에서 짝지어 구했다.\n")
+ACC = pd.read_csv(R / "acc.csv").set_index(["product", "leads", "metric"])
+f3 = lambda x: "–" if pd.isna(x) else f"{x:.3f}"
+c3 = lambda r, k: f"{f3(r[k])} [{f3(r[k + '_lo'])}, {f3(r[k + '_hi'])}]"
+rows = []
+for v, s in PRODUCTS:
+    p = f"{v}_{s}"
+    for l in (TOP[s], CORE[s]):
+        a_, b_, h_ = (ACC.loc[(p, l, m)] for m in ("acc_temporal", "acc_spatial", "hit1090"))
+        rows.append([f"{PNAME[(v, s)]} {dash(l)}", c3(a_, "raw"), c3(a_, "final"), c3(b_, "raw"), c3(b_, "final"), c3(h_, "raw"), c3(h_, "final")])
+add(table(["상품·리드", "시간 ACC 원시", "시간 ACC 보정", "공간 ACC 원시", "공간 ACC 보정", "10–90% 적중률 원시", "10–90% 적중률 보정"], rows))
+for line in ACC_NOTES(ACC):
+    add(line)
+add("")
+add("리드별 전체 값은 [final_synthesis/results/acc.csv](final_synthesis/results/acc.csv), 격자별 시간 ACC는 [acc_map.csv](final_synthesis/results/acc_map.csv)와 대시보드의 [ACC·적중률](final_synthesis/dashboard/index.html#acc) 구역에 있다.\n")
 add("## 8. 검증과 점검\n")
 add("### 8.1 자동 시험\n")
 add(table(["대상", "명령 (해당 폴더에서)", "결과", "주요 내용"], [
@@ -325,6 +368,8 @@ add("```sh\nPY=gemini/.venv/bin/python\nmkdir -p final_synthesis/work/archive\n"
     "$PY final_synthesis/src/02b_raw.py            # 원시 예측 채점 (약 10초)\n"
     "$PY final_synthesis/src/03_analyze.py         # 집계와 판정 (약 10분)\n"
     "$PY final_synthesis/src/03b_raw.py            # 원시 대 보정 비교 (약 15초)\n"
+    "$PY final_synthesis/src/02c_acc.py            # ACC·10–90% 적중률 격자 성분 (약 1분)\n"
+    "$PY final_synthesis/src/03c_acc.py            # ACC·적중률 집계 (약 1분)\n"
     "$PY final_synthesis/src/04_figures.py         # 그림\n"
     "$PY final_synthesis/src/05_final_product.py   # 최종 산출물 예시 (20260727)\n"
     "$PY final_synthesis/src/06_report.py          # final_synthesis/README.md\n"

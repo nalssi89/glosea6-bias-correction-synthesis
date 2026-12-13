@@ -346,6 +346,7 @@ add(table(["경로", "내용"], [
     ["`src/01_run_models.py` ~ `07_dashboard.py`", "모델 실행, 공통 채점, 집계·판정, 그림, 최종 산출물, 보고서, 대시보드"],
     ["[src/01b_cumulative.py](src/01b_cumulative.py)", "강수 주별 누적 학습 (Gemini 실험 C 경로). Gemini 가상환경으로 실행한다"],
     ["[src/02b_raw.py](src/02b_raw.py), [src/03b_raw.py](src/03b_raw.py)", "원시 예측(RAW)의 채점과 보정 예측과의 비교. Gemini P0의 보간 큐브를 읽는다"],
+    ["[src/02c_acc.py](src/02c_acc.py), [src/03c_acc.py](src/03c_acc.py)", "원시와 최종 설정의 ACC(시간·공간)와 10–90% 범위 적중률. results/acc.csv, acc_map.csv"],
     ["[src/product.py](src/product.py)", "최종 산출물의 구성, 영역 요약, 발행 전 검사"],
     ["[tests/](tests/)", "혼합 가중 검증, 결측 발행 차단, 발행 전 검사, 재표집 방식, 설정 읽기의 회귀 시험"],
     ["`results/cases/`", "묶음·상품별 발행분 점수 성분 (영역 all, south, north). `expc_prcp_week.csv.gz`는 실험 C 경로의 고정·누적 적합"],
@@ -365,6 +366,8 @@ add("```sh\n# 프로젝트 루트에서 실행한다. pandas, pyarrow, xarray, n
     "$PY final_synthesis/src/02b_raw.py            # 원시 예측 채점 (약 10초). gemini/data/interim/cubes를 읽는다\n"
     "$PY final_synthesis/src/03_analyze.py         # 집계와 판정 (약 10분). 설정 파일과 판정이 어긋나면 멈춘다\n"
     "$PY final_synthesis/src/03b_raw.py            # 원시 대 보정 비교 (약 15초)\n"
+    "$PY final_synthesis/src/02c_acc.py            # ACC·10–90% 적중률 격자 성분 (약 1분)\n"
+    "$PY final_synthesis/src/03c_acc.py            # ACC·적중률 집계 (약 1분)\n"
     "$PY final_synthesis/src/04_figures.py\n"
     "$PY final_synthesis/src/05_final_product.py   # 최종 산출물. 가중이나 검사에 문제가 있으면 종료 코드 1\n"
     "$PY final_synthesis/src/06_report.py\n"

@@ -1,7 +1,7 @@
 """대시보드(dashboard/index.html)를 결과 표와 격자 자료에서 만든다.
 
 사용 (프로젝트 루트에서):  python final_synthesis/src/07_dashboard.py
-입력: results/*.csv (raw_*.csv는 03b_raw.py), work/cells/*.npz, output/<init>/*.nc, dashboard/template.html, 해안선(gemini/data/geo, Natural Earth)
+입력: results/*.csv (raw_*.csv는 03b_raw.py, acc*.csv는 03c_acc.py), work/cells/*.npz, output/<init>/*.nc, dashboard/template.html, 해안선(gemini/data/geo, Natural Earth)
       최근 발행분의 원시 지도: gemini/data/interim/cubes/g1_<var>_<scale>_fcst.npy (Gemini P0 산출, 보간만 한 원시 멤버)
 출력: dashboard/index.html (자료와 그림을 모두 담은 한 파일), dashboard/specs/*.json, dashboard/charts/*.svg (ztd-charts)
 """
@@ -48,6 +48,11 @@ D["raw"] = records(RV, [c for c in RV.columns], 5)
 D["rawreg"] = records(pd.read_csv(R / "raw_regions.csv").fillna(""), ["product", "leads", "region", "raw_crpss_r0", "final_crpss_r0", "final_note"])
 D["rawregime"] = records(pd.read_csv(R / "raw_regimes.csv"), ["product", "regime", "n", "raw", "raw_lo", "raw_hi", "final", "final_lo", "final_hi"])
 D["rawbias"] = records(pd.read_csv(R / "raw_bias_month.csv"), ["product", "lead", "month", "raw_bias", "final_bias", "n"], 3)
+# ACC와 10–90% 적중률 (03c_acc.py)
+AC = pd.read_csv(R / "acc.csv"); D["acc"] = records(AC, list(AC.columns), 4)
+AM = pd.read_csv(R / "acc_map.csv")
+D["accmap"] = {p_: {f: AM[(AM["product"] == p_) & (AM["lead"] == TOP[p_.split("_")[1]]) & (AM["forecast"] == f)].sort_values("cell")["acc"].round(3).tolist()
+                    for f in ("raw", "final")} for p_ in D["products"]}
 D["diag"] += records(pd.read_csv(R / "raw_diagnostics.csv"), ["product", "forecast", "leads", "slope_bn", "slope_an", "cov80", "spread_err", "bias"])
 A = pd.read_csv(R / "agreement.csv")
 D["agree"] = [{"product": p_, **{k: float(A[(A["product"] == p_) & A["check"].str.contains(key)]["max_abs_diff"].max())

@@ -93,7 +93,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   <h1>GloSea6 한반도 편의보정 종합 검증</h1>
   <p id="hsub"></p>
   <nav aria-label="구역">
-    <a href="#terms">용어</a><a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a>
+    <a href="#terms">용어</a><a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#acc">ACC·적중률</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a>
     <a href="#reliability">확률 신뢰도</a><a href="#space">공간·계절·구간</a><a href="#mix">평년 혼합</a><a href="#forecast">최근 발행분</a><a href="#limits">한계</a>
   </nav>
 </header>
@@ -144,6 +144,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
     <div class="panel"><h3>영역별 CRPSS (고정 기후값, 점추정)</h3><div class="tw" id="rawregtable"></div></div>
   </div>
   <details><summary>원시·보정 검증표 전체 (리드·묶음별)</summary><div class="tw" id="rawtable"></div></details>
+</section>
+
+<section id="acc">
+  <h2>ACC와 10–90% 범위 적중률</h2>
+  <p class="lead"><b>ACC</b>는 앙상블 평균 편차와 관측 편차의 상관이다(편차 = 1991–2020 같은 달력 구간 ERA5 평균과의 차이, 1이 완벽). <b>시간 ACC</b>는 격자마다 230회 발행분 시계열의 상관을 구해 영역 평균한 값, <b>공간 ACC</b>는 발행분마다 403격자 패턴의 상관을 구해 평균한 값이다. <b>10–90% 적중률</b>은 관측이 예측 분포의 10–90 백분위 범위에 든 비율이고 알맞은 값은 0.80이다(낮으면 범위가 좁아 과신, 높으면 넓음). 점은 추정값, 세로선은 90% 구간이다.</p>
+  <div class="ctl"><span>지표</span><div class="seg" data-key="am"><button data-v="acc_temporal">시간 ACC</button><button data-v="acc_spatial">공간 ACC</button><button data-v="hit1090">10–90% 적중률</button></div></div>
+  <div class="legend"><span><i class="dm" style="background:var(--raw)"></i>원시 GloSea6</span><span><i class="sq" style="background:var(--fin)"></i>보정 (최종 설정)</span><span><i class="band" style="background:var(--band2)"></i>최우선 리드</span><span><i class="band" style="background:var(--band)"></i>핵심 리드</span></div>
+  <div class="grid g2" id="accgrid"></div>
+  <p class="take" id="acctake"></p>
+  <h3>격자별 시간 ACC (최우선 리드)</h3>
+  <div class="ctl"><span>예측</span><div class="seg" data-key="af"><button data-v="final">보정 (최종 설정)</button><button data-v="raw">원시 (RAW)</button></div></div>
+  <p class="lead">격자마다 230회 발행분의 편차 시계열 상관이다. 파랑일수록 높다. 관측과 예측에 같은 평년을 쓰므로 온난화 추세와 원시의 달별 계통 오차도 상관에 반영된다.</p>
+  <div class="grid gmap" id="accmapgrid"></div>
+  <details><summary>ACC·적중률 표 전체</summary><div class="tw" id="acctable"></div></details>
 </section>
 
 <section id="skill">
@@ -285,19 +299,19 @@ const dq=(d,p,l)=>D.decisions.find(r=>r.decision===d&&r.product===p&&r.leads===l
 const dash=s=>s.replace('-','–');
 function ticks(a,b,n){const st=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(st))),f=st/p,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(10));o.step=s;return o}
 const tf=(v,st)=>(v<0?'−':'')+Math.abs(v).toFixed(st>=1?0:st>=0.1?1:2);
-const state={dl:'core',cp:'t15m_week',cl:'top',rf:'final',rl:'top',gl:'top',fp:'t15m_week',fl:'W03',fr:'all',rm:'crpss',rr:'r0',rb:'raw',sm:'final',fm:'final'};
+const state={dl:'core',cp:'t15m_week',cl:'top',rf:'final',rl:'top',gl:'top',fp:'t15m_week',fl:'W03',fr:'all',rm:'crpss',rr:'r0',am:'acc_temporal',af:'final',rb:'raw',sm:'final',fm:'final'};
 const charts=[]; function reg(fn){charts.push(fn)}
 
 /* ---------- 구간 그림 (범주 x, 세로 구간) */
 function intervalChart(el,c){
   const W=Math.max(260,el.clientWidth),Hh=c.h||250,m={l:42,r:8,t:10,b:24};el.innerHTML='';
   const s=S('svg',{width:W,height:Hh,viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':c.label},el);
-  let lo=0,hi=0;c.series.forEach(z=>c.cats.forEach(k=>{const p=z.pts[k];if(p){lo=Math.min(lo,p.lo);hi=Math.max(hi,p.hi)}}));
+  let lo=c.ref??0,hi=c.ref??0;c.series.forEach(z=>c.cats.forEach(k=>{const p=z.pts[k];if(p){lo=Math.min(lo,p.lo);hi=Math.max(hi,p.hi)}}));
   const pad=(hi-lo)*.07;lo-=pad;hi+=pad;const tk=ticks(lo,hi,5),bw=(W-m.l-m.r)/c.cats.length;
   const y=v=>m.t+(hi-v)/(hi-lo)*(Hh-m.t-m.b),x=i=>m.l+bw*(i+.5);
   c.cats.forEach((k,i)=>{const b=c.band(k);if(b)S('rect',{x:m.l+bw*i,y:m.t,width:bw,height:Hh-m.t-m.b,fill:b===2?C.band2:C.band},s)});
   tk.forEach(v=>{S('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:Math.abs(v)<1e-9?C.axis:C.grid,'stroke-width':1},s);S('text',{x:m.l-6,y:y(v),dy:'.35em','text-anchor':'end','font-size':10.5,fill:C.ink2},s,tf(v,tk.step))});
-  S('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:C.ink,'stroke-width':1},s);
+  {const r0=c.ref??0;S('line',{x1:m.l,x2:W-m.r,y1:y(r0),y2:y(r0),stroke:C.ink,'stroke-width':1,'stroke-dasharray':c.ref!=null?'5 3':null},s)}
   c.cats.forEach((k,i)=>S('text',{x:x(i),y:Hh-7,'text-anchor':'middle','font-size':11,fill:c.band(k)===2?C.ink:C.ink2,'font-weight':c.band(k)===2?700:400},s,k));
   const n=c.series.length,gap=Math.min(15,bw/(n+.6));
   c.series.forEach((z,j)=>c.cats.forEach((k,i)=>{const p=z.pts[k];if(!p)return;const cx=x(i)+(j-(n-1)/2)*gap;
@@ -441,6 +455,25 @@ D.products.forEach(p=>{const ref=vr(p)==='t15m'?'r1':'r0',r=sk(p,fin(p),TOP(p)),
  <li><b>M1만 쓰면 강수 주별 W03–W06은 기후값보다 나쁘다</b>(${ci(pc,'crpss_r0')}). 평년과 섞으면 묶음은 기후값과 구별되지 않는다(${ci(pm,'crpss_r0')}).${neg.length?` 다만 ${neg.join('·')}은 혼합 후에도 ${neg.map(l=>ci(sk('prcp_week',D.mixname,l),'crpss_r0')).join(', ')}로 조금 나쁘다.`:''}</li>
  <li><b>누적 학습은 조건을 통과했지만 보류했다.</b> 실제 누적 적합의 CRPS는 W03–W06에서 고정 적합보다 낮다(${pct(cu,2)}). Holm 보정 p는 ${pv(cu.p_holm)}이고, 평년 혼합 뒤 고정 적합과의 차이는 ${pct(cam,3)}다.</li>
  <li><b>사후 분석이다.</b> 같은 230회가 이미 여러 번 비교에 쓰였다. 새 발행분으로 다시 확인해야 한다.</li>`}
+
+/* ---------- ACC와 적중률 */
+{const ac=(p,l,m)=>D.acc.find(r=>r.product===p&&r.leads===l&&r.metric===m),MN={acc_temporal:'시간 ACC',acc_spatial:'공간 ACC',hit1090:'10–90% 적중률'},f3=v=>v==null?'–':v.toFixed(3),
+  c3=(r,k)=>`${f3(r[k])} [${f3(r[k+'_lo'])}, ${f3(r[k+'_hi'])}]`;
+ D.products.forEach(p=>{const pn=H('div','panel',$('accgrid')),h=H('h3','',pn),el=H('div','plot',pn);const cats=D.leads[sc(p)],core={week:['W03','W04','W05','W06'],mon:['M01','M02','M03']}[sc(p)];
+  reg(()=>{const m=state.am;h.innerHTML=`${D.pname[p]} <span style="font-weight:400;color:var(--ink2)">· ${MN[m]}</span>`;
+   const mk=(f,nm)=>Object.fromEntries(cats.map(l=>{const r=ac(p,l,m);return [l,{v:r[f],lo:r[f+'_lo'],hi:r[f+'_hi'],tip:`<b>${l} · ${nm}</b><br>${MN[m]} ${c3(r,f)}<br>보정 − 원시 ${sg(r.diff)} [${sg(r.diff_lo)}, ${sg(r.diff_hi)}]`}]}));
+   intervalChart(el,{cats,series:[{color:C2.raw,shape:'dm',pts:mk('raw','원시')},{color:C2.fin,shape:'sq',pts:mk('final','보정')}],ref:m==='hit1090'?0.8:null,label:`${D.pname[p]} ${MN[m]}`,band:l=>l===TOP(p)?2:core.includes(l)?1:0})})});
+ const tw=ac('t15m_week','W03','acc_temporal'),tm=ac('t15m_mon','M01','acc_temporal'),pw=ac('prcp_week','W03','acc_temporal'),pm=ac('prcp_mon','M01','acc_temporal'),
+  hw=ac('t15m_week','W03','hit1090'),hm=ac('t15m_mon','M01','hit1090'),hpw=ac('prcp_week','W03','hit1090'),hpm=ac('prcp_mon','M01','hit1090');
+ $('acctake').textContent=`시간 ACC(W03·M01)는 기온 주별 ${f3(tw.raw)}→${f3(tw.final)}, 기온 월별 ${f3(tm.raw)}→${f3(tm.final)}, 강수 주별 ${f3(pw.raw)}→${f3(pw.final)}, 강수 월별 ${f3(pm.raw)}→${f3(pm.final)}(원시→보정)이다. 10–90% 적중률은 기온 주별 ${f3(hw.raw)}→${f3(hw.final)}, 기온 월별 ${f3(hm.raw)}→${f3(hm.final)}, 강수 주별 ${f3(hpw.raw)}→${f3(hpw.final)}, 강수 월별 ${f3(hpm.raw)}→${f3(hpm.final)}이고 알맞은 값은 0.80이다`;
+ D.products.forEach(p=>{const pn=H('div','panel',$('accmapgrid')),h=H('h3','',pn),el=H('div','plot',pn);cbar(pn,v=>div(v,.8,true),-.8,.8,['−0.8','0','+0.8']);const cap=H('div','mapcap',pn);
+  reg(()=>{const raw=state.af==='raw',vals=D.accmap[p][raw?'raw':'final'],nm=raw?'원시':'보정';h.textContent=`${D.pname[p]} ${TOP(p)} · ${nm}`;
+   mapChart(el,vals,v=>div(v,.8,true),(v,la,lo)=>`<b>${D.pname[p]} ${TOP(p)} · ${nm}</b><br>${ll(la,lo)}<br>시간 ACC ${sg(v)}`);
+   const a=vals.slice().sort((x,y)=>x-y);cap.textContent=`격자 범위 ${sg(a[0],2)} ~ ${sg(a[a.length-1],2)}, 중앙값 ${sg(a[a.length>>1],2)}, 양의 상관 격자 ${Math.round(100*a.filter(x=>x>0).length/a.length)}%`})});
+ let h='';D.products.forEach(p=>{h+=`<table><tr><th>${D.pname[p]}</th><th>지표</th><th>원시</th><th>보정</th><th>보정 − 원시</th></tr>`;
+  [TOP(p),CORE(p),...D.leads[sc(p)].filter(l=>l!==TOP(p))].forEach(l=>['acc_temporal','acc_spatial','hit1090'].forEach((m,i)=>{const r=ac(p,l,m);
+   h+=`<tr${l===TOP(p)?' class="top"':''}><td>${i?'':dash(l)}</td><td>${MN[m]}</td><td>${c3(r,'raw')}</td><td>${c3(r,'final')}</td><td>${sg(r.diff)} [${sg(r.diff_lo)}, ${sg(r.diff_hi)}]</td></tr>`}));h+='</table><br>'});
+ $('acctable').innerHTML=h}
 
 /* ---------- 리드별 숙련도 */
 D.products.forEach(p=>{const pn=H('div','panel',$('skillgrid'));H('h3','',pn,`${D.pname[p]} <span style="font-weight:400;color:var(--ink2)">· 최종: ${fin(p)}, 학습 ${D.train[p]}</span>`);const el=H('div','plot',pn);
