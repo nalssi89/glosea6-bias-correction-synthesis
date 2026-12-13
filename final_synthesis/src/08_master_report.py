@@ -66,14 +66,26 @@ add("- **평가 리드**: 1개월 전망은 W03–W06, 3개월 전망은 M01–M
 add("- **방법**: 같은 계획서(v4.6)를 Claude, Gemini, GPT가 독립 구현했다. 세 구현 모두 M0–M10 기법을 실험 A(과거재현 교차검증)로 거르고 실험 B(독립 실예측)로 확인했다. "
     "결과는 세 구현 모두 **평균편차 보정 M1**이었다. 종합판은 세 구현의 보정 멤버를 한 채점기로 다시 채점해 설정 차이를 판정했다.")
 add("- **최종 설정**: 네 상품 모두 M1, 인접 발행분 창 k=0, 고정 적합. 학습은 30년 과거재현이 있으면 주별 30년, 월별 24년. 강수 주별만 확률을 평년 확률과 섞는다(가중은 발행 시점의 과거 성적으로 결정).\n")
+add("**용어와 기준값** (원시 예측은 기준값이 아니다. 원시와 보정은 둘 다 평가 대상이고, 같은 기준값과 비교한다)\n")
+add(table(["용어", "뜻"], [
+    ["원시 (RAW, M0)", "GloSea6 실예측 멤버를 ERA5 0.25° 403격자로 쌍선형 보간하고 단위만 바꾼 예측. 보정하기 전의 모델 값이다."],
+    ["M1 (평균편차 보정)", "격자·리드마다 같은 발행일의 과거재현(1993–2016 24년, 또는 1993–2022 30년)에서 '관측 평균'과 '모델 평균'의 차이를 구해 실예측 멤버 전체에 적용한다. "
+     "기온은 차이를 더하고(멤버 + 관측 평균 − 과거재현 평균), 강수는 비를 곱한다(멤버 × 관측 평균 ÷ 과거재현 평균). 멤버 간 퍼짐은 바꾸지 않는다."],
+    ["k=0, 고정 적합", "k는 함께 묶는 인접 발행일 수다. k=0은 그 발행일의 과거재현만 쓴다. 고정 적합은 과거재현만으로 학습하고 지난 실예측을 학습에 쌓지 않는다는 뜻이다(쌓는 방식이 누적 학습)."],
+    ["고정 기후값 (R0)", "1991–2020년 ERA5에서 목표 기간과 같은 달력 구간의 값 30개를 앙상블처럼 쓴 예측. '평년값만 알려 주는 예보'이고 기온·강수 공통 기준이다."],
+    ["추세 기후값 (R1)", "R0의 30개 값을 발행 시점까지의 관측으로 구한 한반도 육상 평균 기온의 선형 추세(℃/년)만큼 현재로 옮긴 예측. 기온에만 쓴다. "
+     "온난화만 반영해도 얻는 점수라서 R0보다 이기기 어려운 기준이다."],
+    ["CRPS, CRPSS", "CRPS는 예측 분포와 관측의 차이다(℃ 또는 mm, 작을수록 좋다). CRPSS = 1 − CRPS(예측) ÷ CRPS(기준). 0이면 기준과 같고, 양수면 기준보다 좋고, 1이면 완벽하다."],
+    ["RPSS", "삼분위(낮음·비슷·높음, 1991–2020 경계) 확률을 RPS로 채점한 숙련도. 기준은 고정 기후값의 확률(약 1/3씩)이다."],
+    ["[ , ] 90% 구간", "발행분 블록 재표집 2,000회의 90% 구간. 아래쪽 값이 0보다 크면 기준보다 유의하게 좋다."],
+], ["---", "---"]))
 rows = []
 for v, s in PRODUCTS:
-    p = f"{v}_{s}"; r = S.loc[(p, fin(p), TOP[s])]; rv = RV.loc[(p, TOP[s])]
-    ref = "crpss_r1" if v == "t15m" else "crpss_r0"
-    rows.append([f"{PNAME[(v, s)]} {TOP[s]}", f"{fin(p)}, {SEL[p]['years']}년", ci(rv, "raw_crpss_r0"), ci(r, "crpss_r0"), ci(r, "crpss_r1") if v == "t15m" else "–", ci(r, "rpss_r0"),
-                 f"{rv['change_pct']:+.1f}%"])
-add("**최우선 리드의 성적** (CRPSS·RPSS와 90% 구간. 0보다 크면 기준보다 좋다. 원시 = GloSea6를 보간만 한 예측)\n")
-add(table(["상품·리드", "최종 설정", "원시 CRPSS (고정 기후값)", "보정 CRPSS (고정 기후값)", "보정 CRPSS (추세 기후값)", "보정 RPSS", "CRPS 변화 (보정/원시)"], rows))
+    p = f"{v}_{s}"; rv = RV.loc[(p, TOP[s])]; t = v == "t15m"
+    rows.append([f"{PNAME[(v, s)]} {TOP[s]}", f"{fin(p)}, {SEL[p]['years']}년", ci(rv, "raw_crpss_r0"), ci(rv, "final_crpss_r0"),
+                 ci(rv, "raw_crpss_r1") if t else "–", ci(rv, "final_crpss_r1") if t else "–", ci(rv, "raw_rpss"), ci(rv, "final_rpss"), f"{rv['change_pct']:+.1f}%"])
+add("**최우선 리드의 성적** (원시 GloSea6와 보정 예측을 같은 기준값으로 채점. 0보다 크면 기준보다 좋다)\n")
+add(table(["상품·리드", "최종 설정", "원시 CRPSS (R0)", "보정 CRPSS (R0)", "원시 CRPSS (R1)", "보정 CRPSS (R1)", "원시 RPSS", "보정 RPSS", "CRPS 변화 (보정/원시)"], rows))
 add("![원시와 보정 예측의 CRPSS](final_synthesis/charts/master_raw_vs_final.png)\n")
 add("- **기온**은 보정 후 W03과 M01에서 온난화 추세까지 반영한 기후값보다도 유의하게 좋다. 원시 GloSea6는 0.75–0.94 ℃ 차갑고(W03 이후와 월별 리드) 기후값보다 나쁘다.")
 add("- **강수**는 보정 후 기후값 수준이다. 원시보다는 유의하게 좋아지지만(주별 −3~−4%, 월별 −12~−14%) 기후값을 넘는 예측력은 W01–W02에 한정된다.")
@@ -180,12 +192,17 @@ add("- **평년 혼합(강수 주별)**: 규칙 통과, 채택. 가중은 발행
 add("- **누적 학습(강수 주별)**: Gemini 운영 명령이 옵션을 읽지 않아 실험 C 경로로 따로 계산했다. 규칙은 통과하지만 효과가 작고(Holm p 0.231), 평년 혼합 뒤에는 고정 적합과의 차이가 0을 포함하며, 어느 구현의 운영 명령도 지원하지 않아 보류했다. 사유는 [config/final_method.yaml](final_synthesis/config/final_method.yaml)의 `rule_exceptions`에 있다.")
 add("- **30년 학습**: 30년 과거재현이 있는 12회로 판정했다. 월별 기온(+3.8%)과 월별 강수(+1.9%)는 유의하게 나빠져 24년을 유지하고, 주별은 30년을 쓴다.\n")
 add("### 6.3 최종 설정의 리드별 숙련도\n")
+add("원시 GloSea6와 보정 예측을 리드마다 나란히 적었다. R0 = 고정 기후값(1991–2020), R1 = 추세 기후값(기온만). 용어는 1절의 표를 본다.\n")
 for v, s in PRODUCTS:
     p = f"{v}_{s}"; f = fin(p)
     order = [TOP[s], CORE[s]] + [l for l in LEADS[s] if l != TOP[s]]
-    head = ["리드", "CRPSS 고정 기후값", "CRPSS 추세 기후값" if v == "t15m" else "M1만 썼을 때 CRPSS", "RPSS"]
-    rows = [[f"**{dash(l)}**" if l in (TOP[s], CORE[s]) else l, ci(S.loc[(p, f, l)], "crpss_r0"),
-             ci(S.loc[(p, f, l)], "crpss_r1") if v == "t15m" else ci(S.loc[(p, "M1", l)], "crpss_r0"), ci(S.loc[(p, f, l)], "rpss_r0")] for l in order]
+    t = v == "t15m"; rk = lambda l: l.replace("–", "-")
+    head = ["리드", "원시 CRPSS (R0)", "보정 CRPSS (R0)"] + (["원시 CRPSS (R1)", "보정 CRPSS (R1)"] if t else ["M1만 썼을 때 CRPSS (R0)"]) + ["원시 RPSS", "보정 RPSS"]
+    rows = []
+    for l in order:
+        r, rv = S.loc[(p, f, l)], RV.loc[(p, rk(l))]
+        rows.append([f"**{dash(l)}**" if l in (TOP[s], CORE[s]) else l, ci(rv, "raw_crpss_r0"), ci(r, "crpss_r0")]
+                    + ([ci(rv, "raw_crpss_r1"), ci(r, "crpss_r1")] if t else [ci(S.loc[(p, "M1", l)], "crpss_r0")]) + [ci(rv, "raw_rpss"), ci(r, "rpss_r0")])
     add(f"**{PNAME[(v, s)]}** ({f}, 학습 {SEL[p]['years']}년)\n"); add(table(head, rows))
 add("### 6.4 확률의 신뢰도\n")
 rows = []

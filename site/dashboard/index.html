@@ -61,6 +61,7 @@ ul.facts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
 .seg button:hover{color:var(--ink)}
 /* 표 */
 .tw{overflow-x:auto}
+table.terms td{white-space:normal;text-align:left;vertical-align:top;line-height:1.55}table.terms td:first-child{font-weight:700;white-space:nowrap;width:150px}
 table{border-collapse:collapse;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:5px 9px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
@@ -92,14 +93,29 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   <h1>GloSea6 한반도 편의보정 종합 검증</h1>
   <p id="hsub"></p>
   <nav aria-label="구역">
-    <a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a>
+    <a href="#terms">용어</a><a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a>
     <a href="#reliability">확률 신뢰도</a><a href="#space">공간·계절·구간</a><a href="#mix">평년 혼합</a><a href="#forecast">최근 발행분</a><a href="#limits">한계</a>
   </nav>
 </header>
 
+<section id="terms">
+  <h2>용어와 기준값</h2>
+  <p class="lead"><b>원시 예측은 기준값이 아니다.</b> 원시(GloSea6)와 보정(M1)은 둘 다 평가 대상이고, 아래 두 기후값 중 하나를 기준으로 CRPSS·RPSS를 구한다. 이 대시보드의 모든 숙련도는 원시와 보정을 같은 기준값으로 채점한 것이다.</p>
+  <div class="tw"><table class="terms">
+   <tr><td>원시 (RAW, M0)</td><td>GloSea6 실예측 멤버를 ERA5 0.25° 403격자로 쌍선형 보간하고 단위만 바꾼 예측. 보정하기 전의 모델 값이다.</td></tr>
+   <tr><td>M1 (평균편차 보정)</td><td>격자·리드마다 같은 발행일의 과거재현(1993–2016 24년, 또는 1993–2022 30년)에서 관측 평균과 모델 평균의 차이를 구해 실예측 멤버 전체에 적용한다. 기온은 차이를 더하고(멤버 + 관측 평균 − 과거재현 평균), 강수는 비를 곱한다(멤버 × 관측 평균 ÷ 과거재현 평균). 멤버 간 퍼짐은 바꾸지 않는다.</td></tr>
+   <tr><td>k=0, 고정 적합</td><td>k는 함께 묶는 인접 발행일 수다. k=0은 그 발행일의 과거재현만 쓴다. 고정 적합은 과거재현만으로 학습하고 지난 실예측을 학습에 쌓지 않는다(쌓는 방식이 누적 학습).</td></tr>
+   <tr><td>고정 기후값 (R0)</td><td>1991–2020년 ERA5에서 목표 기간과 같은 달력 구간의 값 30개를 앙상블처럼 쓴 예측. 평년값만 알려 주는 예보이고 기온·강수 공통 기준이다.</td></tr>
+   <tr><td>추세 기후값 (R1)</td><td>R0의 30개 값을 발행 시점까지의 관측으로 구한 한반도 육상 평균 기온의 선형 추세(℃/년)만큼 현재로 옮긴 예측. 기온에만 쓴다. 온난화만 반영해도 얻는 점수라 R0보다 이기기 어렵다.</td></tr>
+   <tr><td>CRPS, CRPSS</td><td>CRPS는 예측 분포와 관측의 차이(℃ 또는 mm, 작을수록 좋음). CRPSS = 1 − CRPS(예측) ÷ CRPS(기준). 0이면 기준과 같고 양수면 기준보다 좋고 1이면 완벽하다.</td></tr>
+   <tr><td>RPSS</td><td>삼분위(낮음·비슷·높음, 1991–2020 경계) 확률을 RPS로 채점한 숙련도. 기준은 고정 기후값의 확률(약 1/3씩)이다.</td></tr>
+   <tr><td>90% 구간</td><td>발행분 블록 재표집 2,000회의 90% 구간. 아래쪽 값이 0보다 크면 기준보다 유의하게 좋다.</td></tr>
+  </table></div>
+</section>
+
 <section id="summary">
   <h2>결론: 네 상품 모두 M1, 강수 주별만 평년 확률과 혼합</h2>
-  <p class="lead">숫자는 최우선 리드(W03, M01)의 CRPSS와 90% 구간이다. 기온은 온난화 추세를 반영한 기후값, 강수는 1991–2020 기후값이 기준이다. 0보다 크면 기준보다 좋다.</p>
+  <p class="lead">숫자는 보정 예측의 최우선 리드(W03, M01) CRPSS와 90% 구간이고, 아래에 같은 기준으로 잰 원시 GloSea6 값을 적었다. 기온은 온난화 추세를 반영한 기후값, 강수는 1991–2020 기후값이 기준이다. 0보다 크면 기준보다 좋다.</p>
   <div class="grid g4" id="tiles"></div>
   <ul class="facts" id="facts"></ul>
 </section>
@@ -134,6 +150,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   <h2>리드별 숙련도</h2>
   <p class="lead">점은 CRPSS, 세로선은 90% 구간(발행 8회 블록 부트스트랩, 2,000회)이다. 세로선이 0에 걸치면 기준과 구별되지 않는다. 그림마다 세로축 범위가 다르다. 이 구간은 재표집에서 같은 목표 기간을 한 번만 반영하므로 실제보다 좁을 수 있다. 뽑힌 횟수를 보존한 구간은 아래 민감도 그림에 있다.</p>
   <div class="legend">
+    <span><i class="dm" style="background:var(--raw)"></i>원시 GloSea6, 고정 기후값 기준</span>
     <span><i style="background:var(--neutral)"></i>M1, 고정 기후값 기준</span>
     <span><i style="background:var(--accent)"></i>M1, 추세 기후값 기준 (기온)</span>
     <span><i class="sq" style="background:var(--mix)"></i>M1+평년 혼합, 고정 기후값 기준 (강수)</span>
@@ -285,7 +302,8 @@ function intervalChart(el,c){
   const n=c.series.length,gap=Math.min(15,bw/(n+.6));
   c.series.forEach((z,j)=>c.cats.forEach((k,i)=>{const p=z.pts[k];if(!p)return;const cx=x(i)+(j-(n-1)/2)*gap;
     S('line',{x1:cx,x2:cx,y1:y(p.lo),y2:y(p.hi),stroke:z.color,'stroke-width':2,'stroke-linecap':'round'},s);
-    if(z.shape==='sq')S('rect',{x:cx-4.5,y:y(p.v)-4.5,width:9,height:9,rx:1.5,fill:z.color,stroke:C.card,'stroke-width':1.5},s);
+    if(z.shape==='dm'){const q=5.6,yy=y(p.v);S('path',{d:`M${cx} ${yy-q}L${cx+q} ${yy}L${cx} ${yy+q}L${cx-q} ${yy}Z`,fill:z.color,stroke:C.card,'stroke-width':1.5},s)}
+    else if(z.shape==='sq')S('rect',{x:cx-4.5,y:y(p.v)-4.5,width:9,height:9,rx:1.5,fill:z.color,stroke:C.card,'stroke-width':1.5},s);
     else S('circle',{cx,cy:y(p.v),r:4.8,fill:z.color,stroke:C.card,'stroke-width':1.5},s);
     S('rect',{x:cx-gap/2,y:m.t,width:gap,height:Hh-m.t-m.b,fill:'transparent','data-tip':p.tip},s)}));
 }
@@ -409,6 +427,7 @@ D.products.forEach(p=>{const ref=vr(p)==='t15m'?'r1':'r0',r=sk(p,fin(p),TOP(p)),
     S('line',{x1:8,x2:W-8,y1:13,y2:13,stroke:C.grid,'stroke-width':1},s);S('line',{x1:x(0),x2:x(0),y1:3,y2:23,stroke:C.ink},s);S('text',{x:x(0)+4,y:25,'font-size':9.5,fill:C.ink2},s,'0');
     const col=fin(p)==='M1'?(ref==='r1'?C.accent:C.neutral):C.mix;S('line',{x1:x(lo),x2:x(hi),y1:13,y2:13,stroke:col,'stroke-width':3,'stroke-linecap':'round'},s);S('circle',{cx:x(v),cy:13,r:5,fill:col,stroke:C.card,'stroke-width':1.5},s)});
   H('span','chip '+st[0],t,`<i></i>${st[1]}`);
+  {const q=rw(p,TOP(p));H('div','cfg',t,`<b style="color:var(--raw)">원시 GloSea6</b> ${sg(q['raw_crpss_'+ref])} [${sg(q['raw_crpss_'+ref+'_lo'])}, ${sg(q['raw_crpss_'+ref+'_hi'])}]`)}
   if(ref==='r1')H('div','cfg',t,`고정 기후값(1991–2020) 기준으로는 ${sg(r.crpss_r0)}`);
   else if(fin(p)!=='M1')H('div','cfg',t,`M1만 쓰면 ${sg(sk(p,'M1',TOP(p)).crpss_r0)}`); else H('div','cfg',t,`${CORE(p).replace('-','–')} 묶음은 ${sg(sk(p,'M1',CORE(p)).crpss_r0)}`);
 });
@@ -428,15 +447,17 @@ D.products.forEach(p=>{const pn=H('div','panel',$('skillgrid'));H('h3','',pn,`${
   const cats=D.leads[sc(p)],core={week:['W03','W04','W05','W06'],mon:['M01','M02','M03']}[sc(p)];
   const mk=(f,ref,nm)=>Object.fromEntries(cats.map(l=>{const r=sk(p,f,l);return [l,{v:r['crpss_'+ref],lo:r['crpss_'+ref+'_lo'],hi:r['crpss_'+ref+'_hi'],
     tip:`<b>${l} · ${nm}</b><br>CRPSS ${ci(r,'crpss_'+ref)}<br>CRPS ${r.crps.toFixed(vr(p)==='t15m'?3:2)} ${unit(p)}<br>RPSS ${ci(r,'rpss_r0')}`}]}));
-  const series=[{name:'M1, 고정 기후값',color:C.neutral,pts:mk('M1','r0','M1, 고정 기후값 기준')}];
+  const rmk=ref=>Object.fromEntries(cats.map(l=>{const r=rw(p,l);return [l,{v:r['raw_crpss_'+ref],lo:r['raw_crpss_'+ref+'_lo'],hi:r['raw_crpss_'+ref+'_hi'],
+    tip:`<b>${l} · 원시 GloSea6</b><br>CRPSS 고정 기후값 ${sg(r.raw_crpss_r0)} [${sg(r.raw_crpss_r0_lo)}, ${sg(r.raw_crpss_r0_hi)}]${vr(p)==='t15m'?`<br>CRPSS 추세 기후값 ${sg(r.raw_crpss_r1)}`:''}<br>CRPS ${r.raw_crps.toFixed(vr(p)==='t15m'?3:2)} ${unit(p)}<br>RPSS ${sg(r.raw_rpss)}`}]}));
+  const series=[{name:'원시 GloSea6, 고정 기후값',color:C2.raw,shape:'dm',pts:rmk('r0')},{name:'M1, 고정 기후값',color:C.neutral,pts:mk('M1','r0','M1, 고정 기후값 기준')}];
   if(vr(p)==='t15m')series.push({name:'M1, 추세 기후값',color:C.accent,pts:mk('M1','r1','M1, 추세 기후값 기준')});
   else series.push({name:'M1+평년 혼합',color:C.mix,shape:'sq',pts:mk(D.mixname,'r0','M1+평년 혼합, 고정 기후값 기준')});
   reg(()=>intervalChart(el,{cats,series,label:D.pname[p]+' 리드별 CRPSS',band:k=>k===TOP(p)?2:core.includes(k)?1:0}))});
 {const a=sk('t15m_week','M1','W03'),b=sk('t15m_mon','M1','M01'),rp=(p,l)=>D.sens.find(r=>r.product===p&&r.forecast==='M1'&&r.leads===l&&r.setting.includes('뽑힌 횟수')),
   ra=rp('t15m_week','W03'),rb=rp('t15m_mon','M01'),ga=rp('t15m_week','W03-W06'),gb=rp('t15m_mon','M01-M03');
  $('skilltake').textContent=`기온은 추세 기후값 기준으로 W03 ${sg(a.crpss_r1)}, M01 ${sg(b.crpss_r1)}이고 둘 다 구간이 0 위에 있다. 뽑힌 횟수를 보존해도 W03 [${sg(ra.lo)}, ${sg(ra.hi)}], M01 [${sg(rb.lo)}, ${sg(rb.hi)}]이다. 묶음은 그 방식에서 W03–W06 [${sg(ga.lo)}, ${sg(ga.hi)}], M01–M03 [${sg(gb.lo)}, ${sg(gb.hi)}]이다`;
- let h='';D.products.forEach(p=>{const f=fin(p),t=vr(p)==='t15m';h+=`<table><tr><th>${D.pname[p]} (${f})</th><th>CRPS (${unit(p)})</th><th>CRPSS: 고정 기후값</th><th>${t?'CRPSS: 추세 기후값':'M1만 썼을 때 CRPSS'}</th><th>RPSS</th></tr>`;
-   [TOP(p),CORE(p),...D.leads[sc(p)].filter(l=>l!==TOP(p))].forEach(l=>{const r=sk(p,f,l);h+=`<tr${l===TOP(p)?' class="top"':''}><td>${dash(l)}</td><td>${r.crps.toFixed(t?3:2)}</td><td>${ci(r,'crpss_r0')}</td><td>${t?ci(r,'crpss_r1'):ci(sk(p,'M1',l),'crpss_r0')}</td><td>${ci(r,'rpss_r0')}</td></tr>`});h+='</table><br>'});
+ let h='';D.products.forEach(p=>{const f=fin(p),t=vr(p)==='t15m';h+=`<table><tr><th>${D.pname[p]} (${f})</th><th>CRPS 원시</th><th>CRPS 보정 (${unit(p)})</th><th>CRPSS 원시 (R0)</th><th>CRPSS 보정 (R0)</th>${t?'<th>CRPSS 원시 (R1)</th><th>CRPSS 보정 (R1)</th>':'<th>M1만 썼을 때 CRPSS (R0)</th>'}<th>RPSS 원시</th><th>RPSS 보정</th></tr>`;
+   [TOP(p),CORE(p),...D.leads[sc(p)].filter(l=>l!==TOP(p))].forEach(l=>{const r=sk(p,f,l),q=rw(p,l),rc=k=>`${sg(q[k])} [${sg(q[k+'_lo'])}, ${sg(q[k+'_hi'])}]`;h+=`<tr${l===TOP(p)?' class="top"':''}><td>${dash(l)}</td><td>${q.raw_crps.toFixed(t?3:2)}</td><td>${r.crps.toFixed(t?3:2)}</td><td>${rc('raw_crpss_r0')}</td><td>${ci(r,'crpss_r0')}</td>${t?`<td>${rc('raw_crpss_r1')}</td><td>${ci(r,'crpss_r1')}</td>`:`<td>${ci(sk(p,'M1',l),'crpss_r0')}</td>`}<td>${rc('raw_rpss')}</td><td>${ci(r,'rpss_r0')}</td></tr>`});h+='</table><br>'});
  $('skilltable').innerHTML=h}
 
 /* ---------- 설정 판정 */
