@@ -93,7 +93,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   <h1>GloSea6 한반도 편의보정 종합 검증</h1>
   <p id="hsub"></p>
   <nav aria-label="구역">
-    <a href="#terms">용어</a><a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#acc">ACC·적중률</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a>
+    <a href="#terms">용어</a><a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#acc">ACC·적중률</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a><a href="#ext">확장 기법</a>
     <a href="#reliability">확률 신뢰도</a><a href="#space">공간·계절·구간</a><a href="#mix">평년 혼합</a><a href="#forecast">최근 발행분</a><a href="#limits">한계</a>
   </nav>
 </header>
@@ -202,6 +202,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   <div class="tw" id="agreetable"></div>
 </section>
 
+<section id="ext">
+  <h2>확장 기법: 분위수·꼬리 지표 실험</h2>
+  <p class="lead">문헌 조사로 고른 9종(퍼짐 스케일링, 3성분 혼합, 보정량 공간 평활, 인접 발행 가중, 분포형+twCRPS, PIT 재보정, IDR, SDM형, QDM)을 최종 설정과 짝지어 비교했다. 꼬리 지수는 P5·P95 분위수 점수와 평년 P10 미만·P90 초과 Brier 점수의 변화율 평균이다. 왼쪽(음수)이면 좋아진 것이다. 규칙은 config/ext_rule.yaml에 채점 전에 고정했다.</p>
+  <div class="ctl"><span>지표</span><div class="seg" data-key="xm"><button data-v="tail">꼬리 지수 (%)</button><button data-v="rel_crps">CRPS 변화 (%)</button><button data-v="gap">적중률 간격 변화</button></div>
+    <span>리드</span><div class="seg" data-key="xl"><button data-v="top">최우선</button><button data-v="core">핵심 묶음</button></div></div>
+  <div class="grid g2" id="extgrid"></div>
+  <p class="take" id="exttake"></p>
+  <details><summary>판정과 적중률 표</summary><div class="tw" id="exttable"></div></details>
+</section>
+
+
 <section id="reliability">
   <h2>삼분위 확률의 신뢰도</h2>
   <p class="lead">위 그림은 신뢰도 곡선이다. 예측 확률(가로)과 실제 발생 빈도(세로)가 대각선 위에 있으면 확률을 그대로 믿을 수 있다. 곡선이 대각선보다 누우면 확률이 과신이다. 점 크기는 그 확률 구간에 든 예측의 비중이고, 비중 0.3% 미만 구간은 뺐다. 아래 그림은 PIT 히스토그램이다. 관측값이 예측 분포에서 놓인 위치의 분포이고 평평하면 퍼짐이 알맞다.</p>
@@ -299,7 +310,7 @@ const dq=(d,p,l)=>D.decisions.find(r=>r.decision===d&&r.product===p&&r.leads===l
 const dash=s=>s.replace('-','–');
 function ticks(a,b,n){const st=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(st))),f=st/p,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(10));o.step=s;return o}
 const tf=(v,st)=>(v<0?'−':'')+Math.abs(v).toFixed(st>=1?0:st>=0.1?1:2);
-const state={dl:'core',cp:'t15m_week',cl:'top',rf:'final',rl:'top',gl:'top',fp:'t15m_week',fl:'W03',fr:'all',rm:'crpss',rr:'r0',am:'acc_temporal',af:'final',rb:'raw',sm:'final',fm:'final'};
+const state={dl:'core',cp:'t15m_week',cl:'top',rf:'final',rl:'top',gl:'top',fp:'t15m_week',fl:'W03',fr:'all',rm:'crpss',rr:'r0',am:'acc_temporal',af:'final',xm:'tail',xl:'top',rb:'raw',sm:'final',fm:'final'};
 const charts=[]; function reg(fn){charts.push(fn)}
 
 /* ---------- 구간 그림 (범주 x, 세로 구간) */
@@ -474,6 +485,25 @@ D.products.forEach(p=>{const ref=vr(p)==='t15m'?'r1':'r0',r=sk(p,fin(p),TOP(p)),
   [TOP(p),CORE(p),...D.leads[sc(p)].filter(l=>l!==TOP(p))].forEach(l=>['acc_temporal','acc_spatial','hit1090'].forEach((m,i)=>{const r=ac(p,l,m);
    h+=`<tr${l===TOP(p)?' class="top"':''}><td>${i?'':dash(l)}</td><td>${MN[m]}</td><td>${c3(r,'raw')}</td><td>${c3(r,'final')}</td><td>${sg(r.diff)} [${sg(r.diff_lo)}, ${sg(r.diff_hi)}]</td></tr>`}));h+='</table><br>'});
  $('acctable').innerHTML=h}
+
+
+/* ---------- 확장 기법 */
+{const f3=v=>v==null?'–':v.toFixed(3),XN={E1:'퍼짐 스케일링',E2:'3성분 혼합',E3:'공간 평활',E4:'인접 발행 가중',E5:'분포형+twCRPS',E6:'PIT 재보정',E8:'IDR',E13:'SDM형',QDM:'QDM'};
+ const XM={tail:'꼬리 지수 (%)',rel_crps:'CRPS 변화 (%)',gap:'적중률 간격 변화'};
+ const xs=(p,g,m,k)=>D.ext.find(r=>r.product===p&&r.group===g&&r.method===m&&r.stat===k);
+ const xl=(p,g,m)=>D.extlev.find(r=>r.product===p&&r.group===g&&r.method===m);
+ D.products.forEach(p=>{const pn=H('div','panel',$('extgrid')),h=H('h3','',pn),el=H('div','plot',pn);
+  reg(()=>{const g=state.xl==='top'?TOP(p):CORE(p),k=state.xm,cats=Object.keys(XN).filter(m=>xs(p,g,m,k));
+   h.innerHTML=`${D.pname[p]} <span style="font-weight:400;color:var(--ink2)">· ${dash(g)} · ${XM[k]}</span>`;
+   const pts=Object.fromEntries(cats.map(m=>{const r=xs(p,g,m,k),d=D.extdec.find(x=>x.product===p&&x.method===m);
+    return [m,{v:r.est,lo:r.lo,hi:r.hi,tip:`<b>${m} ${XN[m]}</b><br>${XM[k]} ${sg(r.est)} [${sg(r.lo)}, ${sg(r.hi)}]<br>${d&&d.adopt?'채택 조건 통과':'조건 미통과'}`}]}));
+   intervalChart(el,{cats,series:[{color:C2.fin,shape:'sq',pts}],ref:0,label:`${D.pname[p]} ${XM[k]}`,band:()=>0})})});
+ const ad=D.extdec.filter(d=>d.adopt);
+ $('exttake').textContent=`채택 조건을 통과한 것은 ${ad.map(d=>D.pname[d.product]+' '+XN[d.method]).join(', ')||'없음'}이다. 효과는 1% 미만이고 Holm 보정 후 유의하지 않아 보류한다. 과거재현에서 퍼짐을 추정하는 기법은 실예측(퍼짐이 2–6배 큼)으로 옮겨지지 않았고, PIT 재보정은 기온 주별 W03 적중률을 0.80에 맞췄다`;
+ let h='';D.products.forEach(p=>{h+=`<table><tr><th>${D.pname[p]}</th><th>CRPS</th><th>적중률 ${TOP(p)}</th><th>적중률 ${dash(CORE(p))}</th><th>판정</th></tr>`;
+  ['FINAL',...Object.keys(XN)].forEach(m=>{const a=xl(p,TOP(p),m),b=xl(p,CORE(p),m);if(!a)return;const d=D.extdec.find(x=>x.product===p&&x.method===m);
+   h+=`<tr${m==='FINAL'?' class="top"':''}><td>${m==='FINAL'?'최종 설정':m===XN[m]?m:m+' '+XN[m]}</td><td>${f3(a.crps)}</td><td>${f3(a.hit)}</td><td>${f3(b.hit)}</td><td title="${m==='FINAL'?'':d.reason}">${m==='FINAL'?'기준':d.adopt?'통과 (보류)':'미통과'}</td></tr>`});h+='</table><br>'});
+ $('exttable').innerHTML=h}
 
 /* ---------- 리드별 숙련도 */
 D.products.forEach(p=>{const pn=H('div','panel',$('skillgrid'));H('h3','',pn,`${D.pname[p]} <span style="font-weight:400;color:var(--ink2)">· 최종: ${fin(p)}, 학습 ${D.train[p]}</span>`);const el=H('div','plot',pn);

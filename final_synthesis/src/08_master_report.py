@@ -111,7 +111,8 @@ add(table(["상품·리드", "최종 설정", "원시 CRPSS (R0)", "보정 CRPSS
 add("![원시와 보정 예측의 CRPSS](final_synthesis/charts/master_raw_vs_final.png)\n")
 add("- **기온**은 보정 후 W03과 M01에서 온난화 추세까지 반영한 기후값보다도 유의하게 좋다. 원시 GloSea6는 0.75–0.94 ℃ 차갑고(W03 이후와 월별 리드) 기후값보다 나쁘다.")
 add("- **강수**는 보정 후 기후값 수준이다. 원시보다는 유의하게 좋아지지만(주별 −3~−4%, 월별 −12~−14%) 기후값을 넘는 예측력은 W01–W02에 한정된다.")
-add("- **판정 이력**: 사전 등록 규칙을 통과한 변경은 강수 주별 평년 혼합(채택)과 강수 주별 누적 학습(조건 통과, 보류)이다. 30년 학습은 월별 두 상품(기온, 강수)에서 나빠져 24년을 유지한다.")
+add("- **판정 이력**: 사전 등록 규칙을 통과한 변경은 강수 주별 평년 혼합(채택)과 강수 주별 누적 학습(조건 통과, 보류)이다. 30년 학습은 월별 두 상품(기온, 강수)에서 나빠져 24년을 유지한다. "
+    "분위수·꼬리 지표로 다시 본 확장 기법 9종(6.6절)도 M1을 대체하지 못했다(강수 주별 3건 조건 통과, 효과 1% 미만으로 보류).")
 add("- **검증 상태**: 세 구현의 시험(Claude 47, Gemini 10, GPT 49)과 종합판 시험(37개)이 통과했다. 외부 점검(completion_audit)의 21항목 중 조치가 필요한 13개 가운데 11개를 반영했다. 2026-08 이후 발행분으로 하는 독립 검증은 남았다.\n")
 
 # ------------------------------------------------------------------ 2. 배경
@@ -239,6 +240,69 @@ add("- 기울기 1이 완전한 신뢰도이고 1보다 작으면 과신이다. 
 add("### 6.5 다른 기법\n")
 nb = int((CAND["hi"] < 0).sum())
 add(f"세 구현이 저장한 다른 기법 {CAND['method'].nunique()}종의 비교 {len(CAND)}건(M1 대비 CRPS 변화율) 중 M1보다 유의하게 좋은 것은 {nb}건이다. 상세: [final_synthesis/results/candidates.csv](final_synthesis/results/candidates.csv).\n")
+
+add("### 6.6 확장 기법: 분위수·꼬리 지표 실험\n")
+EX = FS / "results/ext"
+XD = pd.read_csv(EX / "decisions.csv"); XL = pd.read_csv(EX / "levels.csv"); XS = pd.read_csv(EX / "summary.csv")
+XN = {"E1": "퍼짐 스케일링", "E2": "3성분 혼합 (기온)", "E3": "보정량 공간 평활", "E4": "인접 발행 가중", "E5": "분포형 + twCRPS 적합",
+      "E6": "PIT 재보정", "E8": "IDR (등위 분포회귀)", "E13": "SDM형 (기온)", "QDM": "QDM (비교용)"}
+add("내년 객관기후예측은 임계값 초과 확률, 확률 범위, P5 같은 분위수를 제공해야 한다. 그래서 M1을 넘을 만한 문헌 기법(arXiv, GitHub, AI Weather Quest 조사) 중 "
+    "딥러닝과 기후지수 조건화, 기존 방법과 성격이 다른 기법을 빼고 9종을 같은 실예측 230회로 시험했다. "
+    "규칙은 채점 전에 [config/ext_rule.yaml](final_synthesis/config/ext_rule.yaml)에 고정했다. 코드: [src/ext/](final_synthesis/src/ext), "
+    "[10_ext_run.py](final_synthesis/src/10_ext_run.py), [11_ext_analyze.py](final_synthesis/src/11_ext_analyze.py).\n")
+add(table(["기법", "내용", "식의 요지"], [
+    ["E1 " + XN["E1"], "M1 멤버의 퍼짐을 과거재현 오차에 맞게 늘리거나 줄인다", "s² = (D + v_f/M + (D + v_h/n)/Y) / ((1 + 1/M) v_f), D = var(관측 − 연도 평균) − v_h/n"],
+    ["E2 " + XN["E2"], "M1 멤버, 추세 기후값, 고정 기후값을 섞는다", "가중 (a, c)는 과거 실예측 CRPS 최소 (0.05 간격, 인과)"],
+    ["E3 " + XN["E3"], "보정량(기온 차, 강수 비)을 가우시안 커널로 평활", "대역폭 0/25/50/100 km를 과거재현 한 해 빼기 오차로 선택"],
+    ["E4 " + XN["E4"], "7·14일 전 발행분의 과거재현을 M1 적합에 더한다", "가중 exp(−Δd²/(2·7²)) = 1, 0.61, 0.14"],
+    ["E5 " + XN["E5"], "정규(강수는 제곱근 공간 0 검열 정규) 분포", "σ² = v_h(ρ′ + (ρ′ + 1/n)/Y) + s_f²/M, ρ′는 꼬리 가중 CRPS 최소"],
+    ["E6 " + XN["E6"], "과거 실예측 PIT 분포로 분위 수준을 바꾼다", "Q′(τ) = Q_기준(Ĝ⁻¹(τ))"],
+    ["E8 " + XN["E8"], "앙상블 평균을 공변량으로 한 비모수 조건부 분포", "문턱값 199개마다 감소 등위회귀"],
+    ["E13 " + XN["E13"], "멤버 편차를 관측/과거재현 표준편차 비로 스케일", "x″ = x̄′ + (σ_o/σ_h)(x′ − x̄′)"],
+    ["QDM", "분위수 델타 매핑 (Gemini M6과 같은 정의)", "x″ = F_o⁻¹(τ) + (x − F_h⁻¹(τ))"]], ["---", "---", "---"]))
+add("**지표**: 제공 분포 그대로의 CRPS, 분위수 점수(P5, P10, P50, P90, P95), 평년 P10·P33·P67·P90 초과 확률의 Brier 점수, 10–90% 범위 적중률(알맞은 값 0.80). "
+    "**꼬리 지수** = P5·P95 분위수 점수와 P10 미만·P90 초과 Brier 점수의 최종 설정 대비 변화율 평균. "
+    "**채택 조건**(최우선 리드와 핵심 묶음 모두): 꼬리 지수 90% 상한 < 0, CRPS 변화 상한 < +2%, 적중률 간격 |h − 0.80| 변화 상한 < +0.02. "
+    "강수 주별은 모든 후보에 최종 설정과 같은 평년 혼합 절차를 적용했다.\n")
+add("**식 점검에서 고친 것** (합성 자료 시험 18개, [tests/test_ext.py](final_synthesis/tests/test_ext.py))\n")
+add("- E5의 꼬리 임계값을 채점하는 해까지 포함한 관측으로 정하면 twCRPS가 적정 점수가 아니게 되어 퍼짐을 작게 고른다(합성 자료에서 참값 1.6 대신 1.0). 그 해를 뺀 관측으로 정하도록 고쳤다.")
+add("- 실예측 멤버 분산이 과거재현 멤버 분산의 2–6배다(주별 중앙값 2.1배, 월별 4.1–4.5배). 지연 앙상블이기 때문으로 보인다. 처음 식은 두 값이 같다고 두어 E1, E5의 퍼짐을 과대하게 키웠다(기온 월별 M01 적중률 0.97). "
+    "오차 분산 D를 절대값으로 쓰도록 고쳐 다시 돌렸다. 결과를 본 뒤의 수정이라 E1, E5의 판정은 사후 분석으로 읽는다.\n")
+rows = []
+for v, s_ in PRODUCTS:
+    p = f"{v}_{s_}"; g = TOP[s_]
+    lv = XL[(XL["product"] == p) & (XL.group == g)].set_index("method")
+    for m in [x for x in XN if x in lv.index]:
+        r = XS[(XS["product"] == p) & (XS.group == g) & (XS.method == m)].set_index("stat")
+        d = XD[(XD["product"] == p) & (XD.method == m)].iloc[0]
+        f3 = lambda k: f"{r.loc[k, 'est']:+.1f} [{r.loc[k, 'lo']:+.1f}, {r.loc[k, 'hi']:+.1f}]"
+        rows.append([f"{PNAME[(v, s_)]} {g}", XN[m], f3("rel_crps"), f3("tail"), f"{lv.loc['FINAL', 'hit']:.2f} → {lv.loc[m, 'hit']:.2f}",
+                     "채택 조건 통과" if d["adopt"] else "–"])
+add("**최우선 리드 결과** (변화율 %, [90% 구간]. 음수가 개선. 적중률은 최종 설정 → 후보)\n")
+add(table(["상품·리드", "기법", "CRPS 변화", "꼬리 지수", "10–90% 적중률", "판정"], rows))
+spec = {"type": "bar", "data": [], "encoding": {"x": "method", "y": "hit", "series": "product"},
+        "options": {"layout": "grouped", "locale": "ko-KR", "showLabels": False, "referenceLines": [{"y": 0.8, "label": "알맞은 값 0.80"}],
+                    "format": {"minimumFractionDigits": 2, "maximumFractionDigits": 2}},
+        "card": {"title": "최우선 리드의 10–90% 범위 적중률 (기법별)", "takeaway": "PIT 재보정(E6)이 기온 주별 적중률을 0.72에서 0.80으로 맞춘다", "legend": "auto"}}
+for v, s_ in PRODUCTS:
+    p = f"{v}_{s_}"; lv = XL[(XL["product"] == p) & (XL.group == TOP[s_])].set_index("method")
+    for m in ["FINAL"] + list(XN):
+        if m in lv.index: spec["data"].append({"method": "최종 설정" if m == "FINAL" else m, "product": f"{PNAME[(v, s_)]} {TOP[s_]}", "hit": round(float(lv.loc[m, "hit"]), 3)})
+cj = FS / "charts/ext_hit.json"; cj.write_text(json.dumps(spec, ensure_ascii=False, indent=1))
+rr = subprocess.run(["npx", "--yes", "ztd-charts-cli", "render", str(cj), "--out", str(FS / "charts/ext_hit.png"), "--scale", "2", "--theme", "light", "--locale", "ko"], capture_output=True, text=True)
+assert rr.returncode == 0, rr.stderr[-400:]
+add("![기법별 10–90% 적중률](final_synthesis/charts/ext_hit.png)\n")
+ad = XD[XD.adopt]
+add("**해석**\n")
+add(f"- 채택 조건을 통과한 것은 강수 주별의 {', '.join(XN[m] for m in ad.method)}({len(ad)}건)뿐이다. 꼬리 지수 개선은 "
+    + ", ".join(f"{XN[r.method]} {r.tail_top:+.2f}%" for r in ad.itertuples()) + "로 1% 미만이고, Holm 보정 p는 "
+    + ", ".join(f"{r.p_holm:.2f}" for r in ad.itertuples()) + "로 유의하지 않다. 이전의 누적 학습처럼 **조건 통과, 보류**로 두고 2026-08 이후 발행분으로 다시 확인한다.")
+add("- **과거재현에서 퍼짐을 추정하는 기법(E1, E5, E13, QDM, IDR)은 실예측으로 옮겨지지 않는다.** 실예측 앙상블은 과거재현보다 퍼짐이 2–6배 크고, 2022–2026년 오차는 과거재현 오차와 성격이 다르다. "
+    "E1·E5는 강수 월별 범위를 좁혀 적중률이 0.73, 0.69로 떨어지고, IDR은 기온에서 CRPS가 7–19% 나빠진다.")
+add("- **과거 실예측 성적으로 맞추는 기법이 적중률을 맞춘다.** PIT 재보정(E6)은 기온 주별 W03 적중률을 0.72에서 0.80으로 올렸다. CRPS와 꼬리 지수는 유의하게 달라지지 않았고, 기온 월별에서는 CRPS 상한이 커서 조건을 통과하지 못했다. "
+    "강수 주별의 평년 혼합도 같은 성격의 방법이다.")
+add("- 보정량 공간 평활(E3)은 강수 주별을 빼면 모든 발행분에서 대역폭 0(평활 없음)이 골라졌다. 과거재현 24–30년으로 추정한 격자별 편차가 이미 충분히 안정적이라는 뜻이다.")
+add("- 결론: **M1을 대체할 기법은 없다.** 분위수·초과 확률 산출물은 M1 멤버(강수 주별은 평년 혼합)에서 계산하고, 10–90% 범위를 0.80에 맞추는 것이 목표라면 PIT 재보정을 후보로 독립 검증한다.\n")
 
 # ------------------------------------------------------------------ 7. 원시 대 보정
 add("## 7. 원시 예측과 보정 예측의 비교\n")
@@ -370,12 +434,14 @@ add("```sh\nPY=gemini/.venv/bin/python\nmkdir -p final_synthesis/work/archive\n"
     "$PY final_synthesis/src/03b_raw.py            # 원시 대 보정 비교 (약 15초)\n"
     "$PY final_synthesis/src/02c_acc.py            # ACC·10–90% 적중률 격자 성분 (약 1분)\n"
     "$PY final_synthesis/src/03c_acc.py            # ACC·적중률 집계 (약 1분)\n"
+    "$PY final_synthesis/src/10_ext_run.py         # 확장 기법 실험 (약 9분)\n"
+    "$PY final_synthesis/src/11_ext_analyze.py     # 확장 기법 판정 (약 5분)\n"
     "$PY final_synthesis/src/04_figures.py         # 그림\n"
     "$PY final_synthesis/src/05_final_product.py   # 최종 산출물 예시 (20260727)\n"
     "$PY final_synthesis/src/06_report.py          # final_synthesis/README.md\n"
     "$PY final_synthesis/src/07_dashboard.py       # 검증 대시보드\n"
     "$PY final_synthesis/src/08_master_report.py   # 이 문서 (REPORT.md)\n"
-    "$PY -m pytest final_synthesis/tests -q        # 회귀 시험 37개\n"
+    "$PY -m pytest final_synthesis/tests -q        # 회귀 시험 55개\n"
     "uv run --no-project --python 3.12 --with markdown==3.7 python final_synthesis/src/09_site.py   # GitHub Pages용 site/\n```\n")
 add("### 11.4 결과 대조\n")
 add("- 저장소에 들어 있는 `final_synthesis/results/*.csv`와 다시 만든 표를 비교한다. 점수 성분(`results/cases/*.csv.gz`)은 소수 6자리로 저장된다.")

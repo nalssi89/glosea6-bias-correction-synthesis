@@ -1,0 +1,210 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "method": "최종 설정",
+   "product": "기온 주별 W03",
+   "hit": 0.718
+  },
+  {
+   "method": "E1",
+   "product": "기온 주별 W03",
+   "hit": 0.743
+  },
+  {
+   "method": "E2",
+   "product": "기온 주별 W03",
+   "hit": 0.745
+  },
+  {
+   "method": "E3",
+   "product": "기온 주별 W03",
+   "hit": 0.718
+  },
+  {
+   "method": "E4",
+   "product": "기온 주별 W03",
+   "hit": 0.717
+  },
+  {
+   "method": "E5",
+   "product": "기온 주별 W03",
+   "hit": 0.648
+  },
+  {
+   "method": "E6",
+   "product": "기온 주별 W03",
+   "hit": 0.805
+  },
+  {
+   "method": "E8",
+   "product": "기온 주별 W03",
+   "hit": 0.651
+  },
+  {
+   "method": "E13",
+   "product": "기온 주별 W03",
+   "hit": 0.827
+  },
+  {
+   "method": "QDM",
+   "product": "기온 주별 W03",
+   "hit": 0.812
+  },
+  {
+   "method": "최종 설정",
+   "product": "기온 월별 M01",
+   "hit": 0.793
+  },
+  {
+   "method": "E1",
+   "product": "기온 월별 M01",
+   "hit": 0.775
+  },
+  {
+   "method": "E2",
+   "product": "기온 월별 M01",
+   "hit": 0.783
+  },
+  {
+   "method": "E3",
+   "product": "기온 월별 M01",
+   "hit": 0.793
+  },
+  {
+   "method": "E4",
+   "product": "기온 월별 M01",
+   "hit": 0.794
+  },
+  {
+   "method": "E5",
+   "product": "기온 월별 M01",
+   "hit": 0.716
+  },
+  {
+   "method": "E6",
+   "product": "기온 월별 M01",
+   "hit": 0.822
+  },
+  {
+   "method": "E8",
+   "product": "기온 월별 M01",
+   "hit": 0.573
+  },
+  {
+   "method": "E13",
+   "product": "기온 월별 M01",
+   "hit": 0.92
+  },
+  {
+   "method": "QDM",
+   "product": "기온 월별 M01",
+   "hit": 0.889
+  },
+  {
+   "method": "최종 설정",
+   "product": "강수 주별 W03",
+   "hit": 0.797
+  },
+  {
+   "method": "E1",
+   "product": "강수 주별 W03",
+   "hit": 0.773
+  },
+  {
+   "method": "E3",
+   "product": "강수 주별 W03",
+   "hit": 0.798
+  },
+  {
+   "method": "E4",
+   "product": "강수 주별 W03",
+   "hit": 0.812
+  },
+  {
+   "method": "E5",
+   "product": "강수 주별 W03",
+   "hit": 0.75
+  },
+  {
+   "method": "E6",
+   "product": "강수 주별 W03",
+   "hit": 0.783
+  },
+  {
+   "method": "E8",
+   "product": "강수 주별 W03",
+   "hit": 0.759
+  },
+  {
+   "method": "QDM",
+   "product": "강수 주별 W03",
+   "hit": 0.779
+  },
+  {
+   "method": "최종 설정",
+   "product": "강수 월별 M01",
+   "hit": 0.817
+  },
+  {
+   "method": "E1",
+   "product": "강수 월별 M01",
+   "hit": 0.729
+  },
+  {
+   "method": "E3",
+   "product": "강수 월별 M01",
+   "hit": 0.817
+  },
+  {
+   "method": "E4",
+   "product": "강수 월별 M01",
+   "hit": 0.816
+  },
+  {
+   "method": "E5",
+   "product": "강수 월별 M01",
+   "hit": 0.691
+  },
+  {
+   "method": "E6",
+   "product": "강수 월별 M01",
+   "hit": 0.834
+  },
+  {
+   "method": "E8",
+   "product": "강수 월별 M01",
+   "hit": 0.742
+  },
+  {
+   "method": "QDM",
+   "product": "강수 월별 M01",
+   "hit": 0.909
+  }
+ ],
+ "encoding": {
+  "x": "method",
+  "y": "hit",
+  "series": "product"
+ },
+ "options": {
+  "layout": "grouped",
+  "locale": "ko-KR",
+  "showLabels": false,
+  "referenceLines": [
+   {
+    "y": 0.8,
+    "label": "알맞은 값 0.80"
+   }
+  ],
+  "format": {
+   "minimumFractionDigits": 2,
+   "maximumFractionDigits": 2
+  }
+ },
+ "card": {
+  "title": "최우선 리드의 10–90% 범위 적중률 (기법별)",
+  "takeaway": "PIT 재보정(E6)이 기온 주별 적중률을 0.72에서 0.80으로 맞춘다",
+  "legend": "auto"
+ }
+}

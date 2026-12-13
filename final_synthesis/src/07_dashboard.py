@@ -50,6 +50,12 @@ D["rawregime"] = records(pd.read_csv(R / "raw_regimes.csv"), ["product", "regime
 D["rawbias"] = records(pd.read_csv(R / "raw_bias_month.csv"), ["product", "lead", "month", "raw_bias", "final_bias", "n"], 3)
 # ACC와 10–90% 적중률 (03c_acc.py)
 AC = pd.read_csv(R / "acc.csv"); D["acc"] = records(AC, list(AC.columns), 4)
+# 확장 기법 실험 (11_ext_analyze.py)
+XS = pd.read_csv(R / "ext/summary.csv"); XL = pd.read_csv(R / "ext/levels.csv"); XD = pd.read_csv(R / "ext/decisions.csv")
+XS = XS[XS.stat.isin(["tail", "rel_crps", "gap"])]
+D["ext"] = records(XS, list(XS.columns), 4)
+D["extlev"] = records(XL[XL.group.isin(["W03", "M01", "W03-W06", "M01-M03"])][["product", "group", "method", "crps", "hit", "width"]], ["product", "group", "method", "crps", "hit", "width"], 4)
+D["extdec"] = records(XD[["product", "method", "name", "adopt", "reason"]], ["product", "method", "name", "adopt", "reason"], 4)
 AM = pd.read_csv(R / "acc_map.csv")
 D["accmap"] = {p_: {f: AM[(AM["product"] == p_) & (AM["lead"] == TOP[p_.split("_")[1]]) & (AM["forecast"] == f)].sort_values("cell")["acc"].round(3).tolist()
                     for f in ("raw", "final")} for p_ in D["products"]}

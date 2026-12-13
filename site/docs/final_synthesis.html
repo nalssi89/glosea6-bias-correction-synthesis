@@ -1368,6 +1368,10 @@ footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
 <td>원시와 최종 설정의 ACC(시간·공간)와 10–90% 범위 적중률. results/acc.csv, acc_map.csv</td>
 </tr>
 <tr>
+<td><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/tree/main/final_synthesis/src/ext">src/ext/</a>, <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/10_ext_run.py">src/10_ext_run.py</a>, <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/11_ext_analyze.py">src/11_ext_analyze.py</a>, <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/config/ext_rule.yaml">config/ext_rule.yaml</a></td>
+<td>확장 기법 9종의 분위수·꼬리 지표 실험과 판정. results/ext/</td>
+</tr>
+<tr>
 <td><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/product.py">src/product.py</a></td>
 <td>최종 산출물의 구성, 영역 요약, 발행 전 검사</td>
 </tr>
@@ -1410,6 +1414,8 @@ $PY final_synthesis/src/03_analyze.py         # 집계와 판정 (약 10분). �
 $PY final_synthesis/src/03b_raw.py            # 원시 대 보정 비교 (약 15초)
 $PY final_synthesis/src/02c_acc.py            # ACC·10–90% 적중률 격자 성분 (약 1분)
 $PY final_synthesis/src/03c_acc.py            # ACC·적중률 집계 (약 1분)
+$PY final_synthesis/src/10_ext_run.py         # 확장 기법 실험 (약 9분)
+$PY final_synthesis/src/11_ext_analyze.py     # 확장 기법 판정 (약 5분)
 $PY final_synthesis/src/04_figures.py
 $PY final_synthesis/src/05_final_product.py   # 최종 산출물. 가중이나 검사에 문제가 있으면 종료 코드 1
 $PY final_synthesis/src/06_report.py
