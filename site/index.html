@@ -1860,6 +1860,7 @@ footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
 <li>종합판의 평년 혼합 가중과 R1 추세는 발행 7일 전까지 끝난 관측만 쓴다.</li>
 </ul>
 <h2 id="9-최종-설정과-운영-산출물">9. 최종 설정과 운영 산출물</h2>
+<p><strong>최종 적용 (2026-12-13 확정)</strong>: 네 상품 모두 <strong>M1</strong>, k=0, 고정 적합. 강수 주별만 삼분위 확률을 평년 확률과 섞는다. 6.6절의 확장 기법 9종은 채택하지 않았다. 조건을 통과했지만 효과가 작은 강수 주별 공간 평활·인접 발행 가중·PIT 재보정과, 기온 주별 적중률을 0.80에 맞춘 PIT 재보정은 보류하고 2026-08 이후 발행분으로 다시 판정한다. 확정 내용은 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/config/final_method.yaml">config/final_method.yaml</a>의 <code>extended_methods</code>에 있다.</p>
 <table>
 <thead>
 <tr>
@@ -1901,9 +1902,10 @@ footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
 </tr>
 </tbody>
 </table>
-<p>예시 발행분 <code>final_synthesis/output/20260727/</code>에는 상품별 NetCDF 4개(보정 멤버, 앙상블 평균, 편차, 분위수 P10–P90, 삼분위 확률과 혼합 전 확률, 평년 통계, 대체·품질 플래그, 원 멤버 번호, 원 리드·전망 리드, 남북 마스크), <code>area_summary.csv</code>(전체·남한·북한 66줄), <code>run_manifest.json</code>(입력·설정 해시, 검사 결과)이 있다. 생성: <code>final_synthesis/src/05_final_product.py [YYYYMMDD] [--weights 경로]</code>. 검사에 실패하면 발행 폴더를 바꾸지 않고 종료 코드 1로 끝난다.</p>
+<p>예시 발행분 <code>final_synthesis/output/20260727/</code>에는 상품별 NetCDF 4개(보정 멤버, 앙상블 평균, 편차, 분위수 P5·P10·P33·P50·P67·P90·P95, 삼분위 확률과 혼합 전 확률, 평년 통계, 대체·품질 플래그, 원 멤버 번호, 원 리드·전망 리드, 남북 마스크), <code>area_summary.csv</code>(전체·남한·북한 66줄), <code>run_manifest.json</code>(입력·설정 해시, 검사 결과)이 있다. 생성: <code>final_synthesis/src/05_final_product.py [YYYYMMDD] [--weights 경로]</code>. 검사에 실패하면 발행 폴더를 바꾸지 않고 종료 코드 1로 끝난다.</p>
 <ul>
 <li>20260727 발행분의 퍼짐 경고(영역평균 앙상블 표준편차가 평년 표준편차의 1.2배 초과): 강수 월별 M03 all 1.24배, 강수 월별 M03 north 1.52배.</li>
+<li>2027년 산출물(분위 범위, P5 값, 임계값 초과 확률)은 최종 멤버에서 계산한다. 분위수는 멤버의 type-7 분위다. 강수 주별의 삼분위 확률은 평년 혼합 확률이지만 분위수는 멤버 분위수라 둘이 정확히 맞지는 않는다. 최종 멤버의 10–90% 범위 적중률은 기온 주별 W03 약 0.72(범위가 좁다), 나머지 상품 0.79–0.82다(6.6절).</li>
 <li>운영 단계에서 새 발행분을 낼 때는 그 발행분의 혼합 가중(W01–W08)을 과거 성적으로 계산해 <code>--weights</code>로 넘겨야 한다. 이 계산 경로는 아직 없다(O04).</li>
 </ul>
 <h2 id="10-한계와-남은-일">10. 한계와 남은 일</h2>

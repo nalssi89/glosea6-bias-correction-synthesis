@@ -20,7 +20,7 @@ import xarray as xr
 
 from synth import FS, LEADS, ROOT, selection
 
-QLEVELS = np.array([0.1, 1 / 3, 0.5, 2 / 3, 0.9]); QNAMES = ["q10", "q33", "q50", "q66", "q90"]
+QLEVELS = np.array([0.05, 0.1, 1 / 3, 0.5, 2 / 3, 0.9, 0.95]); QNAMES = ["q05", "q10", "q33", "q50", "q66", "q90", "q95"]   # P5·P95는 2027 산출물 요구 (분위 범위, P5 값)
 CATS = ("bn", "nn", "an"); REGIONS = ("all", "south", "north")
 SPREAD_WARN = 1.2          # 영역평균 앙상블 표준편차 / 평년 표준편차가 이 값을 넘으면 경고 (§8.3). 실패로 처리하지 않는다
 MIN_CLIM_MM = 0.1          # 강수 평년이 이보다 작으면 평년비를 정의하지 않는다 (§3.5)

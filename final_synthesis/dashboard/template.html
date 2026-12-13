@@ -118,6 +118,14 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   <p class="lead">숫자는 보정 예측의 최우선 리드(W03, M01) CRPSS와 90% 구간이고, 아래에 같은 기준으로 잰 원시 GloSea6 값을 적었다. 기온은 온난화 추세를 반영한 기후값, 강수는 1991–2020 기후값이 기준이다. 0보다 크면 기준보다 좋다.</p>
   <div class="grid g4" id="tiles"></div>
   <ul class="facts" id="facts"></ul>
+  <h3>최종 적용 (2026-12-13 확정)</h3>
+  <table class="terms"><tr><th>상품</th><th>적용</th><th>확률</th></tr>
+   <tr><td>기온 주별</td><td>M1, 학습 30년(없으면 24년)</td><td>멤버 비율</td></tr>
+   <tr><td>기온 월별</td><td>M1, 학습 24년</td><td>멤버 비율</td></tr>
+   <tr><td>강수 주별</td><td>M1, 학습 30년(없으면 24년)</td><td>멤버 비율 + 평년 확률 혼합</td></tr>
+   <tr><td>강수 월별</td><td>M1, 학습 24년</td><td>멤버 비율</td></tr></table>
+  <p class="note">분위수는 최종 멤버의 P5·P10·P33·P50·P67·P90·P95를 산출물에 넣는다. 강수 주별 혼합 가중은 리드별로 과거 성적에서 정한다.</p>
+  <p class="note">확장 기법 9종은 채택하지 않았다. 강수 주별 공간 평활·인접 발행 가중·PIT 재보정(조건 통과, 효과 1% 미만)과 기온 주별 PIT 재보정(적중률 0.72→0.80)은 보류하고 2026-08 이후 발행분으로 다시 판정한다. <a href="#ext">확장 기법</a> 참고.</p>
 </section>
 
 <section id="raw">
