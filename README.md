@@ -3,6 +3,7 @@
 기상청 GloSea6 실예측(2022-03-07 ~ 2026-07-27 발행 230회)의 한반도 기온·강수 주별(W01–W08)·월별(M01–M03) 예측을 ERA5 0.25° 육상 403격자 기준으로 편의보정하고 검증한 프로젝트다. 같은 구현계획서(v4.6)를 세 구현(Claude·Gemini·GPT)이 따로 구현했고, `final_synthesis/`가 세 결과를 한 채점기로 다시 채점해 최종 설정을 정했다.
 
 - **종합 문서 (재현 절차 포함)**: [REPORT.md](REPORT.md)
+- **M1 방법·검증 상세 보고서**: [M1_REPORT.md](M1_REPORT.md) ([웹](https://nalssi89.github.io/glosea6-bias-correction-synthesis/docs/m1_report.html)): 식, 계산 절차, 보정량, 원시 대비 검증
 - **웹에서 보기**: https://nalssi89.github.io/glosea6-bias-correction-synthesis/
   - [검증 대시보드](https://nalssi89.github.io/glosea6-bias-correction-synthesis/dashboard/): 리드별 숙련도, 설정 판정, 신뢰도, 지도, 최근 발행분
   - [원시 대 보정](https://nalssi89.github.io/glosea6-bias-correction-synthesis/dashboard/#raw): GloSea6 원시 예측과 보정 예측 비교

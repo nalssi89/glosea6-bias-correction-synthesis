@@ -1,0 +1,143 @@
+{
+ "type": "line",
+ "data": [
+  {
+   "month": "1월",
+   "series": "강수 주별 W03",
+   "v": 0.93
+  },
+  {
+   "month": "2월",
+   "series": "강수 주별 W03",
+   "v": 0.949
+  },
+  {
+   "month": "3월",
+   "series": "강수 주별 W03",
+   "v": 0.734
+  },
+  {
+   "month": "4월",
+   "series": "강수 주별 W03",
+   "v": 0.849
+  },
+  {
+   "month": "5월",
+   "series": "강수 주별 W03",
+   "v": 0.96
+  },
+  {
+   "month": "6월",
+   "series": "강수 주별 W03",
+   "v": 1.007
+  },
+  {
+   "month": "7월",
+   "series": "강수 주별 W03",
+   "v": 1.187
+  },
+  {
+   "month": "8월",
+   "series": "강수 주별 W03",
+   "v": 1.081
+  },
+  {
+   "month": "9월",
+   "series": "강수 주별 W03",
+   "v": 1.08
+  },
+  {
+   "month": "10월",
+   "series": "강수 주별 W03",
+   "v": 1.065
+  },
+  {
+   "month": "11월",
+   "series": "강수 주별 W03",
+   "v": 1.162
+  },
+  {
+   "month": "12월",
+   "series": "강수 주별 W03",
+   "v": 0.878
+  },
+  {
+   "month": "1월",
+   "series": "강수 월별 M01",
+   "v": 0.866
+  },
+  {
+   "month": "2월",
+   "series": "강수 월별 M01",
+   "v": 0.915
+  },
+  {
+   "month": "3월",
+   "series": "강수 월별 M01",
+   "v": 0.73
+  },
+  {
+   "month": "4월",
+   "series": "강수 월별 M01",
+   "v": 0.819
+  },
+  {
+   "month": "5월",
+   "series": "강수 월별 M01",
+   "v": 0.956
+  },
+  {
+   "month": "6월",
+   "series": "강수 월별 M01",
+   "v": 0.961
+  },
+  {
+   "month": "7월",
+   "series": "강수 월별 M01",
+   "v": 1.275
+  },
+  {
+   "month": "8월",
+   "series": "강수 월별 M01",
+   "v": 1.242
+  },
+  {
+   "month": "9월",
+   "series": "강수 월별 M01",
+   "v": 0.962
+  },
+  {
+   "month": "10월",
+   "series": "강수 월별 M01",
+   "v": 1.111
+  },
+  {
+   "month": "11월",
+   "series": "강수 월별 M01",
+   "v": 1.15
+  },
+  {
+   "month": "12월",
+   "series": "강수 월별 M01",
+   "v": 0.824
+  }
+ ],
+ "encoding": {
+  "x": "month",
+  "y": "v",
+  "series": "series"
+ },
+ "options": {
+  "locale": "ko-KR",
+  "showLabels": false,
+  "format": {
+   "minimumFractionDigits": 2,
+   "maximumFractionDigits": 2
+  }
+ },
+ "card": {
+  "title": "목표 시작월별 평균 M1 강수 보정비 r, 최우선 리드",
+  "takeaway": "봄(3–4월)과 겨울에는 줄이고 여름·가을에는 늘린다. 1에서 떨어진 정도는 ±30% 이내다",
+  "legend": "auto"
+ }
+}

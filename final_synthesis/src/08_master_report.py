@@ -446,6 +446,8 @@ add("```sh\nPY=gemini/.venv/bin/python\nmkdir -p final_synthesis/work/archive\n"
     "$PY final_synthesis/src/06_report.py          # final_synthesis/README.md\n"
     "$PY final_synthesis/src/07_dashboard.py       # 검증 대시보드\n"
     "$PY final_synthesis/src/08_master_report.py   # 이 문서 (REPORT.md)\n"
+    "$PY final_synthesis/src/12_m1_fields.py       # M1 보정량 요약 (약 10초)\n"
+    "$PY final_synthesis/src/13_m1_report.py       # M1 상세 보고서 (M1_REPORT.md)\n"
     "$PY -m pytest final_synthesis/tests -q        # 회귀 시험 55개\n"
     "uv run --no-project --python 3.12 --with markdown==3.7 python final_synthesis/src/09_site.py   # GitHub Pages용 site/\n```\n")
 add("### 11.4 결과 대조\n")
@@ -457,11 +459,12 @@ add("- 점검 폴더의 `completion_audit/checks/`에는 독립 검산 코드가
 add("## 12. 저장소 구조와 문서 지도\n")
 add(table(["경로", "내용"], [
     ["`REPORT.md`", "이 문서"],
+    ["`M1_REPORT.md`", "최종 기법 M1의 방법·보정량·검증 상세 보고서 (`final_synthesis/src/12_m1_fields.py`, `13_m1_report.py`)"],
     ["`docs/implementation_plan.md`", "구현계획서 v4.6 (최종). 이전 판 `implementation_plan_v*.md`, 검토서 `implementation_plan_review_*.md`, `gpt.md`"],
     ["`docs/model_results.md`, `docs/lead_results.md`, `docs/final_recommendation.md`", "세 구현 결과의 중간 종합 (final_synthesis 이전, 최종은 final_synthesis가 대체)"],
     ["`docs/pilot_scripts/`, `docs/verify_*.py`", "계획 단계의 사전 시험과 검토 재현 코드"],
     ["`claude/`, `gemini/`, `gpt/`", "세 구현 (`src/ocp`, `configs`, `scripts`, `tests`, `reports`). `data/`, `results/`, `.venv`는 저장소에서 뺐다(다시 생성)"],
-    ["`final_synthesis/`", "종합 검증: `src/`(01–09), `config/`, `results/`(표와 점수 성분), `charts/`, `output/20260727/`, `dashboard/`, `tests/`, `README.md`"],
+    ["`final_synthesis/`", "종합 검증: `src/`(01–13), `config/`, `results/`(표와 점수 성분), `charts/`, `output/20260727/`, `dashboard/`, `tests/`, `README.md`"],
     ["`completion_audit/`", "외부 완결성 점검 기록 (수정하지 않음)"],
     ["`ERA5_ASOS/README.md`, `Pre_Task/asos_kma62_station_coordinates.csv`", "입력 자료 설명과 지점 좌표 (자료 본체는 제외)"],
     ["`site/`", "GitHub Pages에 올리는 정적 사이트 (`09_site.py`가 생성)"]], ["---", "---"]))

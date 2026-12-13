@@ -28,7 +28,7 @@ main blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--accen
 .hero a b{display:block;font-size:15px;margin-bottom:3px}.hero a span{font-size:12.5px;color:var(--ink2)}.hero a:hover{border-color:var(--accent)}
 footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}main{padding:20px 16px}.top a.gh{margin-left:0}}
-</style></head><body><div class="top"><div class="in"><b>GloSea6 편의보정</b><a href="index.html" class="on">종합 문서</a><a href="dashboard/index.html">검증 대시보드</a><a href="dashboard/index.html#raw">원시 대 보정</a><details><summary>세부 문서 ▾</summary><div class="menu"><a href="docs/final_synthesis.html">종합 검증 보고서</a><a href="docs/implementation_plan.html">구현계획서 v4.6</a><a href="docs/claude_report.html">Claude 구현 보고서</a><a href="docs/gemini_report.html">Gemini 구현 보고서</a><a href="docs/gpt_report.html">GPT 구현 보고서</a><a href="docs/completion_audit.html">완결성 점검</a><a href="docs/era5_asos.html">관측 자료 설명</a></div></details><a class="gh" href="https://github.com/nalssi89/glosea6-bias-correction-synthesis">GitHub 저장소</a></div></div><div class="wrap"><nav class="toc"><div class="t">종합 문서</div><div class="toc">
+</style></head><body><div class="top"><div class="in"><b>GloSea6 편의보정</b><a href="index.html" class="on">종합 문서</a><a href="dashboard/index.html">검증 대시보드</a><a href="dashboard/index.html#raw">원시 대 보정</a><details><summary>세부 문서 ▾</summary><div class="menu"><a href="docs/m1_report.html">M1 방법·검증 보고서</a><a href="docs/final_synthesis.html">종합 검증 보고서</a><a href="docs/implementation_plan.html">구현계획서 v4.6</a><a href="docs/claude_report.html">Claude 구현 보고서</a><a href="docs/gemini_report.html">Gemini 구현 보고서</a><a href="docs/gpt_report.html">GPT 구현 보고서</a><a href="docs/completion_audit.html">완결성 점검</a><a href="docs/era5_asos.html">관측 자료 설명</a></div></details><a class="gh" href="https://github.com/nalssi89/glosea6-bias-correction-synthesis">GitHub 저장소</a></div></div><div class="wrap"><nav class="toc"><div class="t">종합 문서</div><div class="toc">
 <ul>
 <li><a href="#목차">목차</a></li>
 <li><a href="#1-요약">1. 요약</a></li>
@@ -1975,6 +1975,8 @@ $PY final_synthesis/src/05_final_product.py   # 최종 산출물 예시 (2026072
 $PY final_synthesis/src/06_report.py          # final_synthesis/README.md
 $PY final_synthesis/src/07_dashboard.py       # 검증 대시보드
 $PY final_synthesis/src/08_master_report.py   # 이 문서 (REPORT.md)
+$PY final_synthesis/src/12_m1_fields.py       # M1 보정량 요약 (약 10초)
+$PY final_synthesis/src/13_m1_report.py       # M1 상세 보고서 (M1_REPORT.md)
 $PY -m pytest final_synthesis/tests -q        # 회귀 시험 55개
 uv run --no-project --python 3.12 --with markdown==3.7 python final_synthesis/src/09_site.py   # GitHub Pages용 site/
 </code></pre>
@@ -1998,6 +2000,10 @@ uv run --no-project --python 3.12 --with markdown==3.7 python final_synthesis/sr
 <td>이 문서</td>
 </tr>
 <tr>
+<td><code>M1_REPORT.md</code></td>
+<td>최종 기법 M1의 방법·보정량·검증 상세 보고서 (<code>final_synthesis/src/12_m1_fields.py</code>, <code>13_m1_report.py</code>)</td>
+</tr>
+<tr>
 <td><code>docs/implementation_plan.md</code></td>
 <td>구현계획서 v4.6 (최종). 이전 판 <code>implementation_plan_v*.md</code>, 검토서 <code>implementation_plan_review_*.md</code>, <code>gpt.md</code></td>
 </tr>
@@ -2015,7 +2021,7 @@ uv run --no-project --python 3.12 --with markdown==3.7 python final_synthesis/sr
 </tr>
 <tr>
 <td><code>final_synthesis/</code></td>
-<td>종합 검증: <code>src/</code>(01–09), <code>config/</code>, <code>results/</code>(표와 점수 성분), <code>charts/</code>, <code>output/20260727/</code>, <code>dashboard/</code>, <code>tests/</code>, <code>README.md</code></td>
+<td>종합 검증: <code>src/</code>(01–13), <code>config/</code>, <code>results/</code>(표와 점수 성분), <code>charts/</code>, <code>output/20260727/</code>, <code>dashboard/</code>, <code>tests/</code>, <code>README.md</code></td>
 </tr>
 <tr>
 <td><code>completion_audit/</code></td>

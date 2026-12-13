@@ -1,0 +1,143 @@
+{
+ "type": "line",
+ "data": [
+  {
+   "month": "1월",
+   "series": "기온 주별 W03",
+   "v": 1.936
+  },
+  {
+   "month": "2월",
+   "series": "기온 주별 W03",
+   "v": 2.271
+  },
+  {
+   "month": "3월",
+   "series": "기온 주별 W03",
+   "v": 1.559
+  },
+  {
+   "month": "4월",
+   "series": "기온 주별 W03",
+   "v": 1.345
+  },
+  {
+   "month": "5월",
+   "series": "기온 주별 W03",
+   "v": 1.132
+  },
+  {
+   "month": "6월",
+   "series": "기온 주별 W03",
+   "v": 0.601
+  },
+  {
+   "month": "7월",
+   "series": "기온 주별 W03",
+   "v": -0.175
+  },
+  {
+   "month": "8월",
+   "series": "기온 주별 W03",
+   "v": -0.046
+  },
+  {
+   "month": "9월",
+   "series": "기온 주별 W03",
+   "v": 0.092
+  },
+  {
+   "month": "10월",
+   "series": "기온 주별 W03",
+   "v": 0.146
+  },
+  {
+   "month": "11월",
+   "series": "기온 주별 W03",
+   "v": 0.27
+  },
+  {
+   "month": "12월",
+   "series": "기온 주별 W03",
+   "v": 0.786
+  },
+  {
+   "month": "1월",
+   "series": "기온 월별 M01",
+   "v": 1.796
+  },
+  {
+   "month": "2월",
+   "series": "기온 월별 M01",
+   "v": 2.744
+  },
+  {
+   "month": "3월",
+   "series": "기온 월별 M01",
+   "v": 2.035
+  },
+  {
+   "month": "4월",
+   "series": "기온 월별 M01",
+   "v": 1.765
+  },
+  {
+   "month": "5월",
+   "series": "기온 월별 M01",
+   "v": 1.168
+  },
+  {
+   "month": "6월",
+   "series": "기온 월별 M01",
+   "v": 0.541
+  },
+  {
+   "month": "7월",
+   "series": "기온 월별 M01",
+   "v": -0.288
+  },
+  {
+   "month": "8월",
+   "series": "기온 월별 M01",
+   "v": -0.183
+  },
+  {
+   "month": "9월",
+   "series": "기온 월별 M01",
+   "v": 0.087
+  },
+  {
+   "month": "10월",
+   "series": "기온 월별 M01",
+   "v": 0.096
+  },
+  {
+   "month": "11월",
+   "series": "기온 월별 M01",
+   "v": 0.042
+  },
+  {
+   "month": "12월",
+   "series": "기온 월별 M01",
+   "v": 0.509
+  }
+ ],
+ "encoding": {
+  "x": "month",
+  "y": "v",
+  "series": "series"
+ },
+ "options": {
+  "locale": "ko-KR",
+  "showLabels": false,
+  "format": {
+   "minimumFractionDigits": 2,
+   "maximumFractionDigits": 2
+  }
+ },
+ "card": {
+  "title": "목표 시작월별 평균 M1 기온 보정량 δ (℃), 최우선 리드",
+  "takeaway": "겨울·봄에는 모델이 2 ℃ 안팎 차가워 크게 올리고, 여름에는 거의 보정하지 않는다",
+  "legend": "auto"
+ }
+}
