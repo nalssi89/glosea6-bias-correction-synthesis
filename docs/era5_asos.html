@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한반도 ERA5 일자료 + 남한 ASOS 66지점 일자료 (1991–2026)</title><style>
+:root{--bg:#F3F5F8;--card:#fff;--ink:#14171B;--ink2:#5D6570;--line:rgba(20,23,27,.09);--grid:#E6E9ED;--accent:#0B8FD8;--raw:#8E5BB5}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top b{font-size:15px;margin-right:6px}.top a{font-size:13.5px;color:var(--ink);text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.top a.on{background:var(--ink);color:#fff;border-color:var(--ink)}.top a.gh{margin-left:auto}
+.top details{position:relative}.top summary{list-style:none;cursor:pointer;font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.top summary::-webkit-details-marker{display:none}.top details[open] .menu{display:flex}
+.menu{display:none;position:absolute;top:36px;left:0;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);min-width:200px}
+.menu a{border:0;border-radius:8px}.menu a:hover{background:var(--bg)}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+nav.toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:13px}
+nav.toc ul{list-style:none;margin:0;padding-left:10px}nav.toc>div>ul{padding-left:0}nav.toc a{color:var(--ink2);text-decoration:none;display:block;padding:2px 4px;border-radius:6px}
+nav.toc a:hover,nav.toc a.cur{color:var(--ink);background:var(--bg)}nav.toc .t{font-weight:700;margin:0 4px 6px;color:var(--ink)}
+main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 38px;min-width:0}
+main h1{font-size:28px;line-height:1.3;margin:0 0 12px}main h2{font-size:22px;margin:38px 0 10px;padding-top:12px;border-top:1px solid var(--grid)}
+main h3{font-size:17px;margin:26px 0 8px}main h4{font-size:15px}
+main a{color:#0A6FB0}main img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+main table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;display:block;overflow-x:auto;max-width:100%;margin:10px 0 16px}
+main th,main td{border-bottom:1px solid var(--grid);padding:6px 10px;vertical-align:top}main th{background:#F7F9FB;text-align:left;white-space:nowrap}
+main{overflow-wrap:anywhere}main code{overflow-wrap:anywhere;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+main pre{background:#0F1720;color:#E6EDF3;padding:14px 16px;border-radius:10px;overflow:auto;font-size:12.5px;line-height:1.55}main pre code{background:none;color:inherit;padding:0;overflow-wrap:normal}
+main blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--accent);background:#F4F9FD;border-radius:6px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:6px 0 22px}
+.hero a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(180deg,#fff,#F7FAFD)}
+.hero a b{display:block;font-size:15px;margin-bottom:3px}.hero a span{font-size:12.5px;color:var(--ink2)}.hero a:hover{border-color:var(--accent)}
+footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}main{padding:20px 16px}.top a.gh{margin-left:0}}
+</style></head><body><div class="top"><div class="in"><b>GloSea6 편의보정</b><a href="../index.html" class="">종합 문서</a><a href="../dashboard/index.html">검증 대시보드</a><a href="../dashboard/index.html#raw">원시 대 보정</a><details><summary>세부 문서 ▾</summary><div class="menu"><a href="final_synthesis.html">종합 검증 보고서</a><a href="implementation_plan.html">구현계획서 v4.6</a><a href="claude_report.html">Claude 구현 보고서</a><a href="gemini_report.html">Gemini 구현 보고서</a><a href="gpt_report.html">GPT 구현 보고서</a><a href="completion_audit.html">완결성 점검</a><a href="era5_asos.html">관측 자료 설명</a></div></details><a class="gh" href="https://github.com/nalssi89/glosea6-bias-correction-synthesis">GitHub 저장소</a></div></div><div class="wrap"><nav class="toc"><div class="t">관측 자료 설명</div><div class="toc">
+<ul>
+<li><a href="#내용">내용</a></li>
+<li><a href="#처리-방법과-주의">처리 방법과 주의</a></li>
+<li><a href="#읽기">읽기</a></li>
+<li><a href="#출처와-이용-조건">출처와 이용 조건</a></li>
+<li><a href="#다시-만들기">다시 만들기</a></li>
+</ul>
+</div>
+</nav><main><h1 id="한반도-era5-일자료-남한-asos-66지점-일자료-19912026">한반도 ERA5 일자료 + 남한 ASOS 66지점 일자료 (1991–2026)</h1>
+<p>파일 하나: <code>korea_era5_asos66_daily_1991_2026.nc</code> (NetCDF4, zlib 압축, 약 169 MB)</p>
+<p>GloSea6 편의보정 벤치마크에서 관측으로 쓴 자료 중 따로 받은 두 가지를 값 변경 없이 묶었다.
+- ERA5: ECMWF ARCO 저장소에서 받음
+- 남한 ASOS: 기상청 API허브에서 받음</p>
+<p>GloSea6 원자료 압축 파일에 들어 있던 ASOS 62지점 CSV(<code>data/pairs/asos_kma62_daily.csv</code>)는 이 66지점에 모두 들어 있어서 따로 넣지 않았다.</p>
+<h2 id="내용">내용</h2>
+<table>
+<thead>
+<tr>
+<th>변수</th>
+<th>차원</th>
+<th>단위</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t2m</code></td>
+<td>time, latitude, longitude</td>
+<td>°C</td>
+<td>ERA5 2 m 기온 KST 일평균(00–23시 KST 매시 값 24개 평균)</td>
+</tr>
+<tr>
+<td><code>tp</code></td>
+<td>time, latitude, longitude</td>
+<td>mm</td>
+<td>ERA5 강수 KST 일합계(01–24시 KST에 끝나는 1시간 누적 24개 합)</td>
+</tr>
+<tr>
+<td><code>land_mask</code></td>
+<td>latitude, longitude</td>
+<td>0/1</td>
+<td>벤치마크 산출 영역, 한반도 육상 403격자</td>
+</tr>
+<tr>
+<td><code>land_mask_south</code> / <code>land_mask_north</code></td>
+<td>latitude, longitude</td>
+<td>0/1</td>
+<td>남한(제주 포함) 178격자 / 북한 225격자</td>
+</tr>
+<tr>
+<td><code>stn_tmean</code>, <code>stn_tmax</code>, <code>stn_tmin</code></td>
+<td>time, station</td>
+<td>°C</td>
+<td>ASOS 일평균·최고·최저 기온</td>
+</tr>
+<tr>
+<td><code>stn_prcp</code></td>
+<td>time, station</td>
+<td>mm</td>
+<td>ASOS 일강수량. 원값 −9를 0으로 바꿈(벤치마크와 같은 처리)</td>
+</tr>
+<tr>
+<td><code>stn_prcp_flag</code></td>
+<td>time, station</td>
+<td>−1/0/1</td>
+<td>1 = 원값이 −9였음(무강수와 결측을 구분할 수 없음), 0 = 측정값, −1 = 그날 기록 없음</td>
+</tr>
+<tr>
+<td><code>stn_lat</code>, <code>stn_lon</code>, <code>stn_height</code></td>
+<td>station</td>
+<td>°, m</td>
+<td>지점 위치와 해발고도</td>
+</tr>
+<tr>
+<td><code>stn_name</code>, <code>stn_group</code></td>
+<td>station</td>
+<td></td>
+<td>지점명, 묶음(<code>내륙62</code> 62지점, <code>제주4</code> 4지점)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>좌표</strong></p>
+<table>
+<thead>
+<tr>
+<th>좌표</th>
+<th>범위</th>
+<th>개수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code></td>
+<td>1991-01-01 – 2026-11-30, 하루 간격</td>
+<td>13,118</td>
+</tr>
+<tr>
+<td><code>latitude</code></td>
+<td>45.0 → 31.0 (<strong>내림차순</strong>), 0.25° 간격</td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>longitude</code></td>
+<td>122.0 → 134.0, 0.25° 간격</td>
+<td>49</td>
+</tr>
+<tr>
+<td><code>station</code></td>
+<td>기상청 지점번호</td>
+<td>66</td>
+</tr>
+</tbody>
+</table>
+<h2 id="처리-방법과-주의">처리 방법과 주의</h2>
+<ul>
+<li><strong>날짜 경계는 한국표준시(KST, UTC+9)다.</strong> UTC 일 기준인 일반 ERA5 일자료와 하루 경계가 9시간 다르다.</li>
+<li><strong>ERA5는 원래 0.25° 격자를 잘라내기만 했다.</strong> 보간은 하지 않았다. 매시 값 24개가 다 있는 날만 담았다. 2026-11-29와 2026-11-30은 ERA5가 아직 없어 NaN이다(ASOS는 있음).</li>
+<li><strong>ASOS 기온 결측(−9 계열)은 NaN이다.</strong> 66지점 × 13,118일 중 24일치 지점-일은 기록이 없다(<code>stn_prcp_flag == -1</code>).</li>
+<li><strong>ASOS 강수 원값 −9는 해석에 주의해야 한다.</strong> 이 API에서 −9는 "강수 없음"과 "결측"을 모두 뜻한다. 이 파일은 벤치마크처럼 0 mm로 두었다. 다른 규칙을 쓰려면 <code>stn_prcp_flag == 1</code>인 칸을 바꾸면 된다.</li>
+<li><strong>ASOS 기온은 float32로 저장했다.</strong> 원자료(0.1 °C 단위)와의 차이는 2e−6 이하다. ERA5 값은 원본과 비트 단위로 같다.</li>
+</ul>
+<h2 id="읽기">읽기</h2>
+<p>Python (xarray):</p>
+<pre><code class="language-python">import xarray as xr
+d = xr.open_dataset(&quot;korea_era5_asos66_daily_1991_2026.nc&quot;)
+seoul = d.sel(station=108)                                   # 서울 지점
+grid = d.t2m.sel(latitude=seoul.stn_lat, longitude=seoul.stn_lon, method=&quot;nearest&quot;)
+land = d.t2m.where(d.land_mask == 1).mean((&quot;latitude&quot;, &quot;longitude&quot;))   # 육상 평균
+</code></pre>
+<p>R (ncdf4):</p>
+<pre><code class="language-r">library(ncdf4); nc &lt;- nc_open(&quot;korea_era5_asos66_daily_1991_2026.nc&quot;)
+t2m &lt;- ncvar_get(nc, &quot;t2m&quot;)      # [longitude, latitude, time] 순서
+</code></pre>
+<p>CDO:</p>
+<pre><code class="language-bash">cdo -selname,t2m,tp korea_era5_asos66_daily_1991_2026.nc era5_only.nc
+</code></pre>
+<h2 id="출처와-이용-조건">출처와 이용 조건</h2>
+<ul>
+<li>ERA5: Copernicus Climate Change Service (C3S). 쓸 때 "Contains modified Copernicus Climate Change Service information [2026]"을 밝히고 Hersbach et al. (2020), <em>Q. J. R. Meteorol. Soc.</em>, 146, 1999–2049를 인용한다.</li>
+<li>ASOS: 기상청 API허브(apihub.kma.go.kr) 지상관측 일자료(<code>kma_sfcdd3</code>). 기상청 공공데이터 이용 조건을 따른다.</li>
+</ul>
+<h2 id="다시-만들기">다시 만들기</h2>
+<p>벤치마크 저장소 루트에서:</p>
+<pre><code class="language-bash">.venv/bin/python -I src/data/export_obs.py data/era5_kst/era5_kst_daily_1991_2026.nc data/obs/asos66_daily_raw.parquet data/static/asos66_stations_meta.csv data/static/korea_land_mask_025deg.npz data/share/korea_era5_asos66_daily_1991_2026.nc
+</code></pre>
+<p>원자료 수집 스크립트:
+- ERA5: <code>src/data/era5_arco.py</code>
+- ASOS: <code>src/data/asos_fetch.py</code></p><footer>원본: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/ERA5_ASOS/README.md">ERA5_ASOS/README.md</a> · 이 페이지는 <code>final_synthesis/src/09_site.py</code>가 만들었다.</footer></main></div><script>
+const links=[...document.querySelectorAll('nav.toc a')],heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+addEventListener('scroll',()=>{let c=null;for(const h of heads){if(h.getBoundingClientRect().top<90)c=h}links.forEach(a=>a.classList.toggle('cur',c&&decodeURIComponent(a.hash.slice(1))===c.id))},{passive:true});
+</script></body></html>
