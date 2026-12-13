@@ -1,0 +1,17 @@
+# Track S (§3, KMA62 regional mean, ASOS): baselines and the Stage 1b combinations without region pooling
+common:
+  M0: "M0"
+  M1: "M1"
+  M2: "M2"
+  M3: "M3"
+  M5: "M5"
+  M7: "M7"
+  M7w: "M7 pool=w52"
+  M8: "M8"
+  M8w: "M8 pool=w52"
+t15m:
+  M2_infl: "M2 match=infl"
+  M3_infl: "M3 match=infl"
+prcp:
+  M4: "M4"
+  M4_dq: "M4 dq=1"

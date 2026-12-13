@@ -1,0 +1,6 @@
+{"command": ["scripts/09_publish.py", "--workers", "4"], "seconds": 29.85625633300515, "platform": "darwin", "child_peak_rss_high_water": 786612224}
+{"command": ["scripts/10_check.py"], "seconds": 24.420202624984086, "platform": "darwin", "child_peak_rss_high_water": 786612224}
+{"command": ["scripts/12_charts.py"], "seconds": 13.203406500048004, "platform": "darwin", "child_peak_rss_high_water": 919044096}
+{"command": ["scripts/04_regression.py"], "seconds": 8.635075790982228, "platform": "darwin", "child_peak_rss_high_water": 914784256}
+{"command": ["-m", "pytest", "-q", "tests/test_archive.py"], "seconds": 12.903519415995106, "platform": "darwin", "child_peak_rss_high_water": 1197850624}
+{"command": ["-m", "pytest", "-q", "tests/test_core.py"], "seconds": 0.4594217920093797, "platform": "darwin", "child_peak_rss_high_water": 142671872}

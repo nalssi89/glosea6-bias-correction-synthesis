@@ -1,0 +1,140 @@
+{
+  "type": "bar",
+  "data": [
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M0 RAW",
+      "crpss": -0.3347
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M1 평균편차",
+      "crpss": -0.0084
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M5 DQM/QM",
+      "crpss": -0.0413
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M3 EQM",
+      "crpss": -0.0111
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M7 회귀",
+      "crpss": 0.0069
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M8 EMOS",
+      "crpss": 0.008
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M0 RAW",
+      "crpss": -0.9318
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M1 평균편차",
+      "crpss": -0.0195
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M5 DQM/QM",
+      "crpss": -0.0547
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M3 EQM",
+      "crpss": -0.041
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M7 회귀",
+      "crpss": 0.0185
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M8 EMOS",
+      "crpss": 0.0201
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M0 RAW",
+      "crpss": -0.0581
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M1 평균편차",
+      "crpss": -0.0272
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M5 DQM/QM",
+      "crpss": -0.0437
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M3 EQM",
+      "crpss": -0.0099
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M7 회귀",
+      "crpss": -0.1735
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M8 EMOS",
+      "crpss": -0.0239
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M0 RAW",
+      "crpss": -0.2123
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M1 평균편차",
+      "crpss": -0.0726
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M5 DQM/QM",
+      "crpss": -0.0439
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M3 EQM",
+      "crpss": -0.0285
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M7 회귀",
+      "crpss": -1.2264
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M8 EMOS",
+      "crpss": -0.0127
+    }
+  ],
+  "encoding": {
+    "x": "target",
+    "y": "crpss",
+    "series": "method"
+  },
+  "options": {
+    "layout": "grouped"
+  },
+  "card": {
+    "number": "01",
+    "title": "실험 A(157회×24년) 기법별 403격자 CRPSS 스코어카드",
+    "subtitle": "ERA5 0.25° 한반도 육상 403격자 · 12달력월 균등 집계",
+    "takeaway": "정체기 hindcast(1993–2016)에서는 기온 M7·M8, 강수 M4·M8(CSGD)이 우세",
+    "legend": "auto"
+  }
+}

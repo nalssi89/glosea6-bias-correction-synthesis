@@ -1,0 +1,177 @@
+{
+  "type": "line",
+  "data": [
+    {
+      "lead": "W01",
+      "method": "M0 RAW",
+      "crpss": 0.3418
+    },
+    {
+      "lead": "W02",
+      "method": "M0 RAW",
+      "crpss": 0.1393
+    },
+    {
+      "lead": "W03",
+      "method": "M0 RAW",
+      "crpss": 0.0005
+    },
+    {
+      "lead": "W04",
+      "method": "M0 RAW",
+      "crpss": -0.0679
+    },
+    {
+      "lead": "W05",
+      "method": "M0 RAW",
+      "crpss": -0.08
+    },
+    {
+      "lead": "W06",
+      "method": "M0 RAW",
+      "crpss": -0.0883
+    },
+    {
+      "lead": "W07",
+      "method": "M0 RAW",
+      "crpss": -0.0936
+    },
+    {
+      "lead": "W08",
+      "method": "M0 RAW",
+      "crpss": -0.0954
+    },
+    {
+      "lead": "W01",
+      "method": "M1 평균편차",
+      "crpss": 0.6412
+    },
+    {
+      "lead": "W02",
+      "method": "M1 평균편차",
+      "crpss": 0.3574
+    },
+    {
+      "lead": "W03",
+      "method": "M1 평균편차",
+      "crpss": 0.2018
+    },
+    {
+      "lead": "W04",
+      "method": "M1 평균편차",
+      "crpss": 0.1394
+    },
+    {
+      "lead": "W05",
+      "method": "M1 평균편차",
+      "crpss": 0.137
+    },
+    {
+      "lead": "W06",
+      "method": "M1 평균편차",
+      "crpss": 0.1551
+    },
+    {
+      "lead": "W07",
+      "method": "M1 평균편차",
+      "crpss": 0.1539
+    },
+    {
+      "lead": "W08",
+      "method": "M1 평균편차",
+      "crpss": 0.1407
+    },
+    {
+      "lead": "W01",
+      "method": "M5 DQM",
+      "crpss": 0.5312
+    },
+    {
+      "lead": "W02",
+      "method": "M5 DQM",
+      "crpss": 0.2291
+    },
+    {
+      "lead": "W03",
+      "method": "M5 DQM",
+      "crpss": 0.068
+    },
+    {
+      "lead": "W04",
+      "method": "M5 DQM",
+      "crpss": 0.0045
+    },
+    {
+      "lead": "W05",
+      "method": "M5 DQM",
+      "crpss": -0.0017
+    },
+    {
+      "lead": "W06",
+      "method": "M5 DQM",
+      "crpss": 0.0187
+    },
+    {
+      "lead": "W07",
+      "method": "M5 DQM",
+      "crpss": 0.0151
+    },
+    {
+      "lead": "W08",
+      "method": "M5 DQM",
+      "crpss": -0.0031
+    },
+    {
+      "lead": "W01",
+      "method": "주 후보",
+      "crpss": 0.6286
+    },
+    {
+      "lead": "W02",
+      "method": "주 후보",
+      "crpss": 0.3386
+    },
+    {
+      "lead": "W03",
+      "method": "주 후보",
+      "crpss": 0.1853
+    },
+    {
+      "lead": "W04",
+      "method": "주 후보",
+      "crpss": 0.12
+    },
+    {
+      "lead": "W05",
+      "method": "주 후보",
+      "crpss": 0.0983
+    },
+    {
+      "lead": "W06",
+      "method": "주 후보",
+      "crpss": 0.1041
+    },
+    {
+      "lead": "W07",
+      "method": "주 후보",
+      "crpss": 0.1054
+    },
+    {
+      "lead": "W08",
+      "method": "주 후보",
+      "crpss": 0.1018
+    }
+  ],
+  "encoding": {
+    "x": "lead",
+    "y": "crpss",
+    "series": "method"
+  },
+  "card": {
+    "number": "02",
+    "title": "실험 B(2022–2026 독립검증) 주별 기온 리드별 CRPSS",
+    "subtitle": "403격자 면적가중 · W03–W06 현업 핵심 전망 구간 포함",
+    "takeaway": "고온기 독립검증에서는 온난화 신호를 보존하는 M1 평균편차 보정이 전 리드에서 가장 안정적",
+    "legend": "auto"
+  }
+}

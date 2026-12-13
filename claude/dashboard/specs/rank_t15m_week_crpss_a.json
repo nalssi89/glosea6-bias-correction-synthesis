@@ -1,0 +1,88 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "기법": "M2_infl MVA",
+   "실험 A CRPSS": 0.0539
+  },
+  {
+   "기법": "M3_infl EQM",
+   "실험 A CRPSS": 0.036
+  },
+  {
+   "기법": "M5_infl Pre_Task식",
+   "실험 A CRPSS": 0.0236
+  },
+  {
+   "기법": "M7w 회귀",
+   "실험 A CRPSS": 0.009
+  },
+  {
+   "기법": "M7_k1 회귀",
+   "실험 A CRPSS": 0.0086
+  },
+  {
+   "기법": "M8w EMOS",
+   "실험 A CRPSS": 0.0064
+  },
+  {
+   "기법": "M8w_sn EMOS",
+   "실험 A CRPSS": 0.0061
+  },
+  {
+   "기법": "M1_k2 평균편차",
+   "실험 A CRPSS": 0.0018
+  },
+  {
+   "기법": "M1_k1 평균편차",
+   "실험 A CRPSS": -0.0001
+  },
+  {
+   "기법": "M1 평균편차",
+   "실험 A CRPSS": -0.0084
+  },
+  {
+   "기법": "M2 MVA",
+   "실험 A CRPSS": -0.0098
+  },
+  {
+   "기법": "M10 결합",
+   "실험 A CRPSS": -0.0124
+  },
+  {
+   "기법": "M3 EQM",
+   "실험 A CRPSS": -0.0272
+  },
+  {
+   "기법": "M5 Pre_Task식",
+   "실험 A CRPSS": -0.0413
+  },
+  {
+   "기법": "M6 QDM",
+   "실험 A CRPSS": -0.0741
+  },
+  {
+   "기법": "M0 RAW",
+   "실험 A CRPSS": -0.3347
+  }
+ ],
+ "encoding": {
+  "x": "기법",
+  "y": "실험 A CRPSS"
+ },
+ "options": {
+  "locale": "ko-KR",
+  "height": 422,
+  "format": {
+   "maximumFractionDigits": 3
+  },
+  "highlight": "M1 평균편차",
+  "orientation": "horizontal"
+ },
+ "card": {
+  "title": "기온 · 1개월 전망 (주별 W03–W06) · 실험 A CRPSS",
+  "subtitle": "목표 리드, 운영 기법 강조",
+  "takeaway": "운영 M1 10위 / 16개, 1위 M2_infl +0.054",
+  "level": "basic"
+ }
+}

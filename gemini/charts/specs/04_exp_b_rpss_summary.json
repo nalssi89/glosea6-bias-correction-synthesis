@@ -1,0 +1,100 @@
+{
+  "type": "bar",
+  "data": [
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M0 RAW",
+      "rpss": -0.0276
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M1 평균편차",
+      "rpss": 0.226
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M5 DQM/QM",
+      "rpss": 0.0858
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "주 후보",
+      "rpss": 0.1856
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M0 RAW",
+      "rpss": -0.102
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M1 평균편차",
+      "rpss": 0.4477
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M5 DQM/QM",
+      "rpss": 0.3838
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "주 후보",
+      "rpss": 0.4037
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M0 RAW",
+      "rpss": -0.044
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M1 평균편차",
+      "rpss": -0.0129
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M5 DQM/QM",
+      "rpss": -0.0683
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "주 후보",
+      "rpss": -0.057
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M0 RAW",
+      "rpss": -0.1206
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M1 평균편차",
+      "rpss": 0.0168
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M5 DQM/QM",
+      "rpss": -0.0856
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "주 후보",
+      "rpss": -0.0318
+    }
+  ],
+  "encoding": {
+    "x": "target",
+    "y": "rpss",
+    "series": "method"
+  },
+  "options": {
+    "layout": "grouped"
+  },
+  "card": {
+    "number": "04",
+    "title": "실험 B(230회 독립검증) 변수×상품별 403격자 RPSS 비교",
+    "subtitle": "통일 ERA5 1991–2020 3분위 경계(P33/P66) · 멤버 경험분포 확률",
+    "takeaway": "2차 지표(RPSS)에서도 기온·강수 모두 M1이 기존 M5(DQM/QM)와 주 후보를 상회",
+    "legend": "auto"
+  }
+}

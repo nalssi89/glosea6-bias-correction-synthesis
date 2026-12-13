@@ -1,0 +1,236 @@
+{
+  "type": "heatmap",
+  "data": [
+    {
+      "method": "M0 RAW",
+      "target": "기온·주별",
+      "crpss": -0.059
+    },
+    {
+      "method": "M0 RAW",
+      "target": "기온·월별",
+      "crpss": -0.1775
+    },
+    {
+      "method": "M0 RAW",
+      "target": "강수·주별",
+      "crpss": -0.034
+    },
+    {
+      "method": "M0 RAW",
+      "target": "강수·월별",
+      "crpss": -0.14
+    },
+    {
+      "method": "M1 평균편차",
+      "target": "기온·주별",
+      "crpss": 0.1583
+    },
+    {
+      "method": "M1 평균편차",
+      "target": "기온·월별",
+      "crpss": 0.3161
+    },
+    {
+      "method": "M1 평균편차",
+      "target": "강수·주별",
+      "crpss": -0.0085
+    },
+    {
+      "method": "M1 평균편차",
+      "target": "강수·월별",
+      "crpss": 0.0201
+    },
+    {
+      "method": "M2 MVA",
+      "target": "기온·주별",
+      "crpss": 0.1491
+    },
+    {
+      "method": "M2 MVA",
+      "target": "기온·월별",
+      "crpss": 0.312
+    },
+    {
+      "method": "M2 MVA",
+      "target": "강수·주별",
+      "crpss": -0.0564
+    },
+    {
+      "method": "M2 MVA",
+      "target": "강수·월별",
+      "crpss": -0.018
+    },
+    {
+      "method": "M3 EQM",
+      "target": "기온·주별",
+      "crpss": 0.1501
+    },
+    {
+      "method": "M3 EQM",
+      "target": "기온·월별",
+      "crpss": 0.2983
+    },
+    {
+      "method": "M3 EQM",
+      "target": "강수·주별",
+      "crpss": -0.0549
+    },
+    {
+      "method": "M3 EQM",
+      "target": "강수·월별",
+      "crpss": -0.0402
+    },
+    {
+      "method": "M4 모수QM",
+      "target": "기온·주별",
+      "crpss": 0.1491
+    },
+    {
+      "method": "M4 모수QM",
+      "target": "기온·월별",
+      "crpss": 0.312
+    },
+    {
+      "method": "M4 모수QM",
+      "target": "강수·주별",
+      "crpss": -0.0533
+    },
+    {
+      "method": "M4 모수QM",
+      "target": "강수·월별",
+      "crpss": -0.0321
+    },
+    {
+      "method": "M5 DQM/QM",
+      "target": "기온·주별",
+      "crpss": 0.0223
+    },
+    {
+      "method": "M5 DQM/QM",
+      "target": "기온·월별",
+      "crpss": 0.2581
+    },
+    {
+      "method": "M5 DQM/QM",
+      "target": "강수·주별",
+      "crpss": -0.075
+    },
+    {
+      "method": "M5 DQM/QM",
+      "target": "강수·월별",
+      "crpss": -0.0461
+    },
+    {
+      "method": "M6 QDM",
+      "target": "기온·주별",
+      "crpss": 0.1459
+    },
+    {
+      "method": "M6 QDM",
+      "target": "기온·월별",
+      "crpss": 0.3096
+    },
+    {
+      "method": "M6 QDM",
+      "target": "강수·주별",
+      "crpss": -0.0293
+    },
+    {
+      "method": "M6 QDM",
+      "target": "강수·월별",
+      "crpss": 0.017
+    },
+    {
+      "method": "M7 회귀",
+      "target": "기온·주별",
+      "crpss": 0.1323
+    },
+    {
+      "method": "M7 회귀",
+      "target": "기온·월별",
+      "crpss": 0.2691
+    },
+    {
+      "method": "M7 회귀",
+      "target": "강수·주별",
+      "crpss": 0.0143
+    },
+    {
+      "method": "M7 회귀",
+      "target": "강수·월별",
+      "crpss": 0.0309
+    },
+    {
+      "method": "M8 EMOS/CSGD",
+      "target": "기온·주별",
+      "crpss": 0.1269
+    },
+    {
+      "method": "M8 EMOS/CSGD",
+      "target": "기온·월별",
+      "crpss": 0.271
+    },
+    {
+      "method": "M8 EMOS/CSGD",
+      "target": "강수·주별",
+      "crpss": 0.0125
+    },
+    {
+      "method": "M8 EMOS/CSGD",
+      "target": "강수·월별",
+      "crpss": 0.0399
+    },
+    {
+      "method": "M9 LightGBM",
+      "target": "기온·주별",
+      "crpss": 0.0164
+    },
+    {
+      "method": "M9 LightGBM",
+      "target": "기온·월별",
+      "crpss": 0.1081
+    },
+    {
+      "method": "M9 LightGBM",
+      "target": "강수·주별",
+      "crpss": -0.0365
+    },
+    {
+      "method": "M9 LightGBM",
+      "target": "강수·월별",
+      "crpss": -0.017
+    },
+    {
+      "method": "M10 결합",
+      "target": "기온·주별",
+      "crpss": 0.1399
+    },
+    {
+      "method": "M10 결합",
+      "target": "기온·월별",
+      "crpss": 0.2892
+    },
+    {
+      "method": "M10 결합",
+      "target": "강수·주별",
+      "crpss": 0.014
+    },
+    {
+      "method": "M10 결합",
+      "target": "강수·월별",
+      "crpss": 0.0291
+    }
+  ],
+  "encoding": {
+    "x": "target",
+    "y": "method",
+    "value": "crpss"
+  },
+  "card": {
+    "number": "10",
+    "title": "전 기법(M0–M10, QDM 포함) 실험 B 403격자 CRPSS 히트맵",
+    "subtitle": "2022–2026 독립예측 230회 · ERA5 0.25° 한반도 육상 403격자 · 탐색 비교 포함",
+    "takeaway": "기온은 M1·M6(QDM)·M7·M8이 강세, 강수 월별은 M8(CSGD)·M1이 최상위"
+  }
+}

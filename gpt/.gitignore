@@ -1,0 +1,9 @@
+.venv/
+.uv-cache/
+.mpl/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+results/
+*.log

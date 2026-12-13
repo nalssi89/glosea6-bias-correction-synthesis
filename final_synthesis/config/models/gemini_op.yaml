@@ -1,0 +1,72 @@
+selection_rule_sha256: b183823e9687331863628a3e2abbb7f6344a12c6564d060c396853c48d1ed06e
+operational_path: G1
+delay_days: 7
+targets:
+  t15m_week:
+    adopted_label: M1_k0 (fallback)
+    spec:
+      name: M1_k0
+      method_code: M1
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: gridwise
+      coeff_window: none
+      dequantize: false
+      member_matching: none
+      path: G1
+      extra_kwargs: null
+    lead_group_overrides: {}
+    use_30y_when_available: true
+    use_cumulative: false
+  t15m_mon:
+    adopted_label: M1_k0 (fallback)
+    spec:
+      name: M1_k0
+      method_code: M1
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: gridwise
+      coeff_window: none
+      dequantize: false
+      member_matching: none
+      path: G1
+      extra_kwargs: null
+    lead_group_overrides: {}
+    use_30y_when_available: true
+    use_cumulative: false
+  prcp_week:
+    adopted_label: M1_k0 (fallback)
+    spec:
+      name: M1_k0
+      method_code: M1
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: gridwise
+      coeff_window: none
+      dequantize: false
+      member_matching: none
+      path: G1
+      extra_kwargs: null
+    lead_group_overrides: {}
+    use_30y_when_available: true
+    use_cumulative: true
+  prcp_mon:
+    adopted_label: M1_k0 (fallback)
+    spec:
+      name: M1_k0
+      method_code: M1
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: gridwise
+      coeff_window: none
+      dequantize: false
+      member_matching: none
+      path: G1
+      extra_kwargs: null
+    lead_group_overrides: {}
+    use_30y_when_available: true
+    use_cumulative: false

@@ -1,0 +1,1550 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GloSea6 계절·확장예측 편의보정(Bias Correction) 최적화 검증 보고서</title><style>
+:root{--bg:#F3F5F8;--card:#fff;--ink:#14171B;--ink2:#5D6570;--line:rgba(20,23,27,.09);--grid:#E6E9ED;--accent:#0B8FD8;--raw:#8E5BB5}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top b{font-size:15px;margin-right:6px}.top a{font-size:13.5px;color:var(--ink);text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.top a.on{background:var(--ink);color:#fff;border-color:var(--ink)}.top a.gh{margin-left:auto}
+.top details{position:relative}.top summary{list-style:none;cursor:pointer;font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.top summary::-webkit-details-marker{display:none}.top details[open] .menu{display:flex}
+.menu{display:none;position:absolute;top:36px;left:0;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);min-width:200px}
+.menu a{border:0;border-radius:8px}.menu a:hover{background:var(--bg)}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+nav.toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:13px}
+nav.toc ul{list-style:none;margin:0;padding-left:10px}nav.toc>div>ul{padding-left:0}nav.toc a{color:var(--ink2);text-decoration:none;display:block;padding:2px 4px;border-radius:6px}
+nav.toc a:hover,nav.toc a.cur{color:var(--ink);background:var(--bg)}nav.toc .t{font-weight:700;margin:0 4px 6px;color:var(--ink)}
+main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 38px;min-width:0}
+main h1{font-size:28px;line-height:1.3;margin:0 0 12px}main h2{font-size:22px;margin:38px 0 10px;padding-top:12px;border-top:1px solid var(--grid)}
+main h3{font-size:17px;margin:26px 0 8px}main h4{font-size:15px}
+main a{color:#0A6FB0}main img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+main table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;display:block;overflow-x:auto;max-width:100%;margin:10px 0 16px}
+main th,main td{border-bottom:1px solid var(--grid);padding:6px 10px;vertical-align:top}main th{background:#F7F9FB;text-align:left;white-space:nowrap}
+main{overflow-wrap:anywhere}main code{overflow-wrap:anywhere;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+main pre{background:#0F1720;color:#E6EDF3;padding:14px 16px;border-radius:10px;overflow:auto;font-size:12.5px;line-height:1.55}main pre code{background:none;color:inherit;padding:0;overflow-wrap:normal}
+main blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--accent);background:#F4F9FD;border-radius:6px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:6px 0 22px}
+.hero a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(180deg,#fff,#F7FAFD)}
+.hero a b{display:block;font-size:15px;margin-bottom:3px}.hero a span{font-size:12.5px;color:var(--ink2)}.hero a:hover{border-color:var(--accent)}
+footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}main{padding:20px 16px}.top a.gh{margin-left:0}}
+</style></head><body><div class="top"><div class="in"><b>GloSea6 편의보정</b><a href="../index.html" class="">종합 문서</a><a href="../dashboard/index.html">검증 대시보드</a><a href="../dashboard/index.html#raw">원시 대 보정</a><details><summary>세부 문서 ▾</summary><div class="menu"><a href="final_synthesis.html">종합 검증 보고서</a><a href="implementation_plan.html">구현계획서 v4.6</a><a href="claude_report.html">Claude 구현 보고서</a><a href="gemini_report.html">Gemini 구현 보고서</a><a href="gpt_report.html">GPT 구현 보고서</a><a href="completion_audit.html">완결성 점검</a><a href="era5_asos.html">관측 자료 설명</a></div></details><a class="gh" href="https://github.com/nalssi89/glosea6-bias-correction-synthesis">GitHub 저장소</a></div></div><div class="wrap"><nav class="toc"><div class="t">Gemini 구현 보고서</div><div class="toc">
+<ul>
+<li><a href="#1-요약-및-현업-권고안">1. 요약 및 현업 권고안</a><ul>
+<li><a href="#핵심-과학적-발견-실험-a-vs-실험-b-및-방법론-검증">핵심 과학적 발견 (실험 A vs 실험 B 및 방법론 검증)</a></li>
+</ul>
+</li>
+<li><a href="#2-원자료-점검-및-특성-요약-p0-통과-결과">2. 원자료 점검 및 특성 요약 (P0 통과 결과)</a></li>
+<li><a href="#3-트랙-m-실험-a-stage-1b-157회24년-및-시간-분리-검증-a-t">3. 트랙 M: 실험 A (Stage 1b, 157회×24년) 및 시간 분리 검증 (A-T)</a><ul>
+<li><a href="#31-기온-주별-w03w06">3.1 기온 · 주별 (W03–W06)</a></li>
+<li><a href="#32-기온-월별-m01m03">3.2 기온 · 월별 (M01–M03)</a></li>
+<li><a href="#33-강수-주별-w03w06">3.3 강수 · 주별 (W03–W06)</a></li>
+<li><a href="#34-강수-월별-m01m03">3.4 강수 · 월별 (M01–M03)</a></li>
+</ul>
+</li>
+<li><a href="#4-트랙-m-실험-b-230회-독립예측검증-stage-2-채택-판정">4. 트랙 M: 실험 B (230회 독립예측검증, Stage 2 채택 판정)</a><ul>
+<li><a href="#41-기온-주별-w03w06-채택-결과-m1_k0-fallback">4.1 기온 · 주별 (W03–W06) — 채택 결과: M1_k0 (fallback)</a></li>
+<li><a href="#42-기온-월별-m01m03-채택-결과-m1_k0-fallback">4.2 기온 · 월별 (M01–M03) — 채택 결과: M1_k0 (fallback)</a></li>
+<li><a href="#43-강수-주별-w03w06-채택-결과-m1_k0-fallback">4.3 강수 · 주별 (W03–W06) — 채택 결과: M1_k0 (fallback)</a></li>
+<li><a href="#44-강수-월별-m01m03-채택-결과-m1_k0-fallback">4.4 강수 · 월별 (M01–M03) — 채택 결과: M1_k0 (fallback)</a></li>
+</ul>
+</li>
+<li><a href="#5-격자-성능-지도-대표일-보정-예측장-및-확률-신뢰도">5. 격자 성능 지도, 대표일 보정 예측장 및 확률 신뢰도</a></li>
+<li><a href="#6-asos-독립-점검-트랙-s지점권역평균-및-트랙-rpre_task-재현">6. ASOS 독립 점검, 트랙 S(지점·권역평균) 및 트랙 R(Pre_Task 재현)</a><ul>
+<li><a href="#61-격자-산출물의-남한-asos-66지점-독립-점검-트랙-s-순위-일치성">6.1 격자 산출물의 남한 ASOS 66지점 독립 점검 &amp; 트랙 S 순위 일치성</a></li>
+<li><a href="#62-트랙-r-pre_task-원출력-점수-2022-누설-구간-vs-20232026-표본외-구간">6.2 트랙 R (Pre_Task 원출력 점수: 2022 누설 구간 vs 2023–2026 표본외 구간)</a></li>
+</ul>
+</li>
+<li><a href="#7-운영-cli-사용법-및-검증">7. 운영 CLI 사용법 및 검증</a></li>
+<li><a href="#8-한계-및-자료-출처이용-조건">8. 한계 및 자료 출처·이용 조건</a><ul>
+<li><a href="#81-분석-및-운영-해석상-한계">8.1 분석 및 운영 해석상 한계</a></li>
+<li><a href="#82-자료-출처-및-이용-조건">8.2 자료 출처 및 이용 조건</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav><main><h1 id="glosea6-계절확장예측-편의보정bias-correction-최적화-검증-보고서">GloSea6 계절·확장예측 편의보정(Bias Correction) 최적화 검증 보고서</h1>
+<ul>
+<li><strong>작성일</strong>: 2026-12-12 · <strong>구현계획 기준</strong>: <code>implementation_plan.md</code> v4.6 + Neon/GPT v4.6 채점·인과 합의</li>
+<li><strong>최종 산출물</strong>: ERA5 0.25° 격자 한반도 육상 <strong>403격자</strong>(남한 178 [제주 5 포함] + 북한 225) 편의보정 예측장 (운영 경로 <strong>G1</strong> 고정)</li>
+<li><strong>사전 등록 선정 규칙 해시 (<code>selection_rule.yaml</code> SHA-256)</strong>: <code>b183823e9687331863628a3e2abbb7f6344a12c6564d060c396853c48d1ed06e</code></li>
+</ul>
+<h2 id="1-요약-및-현업-권고안">1. 요약 및 현업 권고안</h2>
+<table>
+<thead>
+<tr>
+<th>변수 × 상품</th>
+<th>Stage 1b 주 후보</th>
+<th>Stage 2 채택 여부</th>
+<th>최종 현업 권고 기법</th>
+<th>보조 리드 예외</th>
+<th>30년 체제 학습 기간</th>
+<th>누적 갱신</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 · 주별 (W03–W06)</td>
+<td><code>M8_emos_52w_reg</code></td>
+<td>↩️ 미채택 (M1 대체)</td>
+<td><strong><code>M1_k0 (fallback)</code></strong></td>
+<td>없음</td>
+<td>30년 고정 (1993–2022)</td>
+<td>미사용 (고정 적합)</td>
+</tr>
+<tr>
+<td>기온 · 월별 (M01–M03)</td>
+<td><code>M7_reg_52w_sn</code></td>
+<td>↩️ 미채택 (M1 대체)</td>
+<td><strong><code>M1_k0 (fallback)</code></strong></td>
+<td>없음</td>
+<td>30년 고정 (1993–2022)</td>
+<td>미사용 (고정 적합)</td>
+</tr>
+<tr>
+<td>강수 · 주별 (W03–W06)</td>
+<td><code>M4_gam_k2_reg_deq</code></td>
+<td>↩️ 미채택 (M1 대체)</td>
+<td><strong><code>M1_k0 (fallback)</code></strong></td>
+<td>없음</td>
+<td>30년 고정 (1993–2022)</td>
+<td>사용</td>
+</tr>
+<tr>
+<td>강수 · 월별 (M01–M03)</td>
+<td><code>M2_sqrt_k0_grid</code></td>
+<td>↩️ 미채택 (M1 대체)</td>
+<td><strong><code>M1_k0 (fallback)</code></strong></td>
+<td>없음</td>
+<td>30년 고정 (1993–2022)</td>
+<td>미사용 (고정 적합)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="핵심-과학적-발견-실험-a-vs-실험-b-및-방법론-검증">핵심 과학적 발견 (실험 A vs 실험 B 및 방법론 검증)</h3>
+<ul>
+<li><strong>기온에서 실험 A(M7·M8 우세)와 실험 B(M1 우세)가 갈린 물리적 원인</strong>: 1993–2016 정체기 교차검증(실험 A)에서는 앙상블 평균을 기후값 쪽으로 축소하는 M7/M8이 유리했으나, 실제 독립검증 기간(2022–2026)은 평년보다 현저히 따뜻했고 GloSea6 원모델이 그 승온 신호를 상당 부분 포착했습니다. 이에 따라 평균편차만 제거하고 모델의 승온 아노말리와 자연 산포(<code>sp_ratio 0.94–1.03</code>)를 그대로 보존한 <strong><code>M1_k0</code></strong>가 편차 <code>−0.04°C</code>(주별)·<code>+0.002°C</code>(월별), CRPSS <code>+0.1583</code>(주별)·<code>+0.3161</code>(월별), RPSS <code>+0.2260</code>/<code>+0.4477</code>로 가장 우수했습니다. 반면 M7/M8은 1993–2016 평균으로의 회귀 축소 때문에 <code>−0.28~−0.54°C</code>의 저온 편차가 생겨 채택 게이트를 통과하지 못했습니다(남한 ASOS 트랙 S에서도 동일 순위).</li>
+<li><strong>강수의 멤버 정합 효과 및 후속 탐색 후보</strong>: 강수에서 §4.8 FCST 묶음 평균 정합은 M2·M4의 과대산포(<code>sp_ratio 1.52–1.90</code>, 습윤 편차 <code>+3.2~+9.1 mm</code>)를 <code>0.78–0.86</code>으로 극적으로 완화했습니다(월별 M2 CRPSS <code>−0.1309 → −0.0180</code>). 사전 등록 게이트 기준으로는 M1이 주 후보를 상회해 운영 기본으로 채택되었으나, <strong>월별 강수 예비 후보 <code>M8_csgd_reg</code>(탐색)</strong>가 실험 A 최우수(<code>−0.0127</code>)에 이어 실험 B에서도 <code>CRPSS +0.0399, RPSS +0.0372</code>(M1 <code>+0.0201 / +0.0168</code>)로 가장 높았습니다. §7 사전 등록 원칙에 따라 이번 판에서는 M1으로 운영하고, <code>M8_csgd_reg</code>는 2026-08 이후 신규 발행분으로 사후 재검증할 최우선 후보로 권고합니다.</li>
+<li><strong>구현 중 검증된 <code>fair CRPS</code> 적정성 주의</strong>: 실험 A(<code>M=7</code>)에서 ECC 분위점·<code>M7_ccr</code>·<code>M6(QDM)</code>·<code>hcst_spread_restore</code>처럼 시험 앙상블 내부 순위·평균에 의존하는 변환에 <code>fair CRPS</code>를 적용하면 무예측력 잡음에서도 <code>+0.04~+0.32</code>의 허위 이득이 발생함을 수치로 확인하고, 비-i.i.d. 변환은 경험분포/연속분포 채점으로 엄격히 분리했습니다.</li>
+<li><strong>경로 G1 vs G2</strong>: 실험 A 4개 대상 전체에서 운영 경로 G1이 BCSD형 G2보다 우수했고, 실험 B에서도 G1과 G2의 차이는 미세하거나 일관된 우위가 없어 운영 경로 G1 고정이 타당함을 확인했습니다.</li>
+</ul>
+<h2 id="2-원자료-점검-및-특성-요약-p0-통과-결과">2. 원자료 점검 및 특성 요약 (P0 통과 결과)</h2>
+<ul>
+<li><strong>격자 아카이브</strong>: NC <code>23,288</code>개 + JSON <code>23,288</code>개 스트리밍 검증 완료 (<code>model_obs_pairs.csv</code> <code>128,084</code>행 100% 일치). 초기시각 <code>230</code>회, HCST 사례 <code>5,592</code>건(24년 한정 <code>5,520</code>건), 고유 대상 기간 주별 <code>6,277</code>개·월별 <code>370</code>개 결측 0건.</li>
+<li><strong>공간 격자</strong>: ERA5 0.25° 한반도 육상 403격자(남한 178, 북한 225, 제주 5, 가장자리 159). G1 쌍선형 보간 양의 가중치 원격자점 <code>107</code>개, G2 비교용 면적평균 ERA5 셀 <code>871</code>개(마스크 밖 <code>468</code>셀 포함).</li>
+<li><strong>연말 넘김·특수 사례</strong>: 원천연도 2016의 2017년 관측 사용 조합 <code>240</code>건(주 <code>136</code> + 월 <code>104</code>, 최후 <code>20170331</code>), 연도 넘김 FCST 주간 <code>24</code>건. <code>2026-02-09 W04</code> 전 격자 0 강수 멤버(번호 <code>174</code>) 및 <code>2026-04-06</code>(58/52멤버) 정상 처리 확인.</li>
+<li><strong>강수 정밀도 및 0 동률</strong>: 잡음 제거(<code>&lt;10⁻⁸ kg m⁻² s⁻¹ → 0</code>) 전후 원격자 0 비율 — HCST 주 <code>14.2738%→14.5548%</code>, HCST 월 <code>0.6495%→3.4626%</code>, FCST 주 <code>28.8527%→28.8572%</code>, FCST 월 <code>8.7362%→9.1712%</code>. 403격자 보간 후 2멤버 이상 0 동률 주별 <code>608,293</code>건, 전 멤버 0 <code>361</code>건.</li>
+<li><strong>HCST–FCST 멤버 구조 차이</strong>: 인접 초기시각(7일 차) HCST 동일 멤버 번호 편차 상관 주별 <code>0.59</code>(1칸 어긋남 <code>-0.104</code>), 월별 <code>0.86</code>(어긋남 <code>-0.12</code>). P1 모델-전용 멤버 정합 적용 후 FCST/HCST 산포비가 <code>1.55~2.30</code>에서 <code>0.97~1.01</code>로 정합됨.</li>
+<li><strong>Pre_Task 대조</strong>: SSOT vs Pre_Task 일자료 차이 기온 <code>5</code>일(2022년 이후 <code>5</code>일), 강수 <code>29</code>일(2022년 이후 <code>24</code>일). <code>20221219 W02</code>의 연도 경계 +1년 추세 오차(<code>0.023°C</code>) 및 비쌍 학습(HCST 1993–2016 vs ASOS 1993–2022)을 <code>5×10⁻¹⁴</code> 정밀도로 재현.</li>
+</ul>
+<h2 id="3-트랙-m-실험-a-stage-1b-157회24년-및-시간-분리-검증-a-t">3. 트랙 M: 실험 A (Stage 1b, 157회×24년) 및 시간 분리 검증 (A-T)</h2>
+<p><img alt="Stage 1b 스코어카드" src="../gemini/charts/01_stage1b_scorecard_crpss.png" /></p>
+<h3 id="31-기온-주별-w03w06">3.1 기온 · 주별 (W03–W06)</h3>
+<ul>
+<li><strong>추세 옵션 판정(A + A-T)</strong>: <code>none</code> · <strong>M9 진출</strong>: <code>False</code> · <strong>M10 진출</strong>: <code>False</code></li>
+<li><strong>Stage 1b 선정</strong>: CRPS 최우수 <code>M8_emos_52w_reg</code>, 동률 집합(90% CI 0 포함) <code>['M8_emos_52w_reg']</code> → 단순 기법 우선 규칙에 따라 <strong>주 후보 = <code>M8_emos_52w_reg</code></strong>, 예비 후보 = <code>M7_reg_52w_grid</code> (경험분포 동일 멤버 수 민감도 최우수: <code>M8_emos_52w_reg</code>).</li>
+<li><strong>A-T 403격자 승온 진단(2017–2021 vs 1993–2016)</strong>: 관측 <code>+0.644°C</code>, 모델 <code>+0.911°C</code>, 초과 승온 <strong><code>+0.267°C</code></strong> (5개년 표준오차 <code>0.243°C</code>). A-T CRPSS — 추세 기후값 <code>-0.0231</code>, M1(무처리) <code>-0.0626</code>, M5 DQM <code>-0.1449</code>, M7(무처리) <code>-0.0193</code>, M7(추세복원) <code>-0.0907</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>기법 조합</th>
+<th>경로</th>
+<th style="text-align: right;">403격자 CRPSS</th>
+<th style="text-align: right;">동일멤버 경험 CRPSS</th>
+<th style="text-align: right;">남한 CRPSS</th>
+<th style="text-align: right;">북한 CRPSS</th>
+<th style="text-align: right;">403격자 RPSS</th>
+<th style="text-align: right;">영역평균 CRPSS</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M8_emos_52w_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">+0.0080</td>
+<td style="text-align: right;">+0.0280</td>
+<td style="text-align: right;">+0.0125</td>
+<td style="text-align: right;">+0.0048</td>
+<td style="text-align: right;">+0.0113</td>
+<td style="text-align: right;">-0.0174</td>
+<td style="text-align: right;">+0.010</td>
+<td style="text-align: right;">1.584</td>
+</tr>
+<tr>
+<td><code>M7_reg_52w_grid</code></td>
+<td>G1</td>
+<td style="text-align: right;">+0.0069</td>
+<td style="text-align: right;">+0.0270</td>
+<td style="text-align: right;">+0.0110</td>
+<td style="text-align: right;">+0.0040</td>
+<td style="text-align: right;">+0.0105</td>
+<td style="text-align: right;">-0.0184</td>
+<td style="text-align: right;">+0.008</td>
+<td style="text-align: right;">1.586</td>
+</tr>
+<tr>
+<td><code>M7_reg_52w_sn</code></td>
+<td>G1</td>
+<td style="text-align: right;">+0.0065</td>
+<td style="text-align: right;">+0.0265</td>
+<td style="text-align: right;">+0.0105</td>
+<td style="text-align: right;">+0.0036</td>
+<td style="text-align: right;">+0.0099</td>
+<td style="text-align: right;">-0.0187</td>
+<td style="text-align: right;">+0.008</td>
+<td style="text-align: right;">1.586</td>
+</tr>
+<tr>
+<td><code>G2_M1_k0</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0081</td>
+<td style="text-align: right;">-0.0646</td>
+<td style="text-align: right;">-0.0013</td>
+<td style="text-align: right;">-0.0129</td>
+<td style="text-align: right;">-0.0075</td>
+<td style="text-align: right;">+0.0063</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">1.614</td>
+</tr>
+<tr>
+<td><code>M1_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0084</td>
+<td style="text-align: right;">-0.0649</td>
+<td style="text-align: right;">-0.0017</td>
+<td style="text-align: right;">-0.0133</td>
+<td style="text-align: right;">-0.0080</td>
+<td style="text-align: right;">+0.0061</td>
+<td style="text-align: right;">+0.000</td>
+<td style="text-align: right;">1.615</td>
+</tr>
+<tr>
+<td><code>M2_k0_grid</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0098</td>
+<td style="text-align: right;">-0.0936</td>
+<td style="text-align: right;">-0.0013</td>
+<td style="text-align: right;">-0.0160</td>
+<td style="text-align: right;">-0.0051</td>
+<td style="text-align: right;">+0.0029</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">1.684</td>
+</tr>
+<tr>
+<td><code>M4_k0_grid</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0098</td>
+<td style="text-align: right;">-0.0936</td>
+<td style="text-align: right;">-0.0013</td>
+<td style="text-align: right;">-0.0160</td>
+<td style="text-align: right;">-0.0051</td>
+<td style="text-align: right;">+0.0029</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">1.684</td>
+</tr>
+<tr>
+<td><code>M3_k2_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0111</td>
+<td style="text-align: right;">-0.0854</td>
+<td style="text-align: right;">+0.0006</td>
+<td style="text-align: right;">-0.0196</td>
+<td style="text-align: right;">-0.0128</td>
+<td style="text-align: right;">-0.0003</td>
+<td style="text-align: right;">-0.019</td>
+<td style="text-align: right;">1.665</td>
+</tr>
+<tr>
+<td><code>G2_M8_emos_52w_reg</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0132</td>
+<td style="text-align: right;">+0.0205</td>
+<td style="text-align: right;">-0.0075</td>
+<td style="text-align: right;">-0.0174</td>
+<td style="text-align: right;">-0.0047</td>
+<td style="text-align: right;">-0.0192</td>
+<td style="text-align: right;">+0.008</td>
+<td style="text-align: right;">1.584</td>
+</tr>
+<tr>
+<td><code>G2_M5_k0</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0378</td>
+<td style="text-align: right;">-0.1157</td>
+<td style="text-align: right;">-0.0310</td>
+<td style="text-align: right;">-0.0427</td>
+<td style="text-align: right;">-0.0383</td>
+<td style="text-align: right;">-0.0274</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">1.712</td>
+</tr>
+<tr>
+<td><code>M5_dqm_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0413</td>
+<td style="text-align: right;">-0.1231</td>
+<td style="text-align: right;">-0.0347</td>
+<td style="text-align: right;">-0.0461</td>
+<td style="text-align: right;">-0.0397</td>
+<td style="text-align: right;">-0.0307</td>
+<td style="text-align: right;">-0.004</td>
+<td style="text-align: right;">1.726</td>
+</tr>
+<tr>
+<td><code>M6_qdm_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0722</td>
+<td style="text-align: right;">-0.0365</td>
+<td style="text-align: right;">-0.0579</td>
+<td style="text-align: right;">-0.0825</td>
+<td style="text-align: right;">-0.0780</td>
+<td style="text-align: right;">-0.0644</td>
+<td style="text-align: right;">+0.001</td>
+<td style="text-align: right;">1.616</td>
+</tr>
+<tr>
+<td><code>M0_raw</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.3347</td>
+<td style="text-align: right;">-0.3803</td>
+<td style="text-align: right;">-0.2597</td>
+<td style="text-align: right;">-0.3886</td>
+<td style="text-align: right;">-0.3289</td>
+<td style="text-align: right;">-0.1994</td>
+<td style="text-align: right;">-0.861</td>
+<td style="text-align: right;">2.038</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-기온-월별-m01m03">3.2 기온 · 월별 (M01–M03)</h3>
+<ul>
+<li><strong>추세 옵션 판정(A + A-T)</strong>: <code>none</code> · <strong>M9 진출</strong>: <code>False</code> · <strong>M10 진출</strong>: <code>False</code></li>
+<li><strong>Stage 1b 선정</strong>: CRPS 최우수 <code>M8_emos_52w_sn</code>, 동률 집합(90% CI 0 포함) <code>['M7_reg_52w_sn', 'M7_reg_52w_grid', 'M8_emos_52w_sn']</code> → 단순 기법 우선 규칙에 따라 <strong>주 후보 = <code>M7_reg_52w_sn</code></strong>, 예비 후보 = <code>M8_emos_52w_sn</code> (경험분포 동일 멤버 수 민감도 최우수: <code>M8_emos_52w_sn</code>).</li>
+<li><strong>A-T 403격자 승온 진단(2017–2021 vs 1993–2016)</strong>: 관측 <code>+0.533°C</code>, 모델 <code>+0.837°C</code>, 초과 승온 <strong><code>+0.304°C</code></strong> (5개년 표준오차 <code>0.211°C</code>). A-T CRPSS — 추세 기후값 <code>+0.0452</code>, M1(무처리) <code>-0.0835</code>, M5 DQM <code>-0.1937</code>, M7(무처리) <code>+0.0878</code>, M7(추세복원) <code>-0.0193</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>기법 조합</th>
+<th>경로</th>
+<th style="text-align: right;">403격자 CRPSS</th>
+<th style="text-align: right;">동일멤버 경험 CRPSS</th>
+<th style="text-align: right;">남한 CRPSS</th>
+<th style="text-align: right;">북한 CRPSS</th>
+<th style="text-align: right;">403격자 RPSS</th>
+<th style="text-align: right;">영역평균 CRPSS</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M8_emos_52w_sn</code></td>
+<td>G1</td>
+<td style="text-align: right;">+0.0201</td>
+<td style="text-align: right;">+0.0397</td>
+<td style="text-align: right;">+0.0286</td>
+<td style="text-align: right;">+0.0138</td>
+<td style="text-align: right;">+0.0392</td>
+<td style="text-align: right;">+0.0007</td>
+<td style="text-align: right;">+0.024</td>
+<td style="text-align: right;">0.963</td>
+</tr>
+<tr>
+<td><code>M7_reg_52w_sn</code></td>
+<td>G1</td>
+<td style="text-align: right;">+0.0185</td>
+<td style="text-align: right;">+0.0381</td>
+<td style="text-align: right;">+0.0269</td>
+<td style="text-align: right;">+0.0123</td>
+<td style="text-align: right;">+0.0377</td>
+<td style="text-align: right;">-0.0024</td>
+<td style="text-align: right;">+0.004</td>
+<td style="text-align: right;">0.966</td>
+</tr>
+<tr>
+<td><code>M7_reg_52w_grid</code></td>
+<td>G1</td>
+<td style="text-align: right;">+0.0184</td>
+<td style="text-align: right;">+0.0380</td>
+<td style="text-align: right;">+0.0269</td>
+<td style="text-align: right;">+0.0121</td>
+<td style="text-align: right;">+0.0379</td>
+<td style="text-align: right;">-0.0023</td>
+<td style="text-align: right;">+0.004</td>
+<td style="text-align: right;">0.966</td>
+</tr>
+<tr>
+<td><code>G2_M7_reg_52w_grid</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0010</td>
+<td style="text-align: right;">+0.0324</td>
+<td style="text-align: right;">+0.0085</td>
+<td style="text-align: right;">-0.0081</td>
+<td style="text-align: right;">+0.0232</td>
+<td style="text-align: right;">-0.0026</td>
+<td style="text-align: right;">+0.002</td>
+<td style="text-align: right;">0.965</td>
+</tr>
+<tr>
+<td><code>G2_M1_k0</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0192</td>
+<td style="text-align: right;">-0.0559</td>
+<td style="text-align: right;">-0.0049</td>
+<td style="text-align: right;">-0.0298</td>
+<td style="text-align: right;">-0.0073</td>
+<td style="text-align: right;">+0.0068</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.966</td>
+</tr>
+<tr>
+<td><code>M1_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0195</td>
+<td style="text-align: right;">-0.0562</td>
+<td style="text-align: right;">-0.0052</td>
+<td style="text-align: right;">-0.0301</td>
+<td style="text-align: right;">-0.0076</td>
+<td style="text-align: right;">+0.0067</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">0.966</td>
+</tr>
+<tr>
+<td><code>M2_k0_grid</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0269</td>
+<td style="text-align: right;">-0.0994</td>
+<td style="text-align: right;">-0.0107</td>
+<td style="text-align: right;">-0.0388</td>
+<td style="text-align: right;">-0.0029</td>
+<td style="text-align: right;">-0.0074</td>
+<td style="text-align: right;">+0.001</td>
+<td style="text-align: right;">1.039</td>
+</tr>
+<tr>
+<td><code>M4_k0_grid</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0269</td>
+<td style="text-align: right;">-0.0994</td>
+<td style="text-align: right;">-0.0107</td>
+<td style="text-align: right;">-0.0388</td>
+<td style="text-align: right;">-0.0029</td>
+<td style="text-align: right;">-0.0074</td>
+<td style="text-align: right;">+0.001</td>
+<td style="text-align: right;">1.039</td>
+</tr>
+<tr>
+<td><code>M6_qdm_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0330</td>
+<td style="text-align: right;">+0.0015</td>
+<td style="text-align: right;">-0.0114</td>
+<td style="text-align: right;">-0.0489</td>
+<td style="text-align: right;">-0.0241</td>
+<td style="text-align: right;">-0.0174</td>
+<td style="text-align: right;">+0.005</td>
+<td style="text-align: right;">0.968</td>
+</tr>
+<tr>
+<td><code>M3_k2_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0410</td>
+<td style="text-align: right;">-0.1094</td>
+<td style="text-align: right;">-0.0242</td>
+<td style="text-align: right;">-0.0533</td>
+<td style="text-align: right;">-0.0173</td>
+<td style="text-align: right;">-0.0206</td>
+<td style="text-align: right;">-0.015</td>
+<td style="text-align: right;">1.044</td>
+</tr>
+<tr>
+<td><code>G2_M5_k0</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0506</td>
+<td style="text-align: right;">-0.1207</td>
+<td style="text-align: right;">-0.0360</td>
+<td style="text-align: right;">-0.0613</td>
+<td style="text-align: right;">-0.0336</td>
+<td style="text-align: right;">-0.0353</td>
+<td style="text-align: right;">-0.008</td>
+<td style="text-align: right;">1.058</td>
+</tr>
+<tr>
+<td><code>M5_dqm_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0547</td>
+<td style="text-align: right;">-0.1278</td>
+<td style="text-align: right;">-0.0409</td>
+<td style="text-align: right;">-0.0650</td>
+<td style="text-align: right;">-0.0342</td>
+<td style="text-align: right;">-0.0395</td>
+<td style="text-align: right;">-0.006</td>
+<td style="text-align: right;">1.066</td>
+</tr>
+<tr>
+<td><code>M0_raw</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.9318</td>
+<td style="text-align: right;">-0.9379</td>
+<td style="text-align: right;">-0.7790</td>
+<td style="text-align: right;">-1.0442</td>
+<td style="text-align: right;">-0.6283</td>
+<td style="text-align: right;">-0.6566</td>
+<td style="text-align: right;">-0.810</td>
+<td style="text-align: right;">1.659</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-강수-주별-w03w06">3.3 강수 · 주별 (W03–W06)</h3>
+<ul>
+<li><strong>추세 옵션 판정(A + A-T)</strong>: <code>none</code> · <strong>M9 진출</strong>: <code>False</code> · <strong>M10 진출</strong>: <code>False</code></li>
+<li><strong>Stage 1b 선정</strong>: CRPS 최우수 <code>M4_gam_k2_reg_deq</code>, 동률 집합(90% CI 0 포함) <code>['M4_gam_k2_reg_deq', 'M3_eqm_k2_reg']</code> → 단순 기법 우선 규칙에 따라 <strong>주 후보 = <code>M4_gam_k2_reg_deq</code></strong>, 예비 후보 = <code>M3_eqm_k2_reg</code> (경험분포 동일 멤버 수 민감도 최우수: <code>M8_cemos_k2_reg</code>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>기법 조합</th>
+<th>경로</th>
+<th style="text-align: right;">403격자 CRPSS</th>
+<th style="text-align: right;">동일멤버 경험 CRPSS</th>
+<th style="text-align: right;">남한 CRPSS</th>
+<th style="text-align: right;">북한 CRPSS</th>
+<th style="text-align: right;">403격자 RPSS</th>
+<th style="text-align: right;">영역평균 CRPSS</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M4_gam_k2_reg_deq</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0084</td>
+<td style="text-align: right;">-0.1121</td>
+<td style="text-align: right;">-0.0003</td>
+<td style="text-align: right;">-0.0170</td>
+<td style="text-align: right;">-0.0103</td>
+<td style="text-align: right;">+0.0125</td>
+<td style="text-align: right;">+0.031</td>
+<td style="text-align: right;">18.073</td>
+</tr>
+<tr>
+<td><code>G2_M4_gam_k2_reg_deq</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0092</td>
+<td style="text-align: right;">-0.1031</td>
+<td style="text-align: right;">-0.0011</td>
+<td style="text-align: right;">-0.0177</td>
+<td style="text-align: right;">-0.0176</td>
+<td style="text-align: right;">+0.0114</td>
+<td style="text-align: right;">-0.129</td>
+<td style="text-align: right;">17.811</td>
+</tr>
+<tr>
+<td><code>M3_eqm_k2_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0099</td>
+<td style="text-align: right;">-0.1079</td>
+<td style="text-align: right;">-0.0011</td>
+<td style="text-align: right;">-0.0191</td>
+<td style="text-align: right;">-0.0201</td>
+<td style="text-align: right;">+0.0120</td>
+<td style="text-align: right;">-0.041</td>
+<td style="text-align: right;">17.854</td>
+</tr>
+<tr>
+<td><code>M2_sqrt_k2_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0123</td>
+<td style="text-align: right;">-0.1094</td>
+<td style="text-align: right;">-0.0035</td>
+<td style="text-align: right;">-0.0215</td>
+<td style="text-align: right;">-0.0246</td>
+<td style="text-align: right;">+0.0104</td>
+<td style="text-align: right;">+0.326</td>
+<td style="text-align: right;">17.961</td>
+</tr>
+<tr>
+<td><code>M8_cemos_k2_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0239</td>
+<td style="text-align: right;">-0.0033</td>
+<td style="text-align: right;">-0.0241</td>
+<td style="text-align: right;">-0.0236</td>
+<td style="text-align: right;">-0.0244</td>
+<td style="text-align: right;">-0.0668</td>
+<td style="text-align: right;">-1.738</td>
+<td style="text-align: right;">16.645</td>
+</tr>
+<tr>
+<td><code>M1_k2</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0272</td>
+<td style="text-align: right;">-0.1018</td>
+<td style="text-align: right;">-0.0190</td>
+<td style="text-align: right;">-0.0359</td>
+<td style="text-align: right;">-0.0503</td>
+<td style="text-align: right;">-0.0055</td>
+<td style="text-align: right;">-0.085</td>
+<td style="text-align: right;">17.488</td>
+</tr>
+<tr>
+<td><code>G2_M1_k0</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0413</td>
+<td style="text-align: right;">-0.1161</td>
+<td style="text-align: right;">-0.0343</td>
+<td style="text-align: right;">-0.0486</td>
+<td style="text-align: right;">-0.0607</td>
+<td style="text-align: right;">-0.0200</td>
+<td style="text-align: right;">+0.106</td>
+<td style="text-align: right;">17.724</td>
+</tr>
+<tr>
+<td><code>M1_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0416</td>
+<td style="text-align: right;">-0.1164</td>
+<td style="text-align: right;">-0.0346</td>
+<td style="text-align: right;">-0.0489</td>
+<td style="text-align: right;">-0.0613</td>
+<td style="text-align: right;">-0.0201</td>
+<td style="text-align: right;">+0.104</td>
+<td style="text-align: right;">17.733</td>
+</tr>
+<tr>
+<td><code>M5_qm_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0437</td>
+<td style="text-align: right;">-0.1382</td>
+<td style="text-align: right;">-0.0374</td>
+<td style="text-align: right;">-0.0503</td>
+<td style="text-align: right;">-0.0488</td>
+<td style="text-align: right;">-0.0079</td>
+<td style="text-align: right;">+0.514</td>
+<td style="text-align: right;">18.171</td>
+</tr>
+<tr>
+<td><code>M0_raw</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0581</td>
+<td style="text-align: right;">-0.1311</td>
+<td style="text-align: right;">-0.0377</td>
+<td style="text-align: right;">-0.0797</td>
+<td style="text-align: right;">-0.0941</td>
+<td style="text-align: right;">-0.0228</td>
+<td style="text-align: right;">-0.126</td>
+<td style="text-align: right;">17.925</td>
+</tr>
+<tr>
+<td><code>G2_M5_k0</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0726</td>
+<td style="text-align: right;">-0.1616</td>
+<td style="text-align: right;">-0.0591</td>
+<td style="text-align: right;">-0.0868</td>
+<td style="text-align: right;">-0.1136</td>
+<td style="text-align: right;">-0.0566</td>
+<td style="text-align: right;">+3.016</td>
+<td style="text-align: right;">18.815</td>
+</tr>
+<tr>
+<td><code>M6_qdm_k0_deq</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.1185</td>
+<td style="text-align: right;">-0.0808</td>
+<td style="text-align: right;">-0.1139</td>
+<td style="text-align: right;">-0.1234</td>
+<td style="text-align: right;">-0.1141</td>
+<td style="text-align: right;">-0.1023</td>
+<td style="text-align: right;">+0.007</td>
+<td style="text-align: right;">17.733</td>
+</tr>
+<tr>
+<td><code>M7_reg_52w_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.1735</td>
+<td style="text-align: right;">-0.1478</td>
+<td style="text-align: right;">-0.0280</td>
+<td style="text-align: right;">-0.3267</td>
+<td style="text-align: right;">-0.0324</td>
+<td style="text-align: right;">-0.2720</td>
+<td style="text-align: right;">+1.116</td>
+<td style="text-align: right;">18.698</td>
+</tr>
+<tr>
+<td><code>M7_reg_6w_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.1755</td>
+<td style="text-align: right;">-0.1497</td>
+<td style="text-align: right;">-0.0289</td>
+<td style="text-align: right;">-0.3299</td>
+<td style="text-align: right;">-0.0331</td>
+<td style="text-align: right;">-0.2751</td>
+<td style="text-align: right;">+1.149</td>
+<td style="text-align: right;">18.722</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-강수-월별-m01m03">3.4 강수 · 월별 (M01–M03)</h3>
+<ul>
+<li><strong>추세 옵션 판정(A + A-T)</strong>: <code>none</code> · <strong>M9 진출</strong>: <code>False</code> · <strong>M10 진출</strong>: <code>False</code></li>
+<li><strong>Stage 1b 선정</strong>: CRPS 최우수 <code>M8_csgd_reg</code>, 동률 집합(90% CI 0 포함) <code>['M2_sqrt_k0_grid', 'M4_gam_k2_reg_deq', 'M3_eqm_k0_grid_deq', 'M8_csgd_reg']</code> → 단순 기법 우선 규칙에 따라 <strong>주 후보 = <code>M2_sqrt_k0_grid</code></strong>, 예비 후보 = <code>M8_csgd_reg</code> (경험분포 동일 멤버 수 민감도 최우수: <code>M8_csgd_reg</code>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>기법 조합</th>
+<th>경로</th>
+<th style="text-align: right;">403격자 CRPSS</th>
+<th style="text-align: right;">동일멤버 경험 CRPSS</th>
+<th style="text-align: right;">남한 CRPSS</th>
+<th style="text-align: right;">북한 CRPSS</th>
+<th style="text-align: right;">403격자 RPSS</th>
+<th style="text-align: right;">영역평균 CRPSS</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M8_csgd_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0127</td>
+<td style="text-align: right;">+0.0076</td>
+<td style="text-align: right;">-0.0102</td>
+<td style="text-align: right;">-0.0153</td>
+<td style="text-align: right;">-0.0228</td>
+<td style="text-align: right;">-0.0538</td>
+<td style="text-align: right;">-0.694</td>
+<td style="text-align: right;">39.930</td>
+</tr>
+<tr>
+<td><code>M4_gam_k2_reg_deq</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0165</td>
+<td style="text-align: right;">-0.1069</td>
+<td style="text-align: right;">-0.0187</td>
+<td style="text-align: right;">-0.0142</td>
+<td style="text-align: right;">-0.0278</td>
+<td style="text-align: right;">-0.0066</td>
+<td style="text-align: right;">-0.027</td>
+<td style="text-align: right;">42.412</td>
+</tr>
+<tr>
+<td><code>G2_M4_gam_k2_reg_deq</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0202</td>
+<td style="text-align: right;">-0.0971</td>
+<td style="text-align: right;">-0.0202</td>
+<td style="text-align: right;">-0.0202</td>
+<td style="text-align: right;">-0.0415</td>
+<td style="text-align: right;">-0.0115</td>
+<td style="text-align: right;">-0.125</td>
+<td style="text-align: right;">41.737</td>
+</tr>
+<tr>
+<td><code>M2_sqrt_k0_grid</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0283</td>
+<td style="text-align: right;">-0.1200</td>
+<td style="text-align: right;">-0.0239</td>
+<td style="text-align: right;">-0.0330</td>
+<td style="text-align: right;">-0.0740</td>
+<td style="text-align: right;">+0.0017</td>
+<td style="text-align: right;">+0.487</td>
+<td style="text-align: right;">42.520</td>
+</tr>
+<tr>
+<td><code>M3_eqm_k0_grid_deq</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0285</td>
+<td style="text-align: right;">-0.1196</td>
+<td style="text-align: right;">-0.0275</td>
+<td style="text-align: right;">-0.0295</td>
+<td style="text-align: right;">-0.0324</td>
+<td style="text-align: right;">+0.0005</td>
+<td style="text-align: right;">+0.318</td>
+<td style="text-align: right;">42.327</td>
+</tr>
+<tr>
+<td><code>M5_qm_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0439</td>
+<td style="text-align: right;">-0.1323</td>
+<td style="text-align: right;">-0.0393</td>
+<td style="text-align: right;">-0.0487</td>
+<td style="text-align: right;">-0.0878</td>
+<td style="text-align: right;">-0.0111</td>
+<td style="text-align: right;">+1.103</td>
+<td style="text-align: right;">42.613</td>
+</tr>
+<tr>
+<td><code>G2_M5_k0</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0575</td>
+<td style="text-align: right;">-0.1346</td>
+<td style="text-align: right;">-0.0514</td>
+<td style="text-align: right;">-0.0639</td>
+<td style="text-align: right;">-0.1448</td>
+<td style="text-align: right;">-0.0537</td>
+<td style="text-align: right;">+2.329</td>
+<td style="text-align: right;">42.732</td>
+</tr>
+<tr>
+<td><code>G2_M1_k0</code></td>
+<td>G2</td>
+<td style="text-align: right;">-0.0725</td>
+<td style="text-align: right;">-0.1151</td>
+<td style="text-align: right;">-0.0612</td>
+<td style="text-align: right;">-0.0844</td>
+<td style="text-align: right;">-0.1240</td>
+<td style="text-align: right;">-0.0637</td>
+<td style="text-align: right;">+0.083</td>
+<td style="text-align: right;">40.710</td>
+</tr>
+<tr>
+<td><code>M1_k0</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0726</td>
+<td style="text-align: right;">-0.1151</td>
+<td style="text-align: right;">-0.0615</td>
+<td style="text-align: right;">-0.0843</td>
+<td style="text-align: right;">-0.1244</td>
+<td style="text-align: right;">-0.0642</td>
+<td style="text-align: right;">+0.053</td>
+<td style="text-align: right;">40.723</td>
+</tr>
+<tr>
+<td><code>M6_qdm_k0_deq</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.0806</td>
+<td style="text-align: right;">-0.0447</td>
+<td style="text-align: right;">-0.0786</td>
+<td style="text-align: right;">-0.0826</td>
+<td style="text-align: right;">-0.0960</td>
+<td style="text-align: right;">-0.0793</td>
+<td style="text-align: right;">-0.581</td>
+<td style="text-align: right;">40.762</td>
+</tr>
+<tr>
+<td><code>M0_raw</code></td>
+<td>G1</td>
+<td style="text-align: right;">-0.2123</td>
+<td style="text-align: right;">-0.2485</td>
+<td style="text-align: right;">-0.1614</td>
+<td style="text-align: right;">-0.2656</td>
+<td style="text-align: right;">-0.2962</td>
+<td style="text-align: right;">-0.2005</td>
+<td style="text-align: right;">-2.118</td>
+<td style="text-align: right;">44.793</td>
+</tr>
+<tr>
+<td><code>M7_reg_log_52w_reg</code></td>
+<td>G1</td>
+<td style="text-align: right;">-1.2264</td>
+<td style="text-align: right;">-1.1662</td>
+<td style="text-align: right;">-0.2143</td>
+<td style="text-align: right;">-2.2852</td>
+<td style="text-align: right;">-0.0362</td>
+<td style="text-align: right;">-1.6844</td>
+<td style="text-align: right;">+32.989</td>
+<td style="text-align: right;">73.558</td>
+</tr>
+<tr>
+<td><code>M7_reg_local_grid</code></td>
+<td>G1</td>
+<td style="text-align: right;">-4.0347</td>
+<td style="text-align: right;">-3.8810</td>
+<td style="text-align: right;">-0.5485</td>
+<td style="text-align: right;">-7.6819</td>
+<td style="text-align: right;">-0.0408</td>
+<td style="text-align: right;">-5.6682</td>
+<td style="text-align: right;">+108.233</td>
+<td style="text-align: right;">149.628</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-트랙-m-실험-b-230회-독립예측검증-stage-2-채택-판정">4. 트랙 M: 실험 B (230회 독립예측검증, Stage 2 채택 판정)</h2>
+<p><img alt="실험 B 기온 리드별 CRPSS" src="../gemini/charts/02_exp_b_t15m_week_by_lead.png" /></p>
+<p><img alt="실험 B 403격자 CRPSS 요약" src="../gemini/charts/03_exp_b_crpss_summary.png" /></p>
+<p><img alt="실험 B 403격자 RPSS 요약" src="../gemini/charts/04_exp_b_rpss_summary.png" /></p>
+<h3 id="41-기온-주별-w03w06-채택-결과-m1_k0-fallback">4.1 기온 · 주별 (W03–W06) — 채택 결과: <strong><code>M1_k0 (fallback)</code></strong></h3>
+<table>
+<thead>
+<tr>
+<th>기법</th>
+<th>구분</th>
+<th style="text-align: right;">403격자 CRPSS</th>
+<th style="text-align: right;">탈추세 평년 CRPSS</th>
+<th style="text-align: right;">남한 CRPSS</th>
+<th style="text-align: right;">북한 CRPSS</th>
+<th style="text-align: right;">403격자 RPSS</th>
+<th style="text-align: right;">영역평균 CRPSS</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">산포 경고(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M0_raw</code></td>
+<td>기준선(RAW)</td>
+<td style="text-align: right;">-0.0590</td>
+<td style="text-align: right;">-0.1043</td>
+<td style="text-align: right;">-0.0041</td>
+<td style="text-align: right;">-0.0991</td>
+<td style="text-align: right;">-0.0276</td>
+<td style="text-align: right;">+0.0445</td>
+<td style="text-align: right;">-0.880</td>
+<td style="text-align: right;">2.054</td>
+<td style="text-align: right;">12.1%</td>
+</tr>
+<tr>
+<td><code>M1_k0</code></td>
+<td>대체 기준선</td>
+<td style="text-align: right;">+0.1583</td>
+<td style="text-align: right;">+0.1223</td>
+<td style="text-align: right;">+0.1673</td>
+<td style="text-align: right;">+0.1517</td>
+<td style="text-align: right;">+0.2260</td>
+<td style="text-align: right;">+0.1849</td>
+<td style="text-align: right;">-0.042</td>
+<td style="text-align: right;">1.630</td>
+<td style="text-align: right;">12.1%</td>
+</tr>
+<tr>
+<td><code>M5_fair</code></td>
+<td>Pre_Task 공정비교</td>
+<td style="text-align: right;">+0.0223</td>
+<td style="text-align: right;">-0.0195</td>
+<td style="text-align: right;">+0.0420</td>
+<td style="text-align: right;">+0.0080</td>
+<td style="text-align: right;">+0.0858</td>
+<td style="text-align: right;">+0.0612</td>
+<td style="text-align: right;">-0.059</td>
+<td style="text-align: right;">1.891</td>
+<td style="text-align: right;">2.2%</td>
+</tr>
+<tr>
+<td><code>PRIMARY</code></td>
+<td>주 후보 (<code>M8_emos_52w_reg</code>)</td>
+<td style="text-align: right;">+0.1269</td>
+<td style="text-align: right;">+0.0895</td>
+<td style="text-align: right;">+0.1355</td>
+<td style="text-align: right;">+0.1206</td>
+<td style="text-align: right;">+0.1856</td>
+<td style="text-align: right;">+0.1465</td>
+<td style="text-align: right;">-0.538</td>
+<td style="text-align: right;">1.711</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td><code>BACKUP_expl</code></td>
+<td>예비(탐색, <code>M7_reg_52w_grid</code>)</td>
+<td style="text-align: right;">+0.1320</td>
+<td style="text-align: right;">+0.0948</td>
+<td style="text-align: right;">+0.1433</td>
+<td style="text-align: right;">+0.1237</td>
+<td style="text-align: right;">+0.1918</td>
+<td style="text-align: right;">+0.1562</td>
+<td style="text-align: right;">-0.398</td>
+<td style="text-align: right;">1.704</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td><code>PRIMARY_nomatch_expl</code></td>
+<td>정합 없음(탐색)</td>
+<td style="text-align: right;">+0.1269</td>
+<td style="text-align: right;">+0.0895</td>
+<td style="text-align: right;">+0.1355</td>
+<td style="text-align: right;">+0.1206</td>
+<td style="text-align: right;">+0.1856</td>
+<td style="text-align: right;">+0.1465</td>
+<td style="text-align: right;">-0.538</td>
+<td style="text-align: right;">1.711</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td><code>G2_PRIMARY_expl</code></td>
+<td>경로 G2(탐색)</td>
+<td style="text-align: right;">+0.1308</td>
+<td style="text-align: right;">+0.0936</td>
+<td style="text-align: right;">+0.1406</td>
+<td style="text-align: right;">+0.1236</td>
+<td style="text-align: right;">+0.1952</td>
+<td style="text-align: right;">+0.1517</td>
+<td style="text-align: right;">-0.481</td>
+<td style="text-align: right;">1.697</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>보조 기준(1993–2016 추세 기후값) 대조</strong>: 핵심 리드 추세 기후값 CRPSS = <code>-0.0416</code>. 주 후보가 추세 기후값보다 낮은 리드 묶음: <code>없음</code>.</li>
+<li><strong>Stage 2 채택 판정 (주 후보 − M1, 90% 블록 부트스트랩 CI)</strong>:</li>
+<li><code>superiority_primary_crps</code> (W03,W04,W05,W06): 차이 <code>+0.04517</code> [<code>+0.00801</code>, <code>+0.08067</code>], δ=<code>0.06050</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_south_crps</code> (W03,W04,W05,W06): 차이 <code>+0.04238</code> [<code>+0.00502</code>, <code>+0.07925</code>], δ=<code>0.05554</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_north_crps</code> (W03,W04,W05,W06): 차이 <code>+0.04750</code> [<code>+0.00764</code>, <code>+0.08442</code>], δ=<code>0.06464</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_secondary_rps</code> (W03,W04,W05,W06): 차이 <code>+0.01903</code> [<code>+0.00376</code>, <code>+0.03293</code>], δ=<code>0.01821</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_w01_02_crps</code> (W01,W02): 차이 <code>+0.02243</code> [<code>+0.01179</code>, <code>+0.03254</code>], δ=<code>0.03589</code> → <strong>PASS</strong></li>
+<li><code>non_inferiority_w07_08_crps</code> (W07,W08): 차이 <code>+0.06246</code> [<code>+0.01121</code>, <code>+0.10965</code>], δ=<code>0.06099</code> → <strong>FAIL</strong></li>
+<li>블록 길이 민감도: <code>{'L=2': {'mean_diff': 0.04517, 'ci_lo': 0.01401, 'ci_hi': 0.07517, 'passed_sup': False}, 'L=4': {'mean_diff': 0.04517, 'ci_lo': 0.00801, 'ci_hi': 0.08067, 'passed_sup': False}, 'L=6': {'mean_diff': 0.04517, 'ci_lo': 0.00359, 'ci_hi': 0.08425, 'passed_sup': False}}</code></li>
+<li><strong>공간 일관성 대조군(주 후보)</strong>: 정상 영역평균 CRPS <code>1.1295</code>(산포 <code>1.696</code>) vs 격자별 멤버 섞음 대조군 <code>1.5218</code>(산포 <code>0.093</code>), 공간 패턴 상관 <code>+0.119</code>.</li>
+<li><strong>확률 산정 비교(탐색, 영역평균 RPSS)</strong>: 멤버 계수(운영) <code>+0.2222</code> / 정규분포 적합 <code>+0.2231</code> / 로지스틱 회귀 <code>+0.2199</code> · ROC AUC(BN/AN) = <code>0.658</code> / <code>0.640</code>.</li>
+<li><strong>실험 C(30년 체제 12회 &amp; 218회 누적학습)</strong>: 최근 12회 CRPSS — 24년 고정 <code>+0.3548</code>, 30년 고정(이력 일치) <code>+0.3485</code>, 30년 고정(2026-05-11 절단) <code>+0.3485</code>, 30년 누적 <code>+0.3464</code> → 30년 체제 운영 기본 유지: <strong><code>True</code></strong>. 이전 218회 CRPSS — 24년 고정 <code>+0.1568</code> vs 24년 누적 <code>+0.1574</code> (CI <code>[-0.00356, 0.00198]</code>) → 누적 갱신 채택: <strong><code>False</code></strong>.</li>
+</ul>
+<h3 id="42-기온-월별-m01m03-채택-결과-m1_k0-fallback">4.2 기온 · 월별 (M01–M03) — 채택 결과: <strong><code>M1_k0 (fallback)</code></strong></h3>
+<table>
+<thead>
+<tr>
+<th>기법</th>
+<th>구분</th>
+<th style="text-align: right;">403격자 CRPSS</th>
+<th style="text-align: right;">탈추세 평년 CRPSS</th>
+<th style="text-align: right;">남한 CRPSS</th>
+<th style="text-align: right;">북한 CRPSS</th>
+<th style="text-align: right;">403격자 RPSS</th>
+<th style="text-align: right;">영역평균 CRPSS</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">산포 경고(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M0_raw</code></td>
+<td>기준선(RAW)</td>
+<td style="text-align: right;">-0.1775</td>
+<td style="text-align: right;">-0.4813</td>
+<td style="text-align: right;">-0.0784</td>
+<td style="text-align: right;">-0.2504</td>
+<td style="text-align: right;">-0.1020</td>
+<td style="text-align: right;">+0.0331</td>
+<td style="text-align: right;">-0.745</td>
+<td style="text-align: right;">1.604</td>
+<td style="text-align: right;">26.1%</td>
+</tr>
+<tr>
+<td><code>M1_k0</code></td>
+<td>대체 기준선</td>
+<td style="text-align: right;">+0.3161</td>
+<td style="text-align: right;">+0.1397</td>
+<td style="text-align: right;">+0.3401</td>
+<td style="text-align: right;">+0.2985</td>
+<td style="text-align: right;">+0.4477</td>
+<td style="text-align: right;">+0.3632</td>
+<td style="text-align: right;">+0.002</td>
+<td style="text-align: right;">0.943</td>
+<td style="text-align: right;">26.1%</td>
+</tr>
+<tr>
+<td><code>M5_fair</code></td>
+<td>Pre_Task 공정비교</td>
+<td style="text-align: right;">+0.2581</td>
+<td style="text-align: right;">+0.0667</td>
+<td style="text-align: right;">+0.2774</td>
+<td style="text-align: right;">+0.2439</td>
+<td style="text-align: right;">+0.3838</td>
+<td style="text-align: right;">+0.3290</td>
+<td style="text-align: right;">-0.113</td>
+<td style="text-align: right;">1.053</td>
+<td style="text-align: right;">1.2%</td>
+</tr>
+<tr>
+<td><code>PRIMARY</code></td>
+<td>주 후보 (<code>M7_reg_52w_sn</code>)</td>
+<td style="text-align: right;">+0.2691</td>
+<td style="text-align: right;">+0.0806</td>
+<td style="text-align: right;">+0.3031</td>
+<td style="text-align: right;">+0.2441</td>
+<td style="text-align: right;">+0.4037</td>
+<td style="text-align: right;">+0.3134</td>
+<td style="text-align: right;">-0.283</td>
+<td style="text-align: right;">1.027</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td><code>BACKUP_expl</code></td>
+<td>예비(탐색, <code>M8_emos_52w_sn</code>)</td>
+<td style="text-align: right;">+0.2681</td>
+<td style="text-align: right;">+0.0794</td>
+<td style="text-align: right;">+0.3071</td>
+<td style="text-align: right;">+0.2395</td>
+<td style="text-align: right;">+0.4023</td>
+<td style="text-align: right;">+0.3100</td>
+<td style="text-align: right;">-0.364</td>
+<td style="text-align: right;">1.029</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td><code>PRIMARY_nomatch_expl</code></td>
+<td>정합 없음(탐색)</td>
+<td style="text-align: right;">+0.2691</td>
+<td style="text-align: right;">+0.0806</td>
+<td style="text-align: right;">+0.3031</td>
+<td style="text-align: right;">+0.2441</td>
+<td style="text-align: right;">+0.4037</td>
+<td style="text-align: right;">+0.3134</td>
+<td style="text-align: right;">-0.283</td>
+<td style="text-align: right;">1.027</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td><code>G2_PRIMARY_expl</code></td>
+<td>경로 G2(탐색)</td>
+<td style="text-align: right;">+0.2705</td>
+<td style="text-align: right;">+0.0824</td>
+<td style="text-align: right;">+0.2979</td>
+<td style="text-align: right;">+0.2505</td>
+<td style="text-align: right;">+0.4069</td>
+<td style="text-align: right;">+0.3115</td>
+<td style="text-align: right;">-0.267</td>
+<td style="text-align: right;">1.020</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>보조 기준(1993–2016 추세 기후값) 대조</strong>: 핵심 리드 추세 기후값 CRPSS = <code>+0.1441</code>. 주 후보가 추세 기후값보다 낮은 리드 묶음: <code>없음</code>.</li>
+<li><strong>Stage 2 채택 판정 (주 후보 − M1, 90% 블록 부트스트랩 CI)</strong>:</li>
+<li><code>superiority_primary_crps</code> (M01,M02,M03): 차이 <code>+0.04833</code> [<code>-0.00011</code>, <code>+0.09486</code>], δ=<code>0.03514</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_south_crps</code> (M01,M02,M03): 차이 <code>+0.03535</code> [<code>-0.00258</code>, <code>+0.07248</code>], δ=<code>0.03155</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_north_crps</code> (M01,M02,M03): 차이 <code>+0.05916</code> [<code>-0.00469</code>, <code>+0.12052</code>], δ=<code>0.03813</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_secondary_rps</code> (M01,M02,M03): 차이 <code>+0.02187</code> [<code>+0.00098</code>, <code>+0.04029</code>], δ=<code>0.01372</code> → <strong>FAIL</strong></li>
+<li>블록 길이 민감도: <code>{'L=1': {'mean_diff': 0.04833, 'ci_lo': 0.00582, 'ci_hi': 0.09185, 'passed_sup': False}, 'L=2': {'mean_diff': 0.04833, 'ci_lo': -0.00011, 'ci_hi': 0.09486, 'passed_sup': False}, 'L=3': {'mean_diff': 0.04833, 'ci_lo': -0.00673, 'ci_hi': 0.09449, 'passed_sup': False}}</code></li>
+<li><strong>공간 일관성 대조군(주 후보)</strong>: 정상 영역평균 CRPS <code>0.6694</code>(산포 <code>1.078</code>) vs 격자별 멤버 섞음 대조군 <code>0.8957</code>(산포 <code>0.059</code>), 공간 패턴 상관 <code>+0.211</code>.</li>
+<li><strong>확률 산정 비교(탐색, 영역평균 RPSS)</strong>: 멤버 계수(운영) <code>+0.5199</code> / 정규분포 적합 <code>+0.5216</code> / 로지스틱 회귀 <code>+0.5306</code> · ROC AUC(BN/AN) = <code>0.711</code> / <code>0.671</code>.</li>
+<li><strong>실험 C(30년 체제 12회 &amp; 218회 누적학습)</strong>: 최근 12회 CRPSS — 24년 고정 <code>+0.4851</code>, 30년 고정(이력 일치) <code>+0.4658</code>, 30년 고정(2026-05-11 절단) <code>+0.4658</code>, 30년 누적 <code>+0.4780</code> → 30년 체제 운영 기본 유지: <strong><code>True</code></strong>. 이전 218회 CRPSS — 24년 고정 <code>+0.3153</code> vs 24년 누적 <code>+0.3142</code> (CI <code>[-0.0031, 0.00574]</code>) → 누적 갱신 채택: <strong><code>False</code></strong>.</li>
+</ul>
+<h3 id="43-강수-주별-w03w06-채택-결과-m1_k0-fallback">4.3 강수 · 주별 (W03–W06) — 채택 결과: <strong><code>M1_k0 (fallback)</code></strong></h3>
+<table>
+<thead>
+<tr>
+<th>기법</th>
+<th>구분</th>
+<th style="text-align: right;">403격자 CRPSS</th>
+<th style="text-align: right;">탈추세 평년 CRPSS</th>
+<th style="text-align: right;">남한 CRPSS</th>
+<th style="text-align: right;">북한 CRPSS</th>
+<th style="text-align: right;">403격자 RPSS</th>
+<th style="text-align: right;">영역평균 CRPSS</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">산포 경고(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M0_raw</code></td>
+<td>기준선(RAW)</td>
+<td style="text-align: right;">-0.0340</td>
+<td style="text-align: right;">+0.0519</td>
+<td style="text-align: right;">-0.0387</td>
+<td style="text-align: right;">-0.0291</td>
+<td style="text-align: right;">-0.0440</td>
+<td style="text-align: right;">-0.0031</td>
+<td style="text-align: right;">+0.099</td>
+<td style="text-align: right;">19.980</td>
+<td style="text-align: right;">45.1%</td>
+</tr>
+<tr>
+<td><code>M1_k0</code></td>
+<td>대체 기준선</td>
+<td style="text-align: right;">-0.0085</td>
+<td style="text-align: right;">+0.0752</td>
+<td style="text-align: right;">-0.0138</td>
+<td style="text-align: right;">-0.0031</td>
+<td style="text-align: right;">-0.0129</td>
+<td style="text-align: right;">+0.0140</td>
+<td style="text-align: right;">+0.353</td>
+<td style="text-align: right;">19.435</td>
+<td style="text-align: right;">38.2%</td>
+</tr>
+<tr>
+<td><code>M5_fair</code></td>
+<td>Pre_Task 공정비교</td>
+<td style="text-align: right;">-0.0750</td>
+<td style="text-align: right;">+0.0143</td>
+<td style="text-align: right;">-0.0804</td>
+<td style="text-align: right;">-0.0694</td>
+<td style="text-align: right;">-0.0683</td>
+<td style="text-align: right;">-0.0193</td>
+<td style="text-align: right;">+1.059</td>
+<td style="text-align: right;">19.906</td>
+<td style="text-align: right;">3.6%</td>
+</tr>
+<tr>
+<td><code>PRIMARY</code></td>
+<td>주 후보 (<code>M4_gam_k2_reg_deq</code>)</td>
+<td style="text-align: right;">-0.0533</td>
+<td style="text-align: right;">+0.0342</td>
+<td style="text-align: right;">-0.0648</td>
+<td style="text-align: right;">-0.0414</td>
+<td style="text-align: right;">-0.0570</td>
+<td style="text-align: right;">-0.0321</td>
+<td style="text-align: right;">+0.628</td>
+<td style="text-align: right;">19.867</td>
+<td style="text-align: right;">14.5%</td>
+</tr>
+<tr>
+<td><code>BACKUP_expl</code></td>
+<td>예비(탐색, <code>M3_eqm_k2_reg</code>)</td>
+<td style="text-align: right;">-0.0549</td>
+<td style="text-align: right;">+0.0327</td>
+<td style="text-align: right;">-0.0671</td>
+<td style="text-align: right;">-0.0423</td>
+<td style="text-align: right;">-0.0594</td>
+<td style="text-align: right;">-0.0336</td>
+<td style="text-align: right;">+0.541</td>
+<td style="text-align: right;">19.747</td>
+<td style="text-align: right;">9.1%</td>
+</tr>
+<tr>
+<td><code>PRIMARY_nomatch_expl</code></td>
+<td>정합 없음(탐색)</td>
+<td style="text-align: right;">-0.0475</td>
+<td style="text-align: right;">+0.0394</td>
+<td style="text-align: right;">-0.0545</td>
+<td style="text-align: right;">-0.0403</td>
+<td style="text-align: right;">-0.0330</td>
+<td style="text-align: right;">-0.0422</td>
+<td style="text-align: right;">+3.206</td>
+<td style="text-align: right;">20.701</td>
+<td style="text-align: right;">73.7%</td>
+</tr>
+<tr>
+<td><code>G2_PRIMARY_expl</code></td>
+<td>경로 G2(탐색)</td>
+<td style="text-align: right;">-0.0436</td>
+<td style="text-align: right;">+0.0431</td>
+<td style="text-align: right;">-0.0552</td>
+<td style="text-align: right;">-0.0316</td>
+<td style="text-align: right;">-0.0606</td>
+<td style="text-align: right;">-0.0301</td>
+<td style="text-align: right;">+0.455</td>
+<td style="text-align: right;">19.685</td>
+<td style="text-align: right;">9.5%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>보조 기준(1993–2016 추세 기후값) 대조</strong>: 핵심 리드 추세 기후값 CRPSS = <code>-0.1925</code>. 주 후보가 추세 기후값보다 낮은 리드 묶음: <code>없음</code>.</li>
+<li><strong>Stage 2 채택 판정 (주 후보 − M1, 90% 블록 부트스트랩 CI)</strong>:</li>
+<li><code>superiority_primary_crps</code> (W03,W04,W05,W06): 차이 <code>+0.57184</code> [<code>+0.34797</code>, <code>+0.81459</code>], δ=<code>0.64391</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_south_crps</code> (W03,W04,W05,W06): 차이 <code>+0.72601</code> [<code>+0.36752</code>, <code>+1.12036</code>], δ=<code>0.72074</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_north_crps</code> (W03,W04,W05,W06): 차이 <code>+0.44309</code> [<code>+0.27491</code>, <code>+0.60010</code>], δ=<code>0.57975</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_secondary_rps</code> (W03,W04,W05,W06): 차이 <code>+0.02011</code> [<code>+0.00969</code>, <code>+0.03062</code>], δ=<code>0.02311</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_w01_02_crps</code> (W01,W02): 차이 <code>+0.54603</code> [<code>+0.35078</code>, <code>+0.76664</code>], δ=<code>0.51907</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_w07_08_crps</code> (W07,W08): 차이 <code>+0.40877</code> [<code>+0.18316</code>, <code>+0.65040</code>], δ=<code>0.64926</code> → <strong>FAIL</strong></li>
+<li>블록 길이 민감도: <code>{'L=2': {'mean_diff': 0.57184, 'ci_lo': 0.38815, 'ci_hi': 0.75328, 'passed_sup': False}, 'L=4': {'mean_diff': 0.57184, 'ci_lo': 0.34797, 'ci_hi': 0.81459, 'passed_sup': False}, 'L=6': {'mean_diff': 0.57184, 'ci_lo': 0.3291, 'ci_hi': 0.81961, 'passed_sup': False}}</code></li>
+<li><strong>공간 일관성 대조군(주 후보)</strong>: 정상 영역평균 CRPS <code>10.1300</code>(산포 <code>13.838</code>) vs 격자별 멤버 섞음 대조군 <code>13.5916</code>(산포 <code>1.150</code>), 공간 패턴 상관 <code>+0.111</code>.</li>
+<li><strong>확률 산정 비교(탐색, 영역평균 RPSS)</strong>: 멤버 계수(운영) <code>-0.0373</code> / 정규분포 적합 <code>-0.0538</code> / 로지스틱 회귀 <code>-0.0095</code> · ROC AUC(BN/AN) = <code>0.563</code> / <code>0.609</code>.</li>
+<li><strong>실험 C(30년 체제 12회 &amp; 218회 누적학습)</strong>: 최근 12회 CRPSS — 24년 고정 <code>-0.0240</code>, 30년 고정(이력 일치) <code>-0.0318</code>, 30년 고정(2026-05-11 절단) <code>-0.0318</code>, 30년 누적 <code>-0.0229</code> → 30년 체제 운영 기본 유지: <strong><code>True</code></strong>. 이전 218회 CRPSS — 24년 고정 <code>-0.0073</code> vs 24년 누적 <code>-0.0055</code> (CI <code>[-0.04917, -0.00075]</code>) → 누적 갱신 채택: <strong><code>True</code></strong>.</li>
+</ul>
+<h3 id="44-강수-월별-m01m03-채택-결과-m1_k0-fallback">4.4 강수 · 월별 (M01–M03) — 채택 결과: <strong><code>M1_k0 (fallback)</code></strong></h3>
+<table>
+<thead>
+<tr>
+<th>기법</th>
+<th>구분</th>
+<th style="text-align: right;">403격자 CRPSS</th>
+<th style="text-align: right;">탈추세 평년 CRPSS</th>
+<th style="text-align: right;">남한 CRPSS</th>
+<th style="text-align: right;">북한 CRPSS</th>
+<th style="text-align: right;">403격자 RPSS</th>
+<th style="text-align: right;">영역평균 CRPSS</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">산포 경고(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M0_raw</code></td>
+<td>기준선(RAW)</td>
+<td style="text-align: right;">-0.1400</td>
+<td style="text-align: right;">-0.0593</td>
+<td style="text-align: right;">-0.0784</td>
+<td style="text-align: right;">-0.2009</td>
+<td style="text-align: right;">-0.1206</td>
+<td style="text-align: right;">-0.0744</td>
+<td style="text-align: right;">-6.615</td>
+<td style="text-align: right;">48.437</td>
+<td style="text-align: right;">50.3%</td>
+</tr>
+<tr>
+<td><code>M1_k0</code></td>
+<td>대체 기준선</td>
+<td style="text-align: right;">+0.0201</td>
+<td style="text-align: right;">+0.0894</td>
+<td style="text-align: right;">+0.0254</td>
+<td style="text-align: right;">+0.0148</td>
+<td style="text-align: right;">+0.0168</td>
+<td style="text-align: right;">+0.0775</td>
+<td style="text-align: right;">-3.385</td>
+<td style="text-align: right;">40.913</td>
+<td style="text-align: right;">33.6%</td>
+</tr>
+<tr>
+<td><code>M5_fair</code></td>
+<td>Pre_Task 공정비교</td>
+<td style="text-align: right;">-0.0461</td>
+<td style="text-align: right;">+0.0280</td>
+<td style="text-align: right;">-0.0260</td>
+<td style="text-align: right;">-0.0659</td>
+<td style="text-align: right;">-0.0856</td>
+<td style="text-align: right;">+0.0487</td>
+<td style="text-align: right;">+0.271</td>
+<td style="text-align: right;">42.414</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td><code>PRIMARY</code></td>
+<td>주 후보 (<code>M2_sqrt_k0_grid</code>)</td>
+<td style="text-align: right;">-0.0180</td>
+<td style="text-align: right;">+0.0541</td>
+<td style="text-align: right;">+0.0030</td>
+<td style="text-align: right;">-0.0386</td>
+<td style="text-align: right;">-0.0318</td>
+<td style="text-align: right;">+0.0466</td>
+<td style="text-align: right;">+0.245</td>
+<td style="text-align: right;">42.468</td>
+<td style="text-align: right;">1.3%</td>
+</tr>
+<tr>
+<td><code>BACKUP_expl</code></td>
+<td>예비(탐색, <code>M8_csgd_reg</code>)</td>
+<td style="text-align: right;">+0.0399</td>
+<td style="text-align: right;">+0.1079</td>
+<td style="text-align: right;">+0.0497</td>
+<td style="text-align: right;">+0.0302</td>
+<td style="text-align: right;">+0.0372</td>
+<td style="text-align: right;">+0.0549</td>
+<td style="text-align: right;">-5.544</td>
+<td style="text-align: right;">41.006</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td><code>PRIMARY_nomatch_expl</code></td>
+<td>정합 없음(탐색)</td>
+<td style="text-align: right;">-0.1309</td>
+<td style="text-align: right;">-0.0508</td>
+<td style="text-align: right;">-0.1246</td>
+<td style="text-align: right;">-0.1372</td>
+<td style="text-align: right;">-0.0134</td>
+<td style="text-align: right;">-0.0723</td>
+<td style="text-align: right;">+9.058</td>
+<td style="text-align: right;">44.501</td>
+<td style="text-align: right;">88.8%</td>
+</tr>
+<tr>
+<td><code>G2_PRIMARY_expl</code></td>
+<td>경로 G2(탐색)</td>
+<td style="text-align: right;">-0.0016</td>
+<td style="text-align: right;">+0.0693</td>
+<td style="text-align: right;">+0.0183</td>
+<td style="text-align: right;">-0.0212</td>
+<td style="text-align: right;">-0.0210</td>
+<td style="text-align: right;">+0.0495</td>
+<td style="text-align: right;">-0.397</td>
+<td style="text-align: right;">41.973</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>보조 기준(1993–2016 추세 기후값) 대조</strong>: 핵심 리드 추세 기후값 CRPSS = <code>-0.1876</code>. 주 후보가 추세 기후값보다 낮은 리드 묶음: <code>없음</code>.</li>
+<li><strong>Stage 2 채택 판정 (주 후보 − M1, 90% 블록 부트스트랩 CI)</strong>:</li>
+<li><code>superiority_primary_crps</code> (M01,M02,M03): 차이 <code>+1.12117</code> [<code>+0.32310</code>, <code>+1.96780</code>], δ=<code>1.44538</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_south_crps</code> (M01,M02,M03): 차이 <code>+0.72115</code> [<code>-0.21866</code>, <code>+1.73601</code>], δ=<code>1.56982</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_north_crps</code> (M01,M02,M03): 차이 <code>+1.45521</code> [<code>+0.55157</code>, <code>+2.44148</code>], δ=<code>1.34147</code> → <strong>FAIL</strong></li>
+<li><code>non_inferiority_secondary_rps</code> (M01,M02,M03): 차이 <code>+0.02223</code> [<code>+0.00355</code>, <code>+0.04186</code>], δ=<code>0.02249</code> → <strong>FAIL</strong></li>
+<li>블록 길이 민감도: <code>{'L=1': {'mean_diff': 1.12117, 'ci_lo': 0.18484, 'ci_hi': 2.12369, 'passed_sup': False}, 'L=2': {'mean_diff': 1.12117, 'ci_lo': 0.3231, 'ci_hi': 1.9678, 'passed_sup': False}, 'L=3': {'mean_diff': 1.12117, 'ci_lo': 0.35648, 'ci_hi': 1.97674, 'passed_sup': False}}</code></li>
+<li><strong>공간 일관성 대조군(주 후보)</strong>: 정상 영역평균 CRPS <code>20.9269</code>(산포 <code>29.459</code>) vs 격자별 멤버 섞음 대조군 <code>27.3728</code>(산포 <code>2.422</code>), 공간 패턴 상관 <code>+0.148</code>.</li>
+<li><strong>확률 산정 비교(탐색, 영역평균 RPSS)</strong>: 멤버 계수(운영) <code>+0.0462</code> / 정규분포 적합 <code>+0.0390</code> / 로지스틱 회귀 <code>-0.0439</code> · ROC AUC(BN/AN) = <code>0.715</code> / <code>0.628</code>.</li>
+<li><strong>실험 C(30년 체제 12회 &amp; 218회 누적학습)</strong>: 최근 12회 CRPSS — 24년 고정 <code>+0.0649</code>, 30년 고정(이력 일치) <code>+0.0473</code>, 30년 고정(2026-05-11 절단) <code>+0.0473</code>, 30년 누적 <code>+0.0441</code> → 30년 체제 운영 기본 유지: <strong><code>True</code></strong>. 이전 218회 CRPSS — 24년 고정 <code>+0.0154</code> vs 24년 누적 <code>+0.0137</code> (CI <code>[-0.08444, 0.18683]</code>) → 누적 갱신 채택: <strong><code>False</code></strong>.</li>
+</ul>
+<h2 id="5-격자-성능-지도-대표일-보정-예측장-및-확률-신뢰도">5. 격자 성능 지도, 대표일 보정 예측장 및 확률 신뢰도</h2>
+<p><img alt="기온 주별 403격자 지도" src="../gemini/charts/05_grid_maps_t15m_week.png" /></p>
+<p><img alt="강수 주별 403격자 지도" src="../gemini/charts/06_grid_maps_prcp_week.png" /></p>
+<p><img alt="대표일 2024-08-19 보정 예측장" src="../gemini/charts/07_representative_forecast_20240819.png" /></p>
+<p><img alt="신뢰도 다이어그램 및 PIT" src="../gemini/charts/08_reliability_and_pit.png" /></p>
+<h2 id="6-asos-독립-점검-트랙-s지점권역평균-및-트랙-rpre_task-재현">6. ASOS 독립 점검, 트랙 S(지점·권역평균) 및 트랙 R(Pre_Task 재현)</h2>
+<h3 id="61-격자-산출물의-남한-asos-66지점-독립-점검-트랙-s-순위-일치성">6.1 격자 산출물의 남한 ASOS 66지점 독립 점검 &amp; 트랙 S 순위 일치성</h3>
+<blockquote>
+<p>주: 66지점 중 4개 해안 지점(울진·부산·영덕·성산)은 최근접 ERA5 격자가 육상마스크 밖이어서 가장 가까운 육상격자로 대응했습니다.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>변수 × 상품</th>
+<th>G1→ASOS66 독립 CRPSS (M0 / M1 / M5 / 주 후보)</th>
+<th>트랙 S KMA62 권역평균 CRPSS (M0 / M1 / M5 / 주 후보)</th>
+<th>트랙 S 62지점 CRPSS (M1 / 주 후보)</th>
+<th>제주 4지점 CRPSS (M1 / 주 후보)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 · 주별 (W03–W06)</td>
+<td>-0.039 / +0.100 / -0.002 / <strong>+0.059</strong></td>
+<td>+0.058 / +0.196 / +0.082 / <strong>+0.142</strong></td>
+<td>+0.170 / <strong>+0.128</strong></td>
+<td>+0.230 / <strong>+0.168</strong></td>
+</tr>
+<tr>
+<td>기온 · 월별 (M01–M03)</td>
+<td>-0.134 / +0.201 / +0.165 / <strong>+0.145</strong></td>
+<td>+0.058 / +0.393 / +0.356 / <strong>+0.364</strong></td>
+<td>+0.346 / <strong>+0.320</strong></td>
+<td>+0.390 / <strong>+0.335</strong></td>
+</tr>
+<tr>
+<td>강수 · 주별 (W03–W06)</td>
+<td>-0.027 / -0.006 / -0.084 / <strong>-0.069</strong></td>
+<td>-0.033 / -0.009 / -0.085 / <strong>-0.091</strong></td>
+<td>-0.015 / <strong>-0.071</strong></td>
+<td>-0.008 / <strong>-0.047</strong></td>
+</tr>
+<tr>
+<td>강수 · 월별 (M01–M03)</td>
+<td>-0.067 / +0.021 / -0.042 / <strong>-0.024</strong></td>
+<td>-0.074 / +0.056 / -0.040 / <strong>-0.003</strong></td>
+<td>+0.019 / <strong>-0.036</strong></td>
+<td>+0.001 / <strong>-0.094</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-트랙-r-pre_task-원출력-점수-2022-누설-구간-vs-20232026-표본외-구간">6.2 트랙 R (Pre_Task 원출력 점수: 2022 누설 구간 vs 2023–2026 표본외 구간)</h3>
+<table>
+<thead>
+<tr>
+<th>변수 × 상품</th>
+<th>구간</th>
+<th style="text-align: right;">사례 수</th>
+<th style="text-align: right;">CRPSS</th>
+<th style="text-align: right;">RPSS (통일 ASOS 경계)</th>
+<th style="text-align: right;">RPSS (원 Pre_Task 경계)</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">산포/평년표준편차 중앙값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 · 주별 (W03–W06)</td>
+<td>2022 (누설)</td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">-0.0850</td>
+<td style="text-align: right;">-0.0587</td>
+<td style="text-align: right;">-0.0058</td>
+<td style="text-align: right;">+0.140</td>
+<td style="text-align: right;">1.232</td>
+</tr>
+<tr>
+<td>기온 · 주별 (W03–W06)</td>
+<td>2023–2026 (표본외)</td>
+<td style="text-align: right;">748</td>
+<td style="text-align: right;">+0.1592</td>
+<td style="text-align: right;">+0.2999</td>
+<td style="text-align: right;">+0.2813</td>
+<td style="text-align: right;">+0.167</td>
+<td style="text-align: right;">1.217</td>
+</tr>
+<tr>
+<td>기온 · 월별 (M01–M03)</td>
+<td>2022 (누설)</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">+0.0136</td>
+<td style="text-align: right;">+0.3924</td>
+<td style="text-align: right;">+0.3061</td>
+<td style="text-align: right;">+0.267</td>
+<td style="text-align: right;">1.560</td>
+</tr>
+<tr>
+<td>기온 · 월별 (M01–M03)</td>
+<td>2023–2026 (표본외)</td>
+<td style="text-align: right;">561</td>
+<td style="text-align: right;">+0.2838</td>
+<td style="text-align: right;">+0.5808</td>
+<td style="text-align: right;">+0.5458</td>
+<td style="text-align: right;">+0.235</td>
+<td style="text-align: right;">1.486</td>
+</tr>
+<tr>
+<td>강수 · 주별 (W03–W06)</td>
+<td>2022 (누설)</td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">-0.1220</td>
+<td style="text-align: right;">-0.1147</td>
+<td style="text-align: right;">-0.0684</td>
+<td style="text-align: right;">+5.125</td>
+<td style="text-align: right;">1.079</td>
+</tr>
+<tr>
+<td>강수 · 주별 (W03–W06)</td>
+<td>2023–2026 (표본외)</td>
+<td style="text-align: right;">748</td>
+<td style="text-align: right;">-0.0283</td>
+<td style="text-align: right;">-0.0542</td>
+<td style="text-align: right;">-0.0468</td>
+<td style="text-align: right;">-0.089</td>
+<td style="text-align: right;">1.121</td>
+</tr>
+<tr>
+<td>강수 · 월별 (M01–M03)</td>
+<td>2022 (누설)</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">-0.2126</td>
+<td style="text-align: right;">-0.0642</td>
+<td style="text-align: right;">+0.0129</td>
+<td style="text-align: right;">+9.268</td>
+<td style="text-align: right;">1.289</td>
+</tr>
+<tr>
+<td>강수 · 월별 (M01–M03)</td>
+<td>2023–2026 (표본외)</td>
+<td style="text-align: right;">561</td>
+<td style="text-align: right;">-0.0290</td>
+<td style="text-align: right;">+0.0990</td>
+<td style="text-align: right;">+0.0649</td>
+<td style="text-align: right;">-1.737</td>
+<td style="text-align: right;">1.347</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-운영-cli-사용법-및-검증">7. 운영 CLI 사용법 및 검증</h2>
+<pre><code class="language-bash">uv run ocp-correct \
+  --init 20240819 \
+  --archive /path/to/archive \
+  --obs ../ERA5_ASOS/korea_era5_asos66_daily_1991_2026.nc \
+  --config configs/operational.yaml \
+  --out results/grid/20240819 \
+  [--state state.json] [--target kma62] [--tercile-ref obs_clim]
+</code></pre>
+<ul>
+<li>대표일 5개(<code>20220829</code>, <code>20240819</code>, <code>20260209</code>, <code>20260406</code>, <code>20260727</code>)에 대해 미래 파일 제거 상태 재실행, NetCDF4 재독 QC 불변조건, 영역평균 CSV 검산, <code>--target kma62</code> Pre_Task 호환 4종 파일 생성 및 실제 SSOT 관측 변경 누설 시험을 모두 자동화 검증(<code>tests/test_cli_and_leakage.py</code>)으로 통과했습니다.</li>
+</ul>
+<h2 id="8-한계-및-자료-출처이용-조건">8. 한계 및 자료 출처·이용 조건</h2>
+<h3 id="81-분석-및-운영-해석상-한계">8.1 분석 및 운영 해석상 한계</h3>
+<ol>
+<li><strong>북한 무관측 한계</strong>: 북한(225격자)에는 독립 지상관측이 없어 ERA5 기준 검증만 수행했습니다. 남한 178격자의 ASOS 독립 점검 및 트랙 S 순위 일치성으로 ERA5 기준의 타당성을 간접 확인했습니다.</li>
+<li><strong>ERA5와 ASOS 간 계통차</strong>: 1991–2020년 66지점 기준 ERA5−ASOS 기온 평균 <code>+0.16°C</code>(지점별 <code>−1.56~+2.95°C</code>, 평균 절대차 <code>0.56°C</code>), 강수 총량비 <code>0.94</code>(지점별 <code>0.70–1.35</code>), 1 mm 이상 강수일 빈도 <code>29.1%</code> 대 <code>22.2%</code>의 계통차가 존재하며, 0.25° 격자 산출물은 ERA5 기준값에 맞춰지므로 지점 관측 대비 이 차이가 남습니다.</li>
+<li><strong>원격자 간격과 출력 해상도</strong>: GloSea6 원격자 간격은 약 <code>0.56°×0.83°</code>(403격자에 기여하는 원격자점 107개)이고 출력 간격은 <code>0.25°</code>입니다. 0.25° 세부 공간 구조는 ERA5 평년과 격자별 편의보정에서 유래하므로 원모델이 0.25° 독립 예측 신호를 가진 것으로 과신해서는 안 됩니다.</li>
+<li><strong>강수 저장 간격 및 0 동률</strong>: 제공된 강수율이 <code>10⁻⁵ kg m⁻² s⁻¹</code>(주 6.05 mm, 월 약 26 mm) 간격으로 저장되어 있어 건조기 평년보다 간격이 크며 보간 후 0 동률이 주별 82.0%에 달합니다. 전 격자 공유 동률 해소 및 역양자화 비교로 완화했으나 원본 grb2 정밀도 확인이 추후 과제로 남습니다.</li>
+<li><strong>HCST–FCST 멤버 구성 차이</strong>: HCST 멤버는 인접 hindcast 초기일의 가중평균이고 FCST 멤버는 시간지연 개별 적분이어서 멤버 간 산포와 강수 0 비율이 크게 다릅니다(주별 1.5~1.7배, 월별 2.1~2.3배). 인과적 멤버 정합과 잔차 기반 분포 보정으로 대응했으나, 향후 가중평균 이전의 개별 hindcast 적분 격자 자료 확보 시 재검증이 바람직합니다.</li>
+<li><strong>해안·제주 바다 격자 혼입 및 시간 경계</strong>: 모델 해륙마스크 부재로 가장자리 159격자·제주 5격자에 바다 격자점 값이 섞이며, 모델 원자료(UTC 기반)와 관측 SSOT(KST) 간 최대 9시간 날짜 경계 차이가 존재합니다.</li>
+</ol>
+<h3 id="82-자료-출처-및-이용-조건">8.2 자료 출처 및 이용 조건</h3>
+<ul>
+<li><strong>ERA5</strong>: Contains modified Copernicus Climate Change Service information [2026]. Hersbach, H., et al. (2020), <em>The ERA5 global reanalysis</em>, Quarterly Journal of the Royal Meteorological Society, 146, 1999–2049.</li>
+<li><strong>ASOS</strong>: 기상청 API허브(<code>apihub.kma.go.kr</code>) 지상관측 일자료(<code>kma_sfcdd3</code>). 기상청 공공데이터 이용 조건을 준수합니다.</li>
+<li><strong>GloSea6</strong>: 기상청 현업 기후예측시스템(GloSea6) 8주·3개월 앙상블 예측 및 hindcast 아카이브.</li>
+</ul><footer>원본: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/gemini/reports/bias_correction_report_ko.md">gemini/reports/bias_correction_report_ko.md</a> · 이 페이지는 <code>final_synthesis/src/09_site.py</code>가 만들었다.</footer></main></div><script>
+const links=[...document.querySelectorAll('nav.toc a')],heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+addEventListener('scroll',()=>{let c=null;for(const h of heads){if(h.getBoundingClientRect().top<90)c=h}links.forEach(a=>a.classList.toggle('cur',c&&decodeURIComponent(a.hash.slice(1))===c.id))},{passive:true});
+</script></body></html>

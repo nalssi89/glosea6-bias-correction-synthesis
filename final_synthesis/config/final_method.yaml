@@ -1,0 +1,40 @@
+# 최종 종합 설정 (2026-12-13, 완결성 점검 반영). 근거: ../README.md, ../results/decisions.csv
+# 세 구현(Claude, Gemini, GPT)은 같은 설정에서 같은 보정장을 낸다. 어느 구현으로 실행해도 된다.
+# src/03_analyze.py(최종 묶음과 판정 대조), 05_final_product.py, 06_report.py, 07_dashboard.py가 이 파일을 읽는다.
+# 기계가 읽는 값은 common.method, common.window_k, common.cumulative, products.*.training_years, products.*.clim_mix 이다.
+common:
+  method: M1                 # 평균편차 보정. 기온: 예측 + (관측 평균 - 과거재현 평균), 강수: 예측 x (관측 평균 / 과거재현 평균)
+  window_k: 0                # 당회 과거재현만 사용
+  cumulative: false          # 고정 적합. 누적 학습은 보류했다 (rule_exceptions 참고)
+  trend: none
+  member_matching: none
+  path: G1                   # 원격자를 0.25도 격자로 쌍선형 보간한 뒤 격자별로 보정
+  observations: ERA5 (KST 일 자료), 육상 403격자
+  tercile_reference: ERA5 1991-2020 같은 달력 구간의 type-7 분위
+products:                    # training_years 30 = 30년 과거재현이 있으면 1993-2022, 없으면 1993-2016. 24 = 항상 1993-2016
+  t15m_week: {training_years: 30, clim_mix: false, training: "30년 과거재현이 있으면 1993-2022, 없으면 1993-2016", probability: 멤버 비율}
+  t15m_mon:  {training_years: 24, clim_mix: false, training: "1993-2016", probability: 멤버 비율}
+  prcp_week: {training_years: 30, clim_mix: true,  training: "30년 과거재현이 있으면 1993-2022, 없으면 1993-2016", probability: 멤버 비율과 평년 확률의 혼합}
+  prcp_mon:  {training_years: 24, clim_mix: false, training: "1993-2016", probability: 멤버 비율}
+clim_mix:                    # 강수 주별에만 적용
+  formula: p = (1 - w) * p_member + w * p_clim       # p_clim은 평년 30개 값의 삼분위 비율(약 1/3)
+  weight_rule: 리드별. 검증이 끝난 과거 발행분(목표 종료 + 7일 <= 발행일)의 평균 CRPS를 최소로 하는 w (0~1, 0.05 간격). 26회 미만이면 0.5
+  weights_at_20260727: {W01: 0.05, W02: 0.05, W03: 0.65, W04: 0.95, W05: 0.95, W06: 0.90, W07: 1.00, W08: 1.00}
+  weights_file: results/mix_weights.csv              # 발행분·리드별 가중. 한 줄이라도 없거나 겹치거나 0~1을 벗어나면 05번이 발행을 멈춘다
+  update: 발행분이 쌓이면 다시 계산한다 (src/03_analyze.py, results/mix_weights.csv)
+  note: W04 이후는 사실상 평년 확률이다. 보정 멤버 자체는 바꾸지 않는다. 가중은 격자 CRPS의 영역 평균으로 정했고 영역 확률에도 같은 값을 쓴다.
+rule_exceptions:             # 평가 규칙(evaluation_rule.yaml)의 조건을 통과했지만 설정에 넣지 않은 변경. 03_analyze.py가 이 목록과 판정을 대조한다
+  cumulative_prcp_week: >-
+    실제 누적 학습(Gemini 실험 C 경로)은 핵심 묶음에서 조건을 통과한다(W03-W06 -0.22%). 그러나 효과가 작고 Holm 보정 후 유의하지 않으며,
+    평년 혼합 뒤에는 고정 적합과의 차이가 불확실하다. 운영 명령이 누적 학습을 지원하는 구현도 없다. 2026-08 이후 발행분으로 다시 판정한다.
+how_to_set:                  # 구현별 운영 설정에서 바꿀 곳. 이 종합 작업에서는 구현의 설정 파일을 바꾸지 않았다.
+  gpt:    "training_by_product: {t15m_week: 30, t15m_mon: 24, prcp_week: 30, prcp_mon: 24}  (현재 prcp_mon: 30)"
+  gemini: "월별 두 상품의 use_30y_when_available: false  (현재 네 상품 모두 30년). prcp_week의 use_cumulative는 운영 명령이 읽지 않는다"
+  claude: "prcp week: M1 (현재 M1 k=1). hcst_years는 전체 공통 값만 받는다(common24 | all). 상품별 지정이 필요하다"
+  final_product: "세 구현의 개별 운영 명령만으로는 이 설정이 되지 않는다. 최종 산출물은 src/01_run_models.py와 src/05_final_product.py로 만든다 (README 13절)"
+not_adopted:
+  - 강수 주별 k=1 (핵심 리드에서 유의하지 않음. W01-W02에서만 유의)
+  - 강수 주별 누적 학습 (규칙 조건은 통과, 설정은 보류. rule_exceptions 참고)
+  - 기온과 강수 월별의 기후값 혼합 (CRPS가 나아지지 않음)
+  - M2~M10 (같은 채점 조건에서 M1보다 유의하게 좋은 설정 없음)
+recheck: 2026-08 이후 발행분으로 30년 학습, 기후값 혼합, 누적 학습을 다시 판정한다.

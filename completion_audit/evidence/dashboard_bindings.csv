@@ -1,0 +1,12 @@
+dataset,source,records,fields,precision,mismatch
+skill,final_synthesis/results/lead_skill.csv,60,13,6,0
+decisions,final_synthesis/results/decisions.csv,66,9,4,0
+diag,final_synthesis/results/diagnostics.csv,24,8,4,0
+regimes,final_synthesis/results/regimes.csv,88,11,4,0
+sens,final_synthesis/results/sensitivity.csv,96,8,4,0
+cand,final_synthesis/results/candidates.csv,262,9,3,0
+summary,final_synthesis/output/20260727/area_summary.csv,22,12,3,0
+fc_t15m_week,final_synthesis/output/20260727/final_t15m_week_20260727.nc,3224,4,2,0
+fc_t15m_mon,final_synthesis/output/20260727/final_t15m_mon_20260727.nc,1209,4,2,0
+fc_prcp_week,final_synthesis/output/20260727/final_prcp_week_20260727.nc,3224,4,"0,2",0
+fc_prcp_mon,final_synthesis/output/20260727/final_prcp_mon_20260727.nc,1209,4,"0,2",0

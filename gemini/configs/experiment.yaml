@@ -1,0 +1,109 @@
+# GloSea6 계절·확장예측 편의보정 최적화 실험 설정 (v4.6 + Neon/GPT v4.6 합의 반영)
+project:
+  name: objective_climate_prediction_gemini
+  plan_version: "v4.6+consensus"
+  seed: 20261212
+
+paths:
+  raw_grid_tar: "../Glosea6/GLOSEA6_KOREA_GRID_t15m_prcp_20220307-20260727_8week_3mon.tar.gz"
+  raw_pairs_tar: "../Glosea6/GLOSEA6_KOREA_GRID_ASOS62_ERA5_PAIRS_20220307-20260727_ERA5_REFRESH.tar.gz"
+  obs_ssot_nc: "../ERA5_ASOS/korea_era5_asos66_daily_1991_2026.nc"
+  pretask_tar: "../Pre_Task/GLOSEA6_KMA_20220301-20260831_v1.tar.gz"
+  kma62_coords_csv: "../Pre_Task/asos_kma62_station_coordinates.csv"
+  interim_dir: "data/interim"
+  scores_dir: "results/scores"
+  grid_out_dir: "results/grid"
+  charts_dir: "charts"
+  reports_dir: "reports"
+
+data:
+  variables: ["t15m", "prcp"]
+  scales: ["week", "mon"]
+  leads:
+    week: ["W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08"]
+    mon: ["M01", "M02", "M03"]
+  core_leads:
+    week: ["W03", "W04", "W05", "W06"]
+    mon: ["M01", "M02", "M03"]
+  lead_groups:
+    week:
+      short: ["W01", "W02"]
+      core: ["W03", "W04", "W05", "W06"]
+      ext: ["W07", "W08"]
+    mon:
+      core: ["M01", "M02", "M03"]
+  common_hcst_years: [1993, 2016]
+  extended_hcst_years: [1993, 2022]
+  clim_years: [1991, 2020]
+  at_test_years: [2017, 2021]
+  prcp_noise_threshold_kg_m2_s: 1.0e-8
+  prcp_clim_min_mm: 0.1
+  era5_ingest_delay_days: 7
+  asos_rules:
+    min_daily_stations_area_mean: 50
+    max_missing_days_tmean_week: 1
+    max_missing_days_tmean_mon: 3
+    max_missing_days_prcp: 0
+
+regimes:
+  early:
+    start: "20220307"
+    end: "20221010"
+    hcst_members: 3
+    hcst_years: 24
+  main:
+    start: "20221017"
+    end: "20260504"
+    hcst_members: 7
+    hcst_years: 24
+  extended30:
+    start: "20260511"
+    end: "20260727"
+    hcst_members: 7
+    hcst_years: 30
+
+experiments:
+  exp_a:
+    start_init: "20230102"
+    end_init: "20251229"
+    stage1a_case_list: "configs/case_lists/stage1a.yaml"
+    stage1a_alt_years: [1993, 1995, 1997, 1999, 2001, 2003, 2005, 2007, 2009, 2011, 2013, 2015]
+  exp_at:
+    start_init: "20260511"
+    end_init: "20260727"
+    train_years: [1993, 2016]
+    test_years: [2017, 2021]
+  exp_b:
+    start_init: "20220307"
+    end_init: "20260727"
+  exp_c:
+    delay_days: 7
+    ewma_alpha: 0.2
+    recent_clim_years: 15
+
+member_matching:
+  # P1 확정 규칙(§4.8 + Neon/GPT 합의): 규칙·공식·폴백 순서를 사전 고정하고,
+  # 실제 산포 배율과 묶음 크기 n은 해당 발행 시점까지의 모델 자료로만 인과 추정
+  t15m:
+    mode: "hcst_spread_restore"
+    calendar_bin: "valid_start_month"
+    min_prior_same_bin: 3
+    min_prior_any: 4
+    ratio_clip: [1.0, 3.0]
+  prcp:
+    mode: "fcst_group_average"
+    calendar_bin: "valid_start_month"
+    candidate_n_week: [2, 3, 4]
+    candidate_n_mon: [3, 4, 5, 6]
+    default_n_week: 3
+    default_n_mon: 5
+    min_prior_same_bin: 3
+    min_prior_any: 4
+    restore_method: "weighted_ecdf_inverse"
+
+representative_cli_dates:
+  - "20220829"
+  - "20240819"
+  - "20260209"
+  - "20260406"
+  - "20260727"

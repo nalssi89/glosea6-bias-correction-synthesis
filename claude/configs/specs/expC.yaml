@@ -1,0 +1,5 @@
+# Experiment C methods (§4.4): ensemble-mean methods only
+common:
+  M1: "M1"
+  M7: "M7"
+  M8: "M8"

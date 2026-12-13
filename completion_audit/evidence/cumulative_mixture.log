@@ -1,0 +1,25 @@
+20220307 20260504 None 1744
+20260511 20260727 None 96
+20220307 20260504 cumulative_equal 1744
+20260511 20260727 cumulative_equal 96
+cumulative_equal last weights [0.05 0.05 0.6  0.9  0.9  0.85 1.   1.  ]
+fixed last weights [0.05 0.05 0.65 0.95 0.95 0.9  1.   1.  ]
+maximum difference between fixed runner and stored Gemini CLI 4.9974541221686763e-05
+cumulative vs fixed, count above 0.0001 mm 1483
+           candidate         baseline   leads  crps_candidate  crps_baseline   rel_pct        lo        hi     p  p_holm
+    cumulative_equal            fixed     W03       12.554925      12.587072 -0.255393 -0.453385 -0.055887 0.039     NaN
+    cumulative_equal            fixed W03-W06       12.582096      12.610379 -0.224278 -0.407891 -0.049023 0.033   0.264
+    cumulative_equal            fixed W01-W02       10.114405      10.156393 -0.413409 -0.649521 -0.197816 0.006     NaN
+    cumulative_equal            fixed W07-W08       12.682693      12.710786 -0.221011 -0.418721 -0.034954 0.043     NaN
+           fixed_mix            fixed     W03       12.435496      12.587072 -1.204217 -2.848305  0.383314 0.227     NaN
+           fixed_mix            fixed W03-W06       12.414689      12.610379 -1.551813 -2.577734 -0.552500 0.014     NaN
+           fixed_mix            fixed W01-W02       10.218211      10.156393  0.608665 -0.124690  1.318395 0.168     NaN
+           fixed_mix            fixed W07-W08       12.414012      12.710786 -2.334819 -3.803642 -0.544895 0.029     NaN
+cumulative_equal_mix cumulative_equal     W03       12.427598      12.554925 -1.014164 -2.683024  0.626583 0.323     NaN
+cumulative_equal_mix cumulative_equal W03-W06       12.413796      12.582096 -1.337616 -2.468874 -0.221125 0.057   0.399
+cumulative_equal_mix cumulative_equal W01-W02       10.178971      10.114405  0.638356 -0.096841  1.345106 0.149     NaN
+cumulative_equal_mix cumulative_equal W07-W08       12.414012      12.682693 -2.118491 -3.690293 -0.214993 0.073     NaN
+cumulative_equal_mix        fixed_mix     W03       12.427598      12.435496 -0.063516 -0.119967 -0.011316 0.057     NaN
+cumulative_equal_mix        fixed_mix W03-W06       12.413796      12.414689 -0.007193 -0.028386  0.014272 0.579     NaN
+cumulative_equal_mix        fixed_mix W01-W02       10.178971      10.218211 -0.384020 -0.599631 -0.180434 0.006     NaN
+cumulative_equal_mix        fixed_mix W07-W08       12.414012      12.414012  0.000000  0.000000  0.000000 1.000     NaN

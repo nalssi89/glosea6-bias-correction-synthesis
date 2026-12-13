@@ -1,0 +1,92 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "기법": "M10 결합",
+   "실험 B CRPSS": 0.0348
+  },
+  {
+   "기법": "M7w_sn 회귀",
+   "실험 B CRPSS": 0.0246
+  },
+  {
+   "기법": "M7w 회귀",
+   "실험 B CRPSS": 0.0246
+  },
+  {
+   "기법": "M8w_sn EMOS",
+   "실험 B CRPSS": 0.0243
+  },
+  {
+   "기법": "M8_sn EMOS",
+   "실험 B CRPSS": 0.0217
+  },
+  {
+   "기법": "M1 평균편차",
+   "실험 B CRPSS": 0.0201
+  },
+  {
+   "기법": "M1_k1 평균편차",
+   "실험 B CRPSS": 0.0157
+  },
+  {
+   "기법": "M6_dq QDM",
+   "실험 B CRPSS": -0.0372
+  },
+  {
+   "기법": "M6 QDM",
+   "실험 B CRPSS": -0.0419
+  },
+  {
+   "기법": "M5_dq Pre_Task식",
+   "실험 B CRPSS": -0.0928
+  },
+  {
+   "기법": "M3_dq EQM",
+   "실험 B CRPSS": -0.0972
+  },
+  {
+   "기법": "M5 Pre_Task식",
+   "실험 B CRPSS": -0.1043
+  },
+  {
+   "기법": "M3 EQM",
+   "실험 B CRPSS": -0.1088
+  },
+  {
+   "기법": "M4_dq 모수QM",
+   "실험 B CRPSS": -0.1182
+  },
+  {
+   "기법": "M4 모수QM",
+   "실험 B CRPSS": -0.1285
+  },
+  {
+   "기법": "M2 MVA",
+   "실험 B CRPSS": -0.1309
+  },
+  {
+   "기법": "M0 RAW",
+   "실험 B CRPSS": -0.14
+  }
+ ],
+ "encoding": {
+  "x": "기법",
+  "y": "실험 B CRPSS"
+ },
+ "options": {
+  "locale": "ko-KR",
+  "height": 444,
+  "format": {
+   "maximumFractionDigits": 3
+  },
+  "highlight": "M1 평균편차",
+  "orientation": "horizontal"
+ },
+ "card": {
+  "title": "강수 · 3개월 전망 (월별 M01–M03) · 실험 B CRPSS",
+  "subtitle": "목표 리드, 운영 기법 강조",
+  "takeaway": "운영 M1 6위 / 17개, 1위 M10 +0.035",
+  "level": "basic"
+ }
+}

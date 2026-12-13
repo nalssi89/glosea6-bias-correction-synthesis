@@ -1,0 +1,18 @@
+seed: 4612
+training: 24
+k: 0
+delay_days: 7
+alignment: auto
+methods:
+  t15m_week: M2
+  t15m_mon: M2
+  prcp_week: M6
+  prcp_mon: M6
+status: frozen
+rule_sha: b5d564f3820e02d64bb53a4b5139e3e38fada50f0c07f33714a8fc7d1d153497
+reserve:
+  prcp_mon: M7_area
+  prcp_week: M2
+  t15m_mon: M4
+  t15m_week: M4
+stage_a_sha: 723820e0085eefcf6c048d6c079831c68abb71bcb176b62e42641abe3882b1a6

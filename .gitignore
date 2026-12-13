@@ -1,0 +1,31 @@
+# 입력 자료 (약 2 GB, 기상청·Copernicus 제공; REPORT.md 3절의 해시로 확인)
+Glosea6/
+ERA5_ASOS/*.nc
+Pre_Task/*.tar.gz
+
+# 각 구현이 다시 만드는 중간 자료와 결과
+claude/data/
+claude/results/
+gemini/data/
+gemini/results/
+gpt/data/
+gpt/results/
+final_synthesis/work/
+
+# 환경과 캐시
+.venv/
+**/.venv/
+gpt/.uv-cache/
+gpt/.mpl/
+node_modules/
+**/node_modules/
+gpt/dashboard/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.claude/
+
+# 큰 단일 파일 (gpt/dashboard에서 다시 빌드)
+gpt/GloSea6_dashboard.html

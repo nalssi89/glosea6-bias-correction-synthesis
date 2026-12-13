@@ -1,0 +1,96 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "기법": "M8w_sn EMOS",
+   "실험 B RPSS": 0.0168
+  },
+  {
+   "기법": "M8w EMOS",
+   "실험 B RPSS": 0.0163
+  },
+  {
+   "기법": "M7_k1 회귀",
+   "실험 B RPSS": 0.0139
+  },
+  {
+   "기법": "M10 결합",
+   "실험 B RPSS": 0.0102
+  },
+  {
+   "기법": "M7w_sn 회귀",
+   "실험 B RPSS": 0.0081
+  },
+  {
+   "기법": "M1_k1 평균편차",
+   "실험 B RPSS": -0.0129
+  },
+  {
+   "기법": "M1 평균편차",
+   "실험 B RPSS": -0.0129
+  },
+  {
+   "기법": "M6_dq QDM",
+   "실험 B RPSS": -0.0133
+  },
+  {
+   "기법": "M1_k2 평균편차",
+   "실험 B RPSS": -0.0148
+  },
+  {
+   "기법": "M4 모수QM",
+   "실험 B RPSS": -0.0261
+  },
+  {
+   "기법": "M2 MVA",
+   "실험 B RPSS": -0.0265
+  },
+  {
+   "기법": "M6 QDM",
+   "실험 B RPSS": -0.031
+  },
+  {
+   "기법": "M4_dq 모수QM",
+   "실험 B RPSS": -0.0345
+  },
+  {
+   "기법": "M5_dq Pre_Task식",
+   "실험 B RPSS": -0.0409
+  },
+  {
+   "기법": "M3_dq EQM",
+   "실험 B RPSS": -0.0409
+  },
+  {
+   "기법": "M5 Pre_Task식",
+   "실험 B RPSS": -0.0438
+  },
+  {
+   "기법": "M3 EQM",
+   "실험 B RPSS": -0.0438
+  },
+  {
+   "기법": "M0 RAW",
+   "실험 B RPSS": -0.044
+  }
+ ],
+ "encoding": {
+  "x": "기법",
+  "y": "실험 B RPSS"
+ },
+ "options": {
+  "locale": "ko-KR",
+  "height": 466,
+  "format": {
+   "maximumFractionDigits": 3
+  },
+  "highlight": "M1_k1 평균편차",
+  "orientation": "horizontal"
+ },
+ "card": {
+  "title": "강수 · 1개월 전망 (주별 W03–W06) · 실험 B RPSS",
+  "subtitle": "목표 리드, 운영 기법 강조",
+  "takeaway": "운영 M1_k1 6위 / 18개, 1위 M8w_sn +0.017",
+  "level": "basic"
+ }
+}

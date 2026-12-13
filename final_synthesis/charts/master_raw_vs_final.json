@@ -1,0 +1,65 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "target": "기온 주별 W03",
+   "forecast": "원시",
+   "crpss": -0.013
+  },
+  {
+   "target": "기온 주별 W03",
+   "forecast": "보정",
+   "crpss": 0.194
+  },
+  {
+   "target": "기온 월별 M01",
+   "forecast": "원시",
+   "crpss": -0.164
+  },
+  {
+   "target": "기온 월별 M01",
+   "forecast": "보정",
+   "crpss": 0.336
+  },
+  {
+   "target": "강수 주별 W03",
+   "forecast": "원시",
+   "crpss": -0.033
+  },
+  {
+   "target": "강수 주별 W03",
+   "forecast": "보정",
+   "crpss": 0.0
+  },
+  {
+   "target": "강수 월별 M01",
+   "forecast": "원시",
+   "crpss": -0.148
+  },
+  {
+   "target": "강수 월별 M01",
+   "forecast": "보정",
+   "crpss": -0.007
+  }
+ ],
+ "encoding": {
+  "x": "target",
+  "y": "crpss",
+  "series": "forecast"
+ },
+ "options": {
+  "layout": "grouped",
+  "locale": "ko-KR",
+  "showLabels": true,
+  "highlight": "보정",
+  "format": {
+   "minimumFractionDigits": 2,
+   "maximumFractionDigits": 2
+  }
+ },
+ "card": {
+  "title": "원시 GloSea6와 보정 예측의 CRPSS (최우선 리드)",
+  "takeaway": "보정 후 기온은 기후값보다 좋아지고 강수는 기후값 수준이 된다",
+  "legend": "auto"
+ }
+}

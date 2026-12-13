@@ -1,0 +1,84 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "기법": "M1_k1 평균편차",
+   "실험 B ACC": 0.6825
+  },
+  {
+   "기법": "M6 QDM",
+   "실험 B ACC": 0.6805
+  },
+  {
+   "기법": "M1 평균편차",
+   "실험 B ACC": 0.6804
+  },
+  {
+   "기법": "M2_infl MVA",
+   "실험 B ACC": 0.6758
+  },
+  {
+   "기법": "M2 MVA",
+   "실험 B ACC": 0.6751
+  },
+  {
+   "기법": "M3 EQM",
+   "실험 B ACC": 0.675
+  },
+  {
+   "기법": "M3_infl EQM",
+   "실험 B ACC": 0.6737
+  },
+  {
+   "기법": "M10 결합",
+   "실험 B ACC": 0.6566
+  },
+  {
+   "기법": "M7w_sn 회귀",
+   "실험 B ACC": 0.646
+  },
+  {
+   "기법": "M7w 회귀",
+   "실험 B ACC": 0.6436
+  },
+  {
+   "기법": "M8w_sn EMOS",
+   "실험 B ACC": 0.6373
+  },
+  {
+   "기법": "M8w EMOS",
+   "실험 B ACC": 0.6334
+  },
+  {
+   "기법": "M5_infl Pre_Task식",
+   "실험 B ACC": 0.6313
+  },
+  {
+   "기법": "M5 Pre_Task식",
+   "실험 B ACC": 0.6293
+  },
+  {
+   "기법": "M0 RAW",
+   "실험 B ACC": 0.2333
+  }
+ ],
+ "encoding": {
+  "x": "기법",
+  "y": "실험 B ACC"
+ },
+ "options": {
+  "locale": "ko-KR",
+  "height": 400,
+  "format": {
+   "maximumFractionDigits": 3
+  },
+  "highlight": "M1 평균편차",
+  "orientation": "horizontal"
+ },
+ "card": {
+  "title": "기온 · 3개월 전망 (월별 M01–M03) · 실험 B ACC",
+  "subtitle": "목표 리드, 운영 기법 강조",
+  "takeaway": "운영 M1 3위 / 15개, 1위 M1_k1 +0.683",
+  "level": "basic"
+ }
+}

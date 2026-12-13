@@ -1,0 +1,276 @@
+{
+ "init": "20260727",
+ "created_utc": "2026-12-13T05:26:51Z",
+ "status": "research output; operational handoff pending independent verification",
+ "config": {
+  "final_method.yaml": "a3740d21b4c6d06aacfbfa7c79097ff05c775fc26246acdea385845883ec148c",
+  "evaluation_rule.yaml": "f78879837ae3f186de70dde76e0319d1f0c22daaeb5005d2691d2373212268ae",
+  "selection": {
+   "t15m_week": {
+    "training_years": 30,
+    "clim_mix": false,
+    "sets": [
+     "gpt_op",
+     "gemini_op",
+     "claude_30"
+    ]
+   },
+   "t15m_mon": {
+    "training_years": 24,
+    "clim_mix": false,
+    "sets": [
+     "gpt_m1",
+     "gemini_m1",
+     "claude_m1"
+    ]
+   },
+   "prcp_week": {
+    "training_years": 30,
+    "clim_mix": true,
+    "sets": [
+     "gpt_op",
+     "gemini_op",
+     "claude_30"
+    ]
+   },
+   "prcp_mon": {
+    "training_years": 24,
+    "clim_mix": false,
+    "sets": [
+     "gpt_m1",
+     "gemini_m1",
+     "claude_m1"
+    ]
+   }
+  },
+  "method": "M1",
+  "window_k": 0,
+  "cumulative": false
+ },
+ "code": {
+  "src/product.py": "29dc720284e3edf2c6445a41c726532ae8621429c1878345712435282974bd19",
+  "src/05_final_product.py": "0069d12ed32ad8a04931c3f17aabc083af58fb0082c5010588b56f9ae922b5e0",
+  "src/synth.py": "10724dc8a5688d18a1f0a3835d36586a10367b52ac50656dfbbe7a410c074f5e",
+  "src/02_score.py": "42a759cb15726dd8280fa6bc908a1f06e77542818a2a37653e7f7c51da97ef47"
+ },
+ "observations": {
+  "file": "ERA5_ASOS/korea_era5_asos66_daily_1991_2026.nc",
+  "sha256": "2746d82dd0a383e0f78300f4f8668475668ccbe8b03b19f6659b81008a2edd6a",
+  "first_day": "1991-01-01",
+  "last_day": "2026-11-28",
+  "days": 13116,
+  "land_cells": 403,
+  "land_mask_sha256": "29855ccaa4fddf48b36e07f585ffdf421441c0bb0929504295c8503f14e58ea3"
+ },
+ "mix_weights": {
+  "file": "/Users/mac_mini_seoul/Projects/objective_climate_prediction/final_synthesis/results/mix_weights.csv",
+  "sha256": "9f1f04864b5cd8d41d071157a7126bcc1780f37d246f323989587de1fce2f826"
+ },
+ "products": {
+  "t15m_week": {
+   "sets": [
+    {
+     "name": "gpt_op",
+     "file": "gpt/results/operational/20260727/ocp_t2m_week_20260727.nc",
+     "sha256": "20b8fec287049ff8abcdaa64d621f67b047bb34e09ebb7f889a97ae09157322a",
+     "config_sha256": "6511f3a566db7c2b893c01c0dc718ca1912327270c9ed2e004a34d0bc64ed038",
+     "hcst_regime": "30",
+     "actual_k": "0",
+     "fallback_cells": 0
+    },
+    {
+     "name": "gemini_op",
+     "file": "final_synthesis/work/members/gemini_op/20260727/ocp_t2m_week_20260727.nc",
+     "sha256": "8cbd0678799247b35a02912c8bfd93bdef6850ea3fbe08e9c5b05fc6c60b8d88",
+     "config_sha256": "70e7da8706d5e1fbad32d09ec9db5107ee09ba30840332e089e0c8456004600a",
+     "hcst_regime": "30y_7m",
+     "actual_k": "0",
+     "fallback_cells": 0
+    },
+    {
+     "name": "claude_30",
+     "file": "final_synthesis/work/members/claude_30/20260727/ocp_t2m_week_20260727.nc",
+     "sha256": "cdddc53afb97f3e586577be69d50fc78371fbb819ef5af3fc94e02d795bb0b94",
+     "config_sha256": "4ea7c9e30efe47cd6bc71e9b5014d6cfaaf2bb086b3078bb6012afbcdd978666",
+     "hcst_regime": "30 years x 7 members",
+     "actual_k": null,
+     "fallback_cells": 0
+    }
+   ],
+   "members": 70,
+   "member_ids": [
+    100,
+    183
+   ],
+   "training_years": "1993-2022",
+   "clim_mix": false,
+   "mix_weight": {
+    "W01": 0.0,
+    "W02": 0.0,
+    "W03": 0.0,
+    "W04": 0.0,
+    "W05": 0.0,
+    "W06": 0.0,
+    "W07": 0.0,
+    "W08": 0.0
+   },
+   "max_abs_diff_between_implementations": 1.8729666351191554e-06,
+   "undefined_ratio_cells": 0
+  },
+  "t15m_mon": {
+   "sets": [
+    {
+     "name": "gpt_m1",
+     "file": "final_synthesis/work/members/gpt_m1/20260727/ocp_t2m_mon_20260727.nc",
+     "sha256": "9cfca228031a665bade232ab491d68ebc214311a14a6f582cc670131a6582c74",
+     "config_sha256": "21bd4d459d67bbd72b8b95457aec277ce70db511f1b0e5171135d661d5844b28",
+     "hcst_regime": "30",
+     "actual_k": "0",
+     "fallback_cells": 0
+    },
+    {
+     "name": "gemini_m1",
+     "file": "final_synthesis/work/members/gemini_m1/20260727/ocp_t2m_mon_20260727.nc",
+     "sha256": "eeb5fcf7ae84a762f5b034b880dda061f0d812e8fffcb372c33d821bf0a5eba5",
+     "config_sha256": "162cc7eaa12730d65e8b4f3b172956b9340aec3e32a0baef0ce21ceb264fab65",
+     "hcst_regime": "24y_7m",
+     "actual_k": "0",
+     "fallback_cells": 0
+    },
+    {
+     "name": "claude_m1",
+     "file": "final_synthesis/work/members/claude_m1/20260727/ocp_t2m_mon_20260727.nc",
+     "sha256": "360ef0b88ec9f19d964b0b43c318b7edf0f7ec89305e472be5999722e3454406",
+     "config_sha256": "cd958494f221a1952f559a29c817e61f79132812d4722a37d78e8b90455b5b7d",
+     "hcst_regime": "30 years x 7 members",
+     "actual_k": null,
+     "fallback_cells": 0
+    }
+   ],
+   "members": 84,
+   "member_ids": [
+    100,
+    183
+   ],
+   "training_years": "1993-2016",
+   "clim_mix": false,
+   "mix_weight": {
+    "M01": 0.0,
+    "M02": 0.0,
+    "M03": 0.0
+   },
+   "max_abs_diff_between_implementations": 9.754658840677166e-07,
+   "undefined_ratio_cells": 0
+  },
+  "prcp_week": {
+   "sets": [
+    {
+     "name": "gpt_op",
+     "file": "gpt/results/operational/20260727/ocp_prcp_week_20260727.nc",
+     "sha256": "af059c0cb8fc44131a5301fed553eb8ade97a3c0ee9cd6047c12378068319782",
+     "config_sha256": "6511f3a566db7c2b893c01c0dc718ca1912327270c9ed2e004a34d0bc64ed038",
+     "hcst_regime": "30",
+     "actual_k": "0",
+     "fallback_cells": 0
+    },
+    {
+     "name": "gemini_op",
+     "file": "final_synthesis/work/members/gemini_op/20260727/ocp_prcp_week_20260727.nc",
+     "sha256": "d517f99d828b8a8d10192926b660534ed25e2bdf7fb1d708b2b0116bec844a9a",
+     "config_sha256": "70e7da8706d5e1fbad32d09ec9db5107ee09ba30840332e089e0c8456004600a",
+     "hcst_regime": "30y_7m",
+     "actual_k": "0",
+     "fallback_cells": 0
+    },
+    {
+     "name": "claude_30",
+     "file": "final_synthesis/work/members/claude_30/20260727/ocp_prcp_week_20260727.nc",
+     "sha256": "9165eaaf669fc96ffc5a607397f477923bf48ed620b8ac24609f63c13d4852ba",
+     "config_sha256": "4ea7c9e30efe47cd6bc71e9b5014d6cfaaf2bb086b3078bb6012afbcdd978666",
+     "hcst_regime": "30 years x 7 members",
+     "actual_k": null,
+     "fallback_cells": 0
+    }
+   ],
+   "members": 70,
+   "member_ids": [
+    100,
+    183
+   ],
+   "training_years": "1993-2022",
+   "clim_mix": true,
+   "mix_weight": {
+    "W01": 0.05,
+    "W02": 0.05,
+    "W03": 0.65,
+    "W04": 0.95,
+    "W05": 0.95,
+    "W06": 0.9,
+    "W07": 1.0,
+    "W08": 1.0
+   },
+   "max_abs_diff_between_implementations": 4.821759262085834e-05,
+   "undefined_ratio_cells": 0
+  },
+  "prcp_mon": {
+   "sets": [
+    {
+     "name": "gpt_m1",
+     "file": "final_synthesis/work/members/gpt_m1/20260727/ocp_prcp_mon_20260727.nc",
+     "sha256": "587297d8dc7e2f5bf763d1a2fc137521dfab10c488eac5fe2eefc783758f751d",
+     "config_sha256": "21bd4d459d67bbd72b8b95457aec277ce70db511f1b0e5171135d661d5844b28",
+     "hcst_regime": "30",
+     "actual_k": "0",
+     "fallback_cells": 0
+    },
+    {
+     "name": "gemini_m1",
+     "file": "final_synthesis/work/members/gemini_m1/20260727/ocp_prcp_mon_20260727.nc",
+     "sha256": "deb4479bb7be4f90ccc9c7e3821a82d5710696ab7771b455381b6b137b09dae3",
+     "config_sha256": "162cc7eaa12730d65e8b4f3b172956b9340aec3e32a0baef0ce21ceb264fab65",
+     "hcst_regime": "24y_7m",
+     "actual_k": "0",
+     "fallback_cells": 0
+    },
+    {
+     "name": "claude_m1",
+     "file": "final_synthesis/work/members/claude_m1/20260727/ocp_prcp_mon_20260727.nc",
+     "sha256": "d4bfd7cd3ad13abae6078e3a3c67a858103027817d065f4355b0630dc9bb03d5",
+     "config_sha256": "cd958494f221a1952f559a29c817e61f79132812d4722a37d78e8b90455b5b7d",
+     "hcst_regime": "30 years x 7 members",
+     "actual_k": null,
+     "fallback_cells": 0
+    }
+   ],
+   "members": 84,
+   "member_ids": [
+    100,
+    183
+   ],
+   "training_years": "1993-2016",
+   "clim_mix": false,
+   "mix_weight": {
+    "M01": 0.0,
+    "M02": 0.0,
+    "M03": 0.0
+   },
+   "max_abs_diff_between_implementations": 6.87557594574173e-05,
+   "undefined_ratio_cells": 0
+  }
+ },
+ "qc": {
+  "passed": true,
+  "checks": "docs/implementation_plan.md §8.3 QC invariants (product.check_folder)",
+  "warnings": [
+   "prcp_mon M03 all: 영역평균 앙상블 표준편차가 평년 표준편차의 1.240배 (기준 1.2)",
+   "prcp_mon M03 north: 영역평균 앙상블 표준편차가 평년 표준편차의 1.516배 (기준 1.2)"
+  ]
+ },
+ "outputs": {
+  "area_summary.csv": "aa8a6aaf0b612308c67ffd20bc01707c1aab5082cda892c2af5f3f693b533e72",
+  "final_prcp_mon_20260727.nc": "fb38f2be545a5b62cd3a0f99b5ad7f31622db8660bb76faac20c3d9fb984c911",
+  "final_prcp_week_20260727.nc": "3b320e18c83a7187ad6f0b6ecefdc002fd27dd3f004b0eeb86dfb78080749fc0",
+  "final_t15m_mon_20260727.nc": "5bd3d184249c4e7327f920902824c4db706500fc47eb78d7f5485488ed3009e4",
+  "final_t15m_week_20260727.nc": "7b735390baa9030b05adef50abd127376d3c1ef0999fa711383b2a2b0f2f075b"
+ }
+}

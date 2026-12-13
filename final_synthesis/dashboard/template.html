@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GloSea6 편의보정 종합 검증</title>
+<meta name="claude:search" content="GloSea6 한반도 기온·강수 편의보정의 최종 검증 대시보드. 리드별 숙련도와 90% 신뢰구간, 설정 판정, 신뢰도 곡선, PIT, 격자 지도, 최근 발행분의 삼분위 확률 지도를 본다. 밝은 바탕의 과학 그림 모음으로, 계절내·계절 예측 검증 보고서나 스코어카드와 비슷하다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 배치: 흰 카드가 한 열로 쌓이고, 카드 안에서 작은 그림 여러 개가 격자로 놓인다. 밝은 한 가지 테마로 고정한다. */
+:root{
+  color-scheme:light;
+  --bg:#F3F5F8; --card:#FFFFFF; --ink:#14171B; --ink2:#5D6570; --grid:#E6E9ED; --axis:#B3B9C2; --line:rgba(20,23,27,.09);
+  --accent:#0B8FD8; --mix:#F47230; --neutral:#8A93A0; --band:#EEF3F9; --band2:#DCE8F5;
+  --good:#0AAC23; --bad:#DC3C3D; --raw:#8E5BB5; --fin:#0B8FD8; --goodtext:#006C10;
+  --font:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:22px}
+header h1{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:0;color:var(--ink2);max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+nav a{font-size:13px;color:var(--ink);text-decoration:none;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav a:hover{border-color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+h2{font-size:20px;margin:0;font-weight:750;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:14.5px;margin:0;font-weight:700}
+.lead{margin:0;color:var(--ink2);max-width:78ch;font-size:14px}
+.take{margin:0;font-weight:750;font-size:15.5px;letter-spacing:-.01em}
+.note{margin:0;color:var(--ink2);font-size:12.5px}
+.grid{display:grid;gap:16px;min-width:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.gmap{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.panel{min-width:0;display:flex;flex-direction:column;gap:6px}
+.plot{min-width:0;width:100%}
+.plot svg{display:block;overflow:visible}
+svg text{font-family:var(--font);font-variant-numeric:tabular-nums}
+/* 결론 타일 */
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile .nm{font-weight:750;font-size:15px}
+.tile .cfg{color:var(--ink2);font-size:12.5px}
+.tile .big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tile .ci{color:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:3px 9px;border-radius:999px;border:1px solid var(--line);align-self:flex-start}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--neutral);display:inline-block}
+.chip.good i{background:var(--good)} .chip.bad i{background:var(--bad);border-radius:2px;transform:rotate(45deg)}
+ul.facts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px;max-width:86ch}
+/* 범례, 선택 단추 */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend i.sq{border-radius:2px} .legend i.dm{border-radius:2px;transform:rotate(45deg)} .legend i.band{width:18px;border-radius:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
+.seg button{font:inherit;font-size:12.5px;color:var(--ink2);background:transparent;border:0;padding:5px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.seg button:hover{color:var(--ink)}
+/* 표 */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 9px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+tr.top td{font-weight:700}
+details summary{cursor:pointer;font-size:13px;color:var(--ink2)}
+/* 지도 */
+.mapcap{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.cbar{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--ink2);max-width:220px}
+.cbar b{display:block;height:9px;border-radius:3px;border:1px solid var(--line)}
+.cbar div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.45;padding:7px 10px;border-radius:8px;max-width:270px;font-variant-numeric:tabular-nums}
+#tip b{font-weight:700}
+footer{color:var(--ink2);font-size:12.5px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--bg);padding:1px 5px;border-radius:4px}
+@media (max-width:520px){.wrap{padding:18px 14px 48px}section{padding:16px 14px}header h1{font-size:24px}
+  .seg button{padding:9px 12px;font-size:13px}details summary{padding:8px 0}nav a{padding:8px 12px}
+  .tw::before{content:"표는 옆으로 밀어서 본다";display:block;position:sticky;left:0;font-size:12px;color:var(--ink2);padding:2px 0 6px}
+  .tw th:first-child,.tw td:first-child{position:sticky;left:0;background:var(--card);box-shadow:1px 0 0 var(--grid)}
+  .tw .wide{display:none}
+  .ctl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px}.ctl .seg{justify-self:start}
+  #mix .ztd{overflow-x:auto}#mix .ztd svg{min-width:640px}
+  #mix .ztd::before{content:"그림은 옆으로 밀어서 본다";display:block;position:sticky;left:0;font-size:12px;color:var(--ink2);padding:2px 0 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>GloSea6 한반도 편의보정 종합 검증</h1>
+  <p id="hsub"></p>
+  <nav aria-label="구역">
+    <a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a>
+    <a href="#reliability">확률 신뢰도</a><a href="#space">공간·계절·구간</a><a href="#mix">평년 혼합</a><a href="#forecast">최근 발행분</a><a href="#limits">한계</a>
+  </nav>
+</header>
+
+<section id="summary">
+  <h2>결론: 네 상품 모두 M1, 강수 주별만 평년 확률과 혼합</h2>
+  <p class="lead">숫자는 최우선 리드(W03, M01)의 CRPSS와 90% 구간이다. 기온은 온난화 추세를 반영한 기후값, 강수는 1991–2020 기후값이 기준이다. 0보다 크면 기준보다 좋다.</p>
+  <div class="grid g4" id="tiles"></div>
+  <ul class="facts" id="facts"></ul>
+</section>
+
+<section id="raw">
+  <h2>GloSea6 원시 예측과 보정 예측</h2>
+  <p class="lead">원시(RAW)는 GloSea6 실예측 멤버를 ERA5 0.25° 403격자로 쌍선형 보간만 하고 단위만 바꾼 예측이다. 보정은 최종 설정이다(기온·강수 월별 M1, 강수 주별 M1+평년 혼합). 두 예측을 같은 채점기, 같은 관측(ERA5), 같은 기준값으로 230회 발행분에서 채점했다. 점은 추정값, 세로선은 90% 구간이다.</p>
+  <div class="ctl">
+    <span>지표</span><div class="seg" data-key="rm"><button data-v="crpss">CRPSS</button><button data-v="rpss">RPSS (삼분위 확률)</button></div>
+    <span>기준</span><div class="seg" data-key="rr"><button data-v="r0">고정 기후값 1991–2020</button><button data-v="r1">추세 기후값 (기온 CRPSS)</button></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--raw)"></i>원시 (RAW)</span><span><i class="sq" style="background:var(--fin)"></i>보정 (최종 설정)</span><span><i class="band" style="background:var(--band2)"></i>최우선 리드</span><span><i class="band" style="background:var(--band)"></i>핵심 리드</span></div>
+  <div class="grid g2" id="rawgrid"></div>
+  <p class="take" id="rawtake"></p>
+  <h3>보정으로 줄어든 CRPS</h3>
+  <p class="lead">보정 예측의 CRPS를 원시 예측의 CRPS와 비교한 변화율이다. 왼쪽(음수)이 개선이다. 같은 발행분끼리 짝지어 재표집했다.</p>
+  <div class="legend"><span><i style="background:var(--good)"></i>유의하게 개선</span><span><i style="background:var(--neutral)"></i>유의하지 않음</span><span><i class="dm" style="background:var(--bad)"></i>유의하게 악화</span></div>
+  <div class="plot" id="rawchg"></div>
+  <h3>평균 오차: 목표 시작월 × 리드</h3>
+  <p class="lead">앙상블 평균 − 관측의 영역 평균(기온 ℃, 강수 mm)이다. 빨강은 예측이 높고(따뜻하거나 많고) 파랑은 낮다. 같은 색 범위로 원시와 보정을 바꿔 볼 수 있다.</p>
+  <div class="ctl"><span>예측</span><div class="seg" data-key="rb"><button data-v="raw">원시</button><button data-v="final">보정</button></div></div>
+  <div class="grid g4" id="rawbiasgrid"></div>
+  <p class="take" id="rawbiastake"></p>
+  <div class="grid g2">
+    <div class="panel"><h3>과거재현 구간별 CRPSS (핵심 묶음, 고정 기후값)</h3><div class="plot" id="rawregime"></div></div>
+    <div class="panel"><h3>영역별 CRPSS (고정 기후값, 점추정)</h3><div class="tw" id="rawregtable"></div></div>
+  </div>
+  <details><summary>원시·보정 검증표 전체 (리드·묶음별)</summary><div class="tw" id="rawtable"></div></details>
+</section>
+
+<section id="skill">
+  <h2>리드별 숙련도</h2>
+  <p class="lead">점은 CRPSS, 세로선은 90% 구간(발행 8회 블록 부트스트랩, 2,000회)이다. 세로선이 0에 걸치면 기준과 구별되지 않는다. 그림마다 세로축 범위가 다르다. 이 구간은 재표집에서 같은 목표 기간을 한 번만 반영하므로 실제보다 좁을 수 있다. 뽑힌 횟수를 보존한 구간은 아래 민감도 그림에 있다.</p>
+  <div class="legend">
+    <span><i style="background:var(--neutral)"></i>M1, 고정 기후값 기준</span>
+    <span><i style="background:var(--accent)"></i>M1, 추세 기후값 기준 (기온)</span>
+    <span><i class="sq" style="background:var(--mix)"></i>M1+평년 혼합, 고정 기후값 기준 (강수)</span>
+    <span><i class="band" style="background:var(--band2)"></i>최우선 리드</span>
+    <span><i class="band" style="background:var(--band)"></i>핵심 리드</span>
+  </div>
+  <div class="grid g2" id="skillgrid"></div>
+  <p class="take" id="skilltake"></p>
+  <details><summary>표로 보기</summary><div class="tw" id="skilltable"></div></details>
+</section>
+
+<section id="decisions">
+  <h2>설정 판정</h2>
+  <p class="lead">세 구현의 운영 설정이 서로 달랐던 네 가지를 같은 채점기로 비교했다. 값은 기준 설정 대비 공정 CRPS의 변화율이고 왼쪽(음수)이 개선이다. 채택 규칙: 핵심 묶음의 구간 상한이 0보다 작고, 최우선 리드의 구간 상한이 +2%보다 작다. 누적 학습은 Gemini 운영 명령이 옵션을 읽지 않아 Gemini의 실험 C 경로로 따로 계산했다.</p>
+  <div class="ctl"><span>표시할 리드</span><div class="seg" data-key="dl"><button data-v="core">핵심 묶음 (W03–W06, M01–M03)</button><button data-v="top">최우선 리드 (W03, M01)</button></div></div>
+  <div class="legend"><span><i style="background:var(--good)"></i>유의하게 좋음</span><span><i style="background:var(--neutral)"></i>유의하지 않음</span><span><i class="dm" style="background:var(--bad)"></i>유의하게 나쁨</span></div>
+  <div class="plot" id="decplot"></div>
+  <p class="take" id="dectake"></p>
+  <p class="note" id="cumnote"></p>
+  <p class="note">30년 학습 비교는 30년 과거재현이 있는 12회(2026-05-11 ~ 07-27 발행)만으로 했다. 나머지는 230회다. Holm 보정 p는 핵심 묶음에만 계산했고, 최우선 리드에는 보정하지 않은 p를 적었다. 점을 누르거나 점 위에 올리면 뽑힌 횟수를 보존한 구간도 보인다.</p>
+</section>
+
+<section id="methods">
+  <h2>다른 기법과 세 구현의 일치</h2>
+  <p class="lead">세 구현이 저장한 다른 기법의 점수를 M1과 같은 조건으로 다시 비교했다. GPT와 Gemini의 멤버형은 멤버 그대로, 분포형은 M1의 공정 CRPS와 비교했다. Claude는 저장된 공정 CRPS(멤버형)와 연속 CRPS(분포형, M6 포함)를 M1의 저장 공정 CRPS와 비교했다. 오른쪽(양수)이면 M1보다 나쁘다.</p>
+  <div class="ctl">
+    <span>상품</span><div class="seg" data-key="cp" id="cpseg"></div>
+    <span>리드</span><div class="seg" data-key="cl"><button data-v="top">최우선</button><button data-v="core">핵심 묶음</button></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--good)"></i>M1보다 유의하게 좋음</span><span><i style="background:var(--neutral)"></i>유의하지 않음</span><span><i class="dm" style="background:var(--bad)"></i>M1보다 유의하게 나쁨</span></div>
+  <div class="plot" id="candplot"></div>
+  <p class="take" id="candtake"></p>
+  <h3>세 구현의 일치</h3>
+  <p class="lead">같은 설정에서 세 구현이 낸 발행분·리드별 영역 평균 CRPS 차이의 최댓값이다. 단위는 기온 ℃, 강수 mm다. 저장 점수는 소수 4~6자리로 반올림돼 있다.</p>
+  <div class="tw" id="agreetable"></div>
+</section>
+
+<section id="reliability">
+  <h2>삼분위 확률의 신뢰도</h2>
+  <p class="lead">위 그림은 신뢰도 곡선이다. 예측 확률(가로)과 실제 발생 빈도(세로)가 대각선 위에 있으면 확률을 그대로 믿을 수 있다. 곡선이 대각선보다 누우면 확률이 과신이다. 점 크기는 그 확률 구간에 든 예측의 비중이고, 비중 0.3% 미만 구간은 뺐다. 아래 그림은 PIT 히스토그램이다. 관측값이 예측 분포에서 놓인 위치의 분포이고 평평하면 퍼짐이 알맞다.</p>
+  <div class="ctl">
+    <span>예측</span><div class="seg" data-key="rf"><button data-v="final">최종 설정</button><button data-v="M1">M1만</button><button data-v="mix">M1+평년 혼합</button><button data-v="raw">원시 (RAW)</button></div>
+    <span>리드</span><div class="seg" data-key="rl"><button data-v="top">최우선</button><button data-v="core">핵심 묶음</button></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>평년보다 낮음</span><span><i class="sq" style="background:var(--mix)"></i>평년보다 높음</span><span>점선: 완전한 신뢰도, 가는 선: 평년 확률 1/3</span></div>
+  <div class="grid g4" id="relgrid"></div>
+  <p class="take" id="reltake"></p>
+</section>
+
+<section id="space">
+  <h2>공간, 계절, 구간별 숙련도</h2>
+  <h3>격자별 RPSS (최우선 리드)</h3>
+  <div class="ctl"><span>예측</span><div class="seg" data-key="sm"><button data-v="final">보정 (최종 설정)</button><button data-v="raw">원시 (RAW)</button></div></div>
+  <p class="lead">고정 기후값의 삼분위 확률 대비 RPSS를 격자마다 구했다. 발행 230회의 단순 평균이다. 파랑은 기후값보다 좋고 빨강은 나쁘다. 기온과 강수의 색 범위가 다르다.</p>
+  <div class="grid gmap" id="rpssgrid"></div>
+  <h3>목표 월별 CRPSS (최우선 리드, 최종 설정)</h3>
+  <p class="lead" id="seasonlead"></p>
+  <div class="grid g4">
+    <div class="panel"><h3 id="st0"></h3><div class="ztd"><!--ZTD:season_t15m_week--></div></div>
+    <div class="panel"><h3 id="st1"></h3><div class="ztd"><!--ZTD:season_t15m_mon--></div></div>
+    <div class="panel"><h3 id="st2"></h3><div class="ztd"><!--ZTD:season_prcp_week--></div></div>
+    <div class="panel"><h3 id="st3"></h3><div class="ztd"><!--ZTD:season_prcp_mon--></div></div>
+  </div>
+  <h3>구간별·영역별 숙련도와 민감도 (M1)</h3>
+  <p class="lead">과거재현 체계가 다른 세 구간과 남북 영역으로 나눈 CRPSS, 그리고 집계 방식, 블록 길이, 재표집 방식을 바꾼 민감도다. 기온은 추세 기후값, 강수는 고정 기후값이 기준이다. ‘뽑힌 횟수 보존’은 재표집에서 여러 번 뽑힌 발행분을 그 횟수만큼 반영한 구간이다.</p>
+  <div class="legend"><span><i style="background:var(--good)"></i>기준보다 유의하게 좋음</span><span><i style="background:var(--neutral)"></i>유의하지 않음</span><span><i class="dm" style="background:var(--bad)"></i>기준보다 유의하게 나쁨</span></div>
+  <div class="ctl"><span>리드</span><div class="seg" data-key="gl"><button data-v="top">최우선</button><button data-v="core">핵심 묶음</button></div></div>
+  <div class="grid g2">
+    <div class="panel"><h3>구간과 영역</h3><div class="plot" id="regplot"></div></div>
+    <div class="panel"><h3>집계 방식, 블록 길이, 재표집 방식</h3><div class="plot" id="sensplot"></div></div>
+  </div>
+  <p class="take" id="regtake"></p>
+</section>
+
+<section id="mix">
+  <h2>강수 주별의 평년 혼합 가중</h2>
+  <p class="lead">가중 w는 발행 시점에 검증이 끝난 과거 발행분의 CRPS를 최소로 하는 값이다(0.05 간격). 검증된 발행분이 26회가 되기 전에는 0.5로 둔다. w가 1이면 평년 확률만 낸다. 다섯 리드만 그렸다.</p>
+  <div class="ztd"><!--ZTD:mix_weights--></div>
+  <div class="legend" id="wlatest"></div>
+  <p class="take" id="mixtake"></p>
+</section>
+
+<section id="forecast">
+  <h2 id="fctitle">최근 발행분</h2>
+  <p class="lead">최종 설정으로 만든 산출물이다. 편차는 1991–2020 평년 대비이고 강수 지도는 평년 대비 증감률(평년 = 0%)이다. 삼분위 확률의 평년값은 1/3이다. 세 구현의 보정 멤버는 이 발행분에서 0.0001 이내로 같다. 지도 아래의 <b>영역 확률</b>은 멤버마다 영역평균을 먼저 구해 센 값이다. 격자 확률을 평균한 값과 다르고, 가장 큰 범주가 달라지는 리드가 있다.</p>
+  <div class="ctl">
+    <span>상품</span><div class="seg" data-key="fp" id="fpseg"></div>
+    <span>리드</span><div class="seg" data-key="fl" id="flseg"></div>
+    <span>예측</span><div class="seg" data-key="fm"><button data-v="final">보정 (최종 설정)</button><button data-v="raw">원시 (RAW)</button></div>
+  </div>
+  <p class="mapcap" id="fcmeta"></p>
+  <div class="grid gmap" id="fcgrid"></div>
+  <p class="take" id="fctake"></p>
+  <p class="note" id="fcwarn"></p>
+  <details><summary>영역 요약 표 (전체·남한·북한)</summary>
+    <div class="ctl" style="margin:10px 0"><span>영역</span><div class="seg" data-key="fr"><button data-v="all">전체</button><button data-v="south">남한</button><button data-v="north">북한</button></div></div>
+    <div class="tw" id="fctable"></div></details>
+</section>
+
+<section id="limits">
+  <h2>한계와 재현</h2>
+  <ul class="facts">
+    <li><b>사후 분석이다.</b> 평가 규칙은 통합 채점 전에 고정했지만 같은 230회가 이미 여러 번 비교에 쓰였다. 2026-08 이후 발행분으로 판정을 다시 확인해야 한다. 그때까지 운영 인수는 보류한다.</li>
+    <li><b>누적 학습은 보류 상태다.</b> 규칙의 조건은 통과했지만 효과가 작고 평년 혼합 뒤에는 차이가 불확실하다. 운영 명령이 누적 학습을 지원하는 구현도 없다.</li>
+    <li><b>구간은 실제보다 좁을 수 있다.</b> 재표집에서 같은 목표 기간이 한 번만 반영된다. 뽑힌 횟수를 보존하면 기온의 묶음(W03–W06, M01–M03) 구간은 0을 포함한다.</li>
+    <li><b>30년 학습 판정은 12회 근거다.</b> 모두 2026년 5~7월 발행분이라 한 계절의 결과다.</li>
+    <li><b>평년 혼합은 다중 비교를 보정하면 유의하지 않다.</b> 가중은 발행분이 쌓일 때마다 다시 계산한다.</li>
+    <li><b>검증 기준은 ERA5다.</b> 북한은 관측소 검증이 없다. 모형 기간은 UTC, 관측은 KST라 최대 9시간 어긋난다.</li>
+    <li><b>추세 기후값은 선형 추세다.</b> 온난화가 선형보다 빠르면 기온의 추세 대비 숙련도가 실제보다 크게 나온다.</li>
+    <li><b>목표 월별 그림과 격자 지도에는 구간이 없다.</b> 점 추정이므로 작은 차이는 해석하지 않는다.</li>
+  </ul>
+  <footer>자료: <code>final_synthesis/results/</code>, <code>final_synthesis/work/cells/</code>, <code>final_synthesis/output/</code>. 다시 만들기: <code>python final_synthesis/src/07_dashboard.py</code>. 해안선과 군사분계선은 Natural Earth 1:10m. 선 그림과 월별 막대는 ztd-charts로 그렸다.</footer>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D=/*DATA*/null;
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C={ink:css('--ink'),ink2:css('--ink2'),grid:css('--grid'),axis:css('--axis'),accent:css('--accent'),mix:css('--mix'),neutral:css('--neutral'),good:css('--good'),bad:css('--bad'),band:css('--band'),band2:css('--band2'),card:css('--card')};
+function S(tag,at,par,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+function H(tag,cls,par,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(par)par.appendChild(e);return e}
+const sg=(v,n=3)=>v==null?'–':(v<0?'−':'+')+Math.abs(v).toFixed(n);
+const ci=(r,k,n=3)=>r[k]==null?'–':`${sg(r[k],n)} [${sg(r[k+'_lo'],n)}, ${sg(r[k+'_hi'],n)}]`;
+const pct=(r,n=1)=>`${sg(r.rel_pct,n)}% [${sg(r.lo,n)}, ${sg(r.hi,n)}]`;
+const pv=x=>x==null?'–':x<0.001?'<0.001':x.toFixed(3);
+const sc=p=>p.split('_')[1], vr=p=>p.split('_')[0], unit=p=>vr(p)==='t15m'?'℃':'mm';
+const TOP=p=>D.top[sc(p)], CORE=p=>D.core[sc(p)], fin=p=>D.mixed.includes(p)?D.mixname:'M1';
+const sk=(p,f,l)=>D.skill.find(r=>r.product===p&&r.forecast===f&&r.leads===l);
+const dq=(d,p,l)=>D.decisions.find(r=>r.decision===d&&r.product===p&&r.leads===l);
+const dash=s=>s.replace('-','–');
+function ticks(a,b,n){const st=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(st))),f=st/p,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(10));o.step=s;return o}
+const tf=(v,st)=>(v<0?'−':'')+Math.abs(v).toFixed(st>=1?0:st>=0.1?1:2);
+const state={dl:'core',cp:'t15m_week',cl:'top',rf:'final',rl:'top',gl:'top',fp:'t15m_week',fl:'W03',fr:'all',rm:'crpss',rr:'r0',rb:'raw',sm:'final',fm:'final'};
+const charts=[]; function reg(fn){charts.push(fn)}
+
+/* ---------- 구간 그림 (범주 x, 세로 구간) */
+function intervalChart(el,c){
+  const W=Math.max(260,el.clientWidth),Hh=c.h||250,m={l:42,r:8,t:10,b:24};el.innerHTML='';
+  const s=S('svg',{width:W,height:Hh,viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':c.label},el);
+  let lo=0,hi=0;c.series.forEach(z=>c.cats.forEach(k=>{const p=z.pts[k];if(p){lo=Math.min(lo,p.lo);hi=Math.max(hi,p.hi)}}));
+  const pad=(hi-lo)*.07;lo-=pad;hi+=pad;const tk=ticks(lo,hi,5),bw=(W-m.l-m.r)/c.cats.length;
+  const y=v=>m.t+(hi-v)/(hi-lo)*(Hh-m.t-m.b),x=i=>m.l+bw*(i+.5);
+  c.cats.forEach((k,i)=>{const b=c.band(k);if(b)S('rect',{x:m.l+bw*i,y:m.t,width:bw,height:Hh-m.t-m.b,fill:b===2?C.band2:C.band},s)});
+  tk.forEach(v=>{S('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:Math.abs(v)<1e-9?C.axis:C.grid,'stroke-width':1},s);S('text',{x:m.l-6,y:y(v),dy:'.35em','text-anchor':'end','font-size':10.5,fill:C.ink2},s,tf(v,tk.step))});
+  S('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:C.ink,'stroke-width':1},s);
+  c.cats.forEach((k,i)=>S('text',{x:x(i),y:Hh-7,'text-anchor':'middle','font-size':11,fill:c.band(k)===2?C.ink:C.ink2,'font-weight':c.band(k)===2?700:400},s,k));
+  const n=c.series.length,gap=Math.min(15,bw/(n+.6));
+  c.series.forEach((z,j)=>c.cats.forEach((k,i)=>{const p=z.pts[k];if(!p)return;const cx=x(i)+(j-(n-1)/2)*gap;
+    S('line',{x1:cx,x2:cx,y1:y(p.lo),y2:y(p.hi),stroke:z.color,'stroke-width':2,'stroke-linecap':'round'},s);
+    if(z.shape==='sq')S('rect',{x:cx-4.5,y:y(p.v)-4.5,width:9,height:9,rx:1.5,fill:z.color,stroke:C.card,'stroke-width':1.5},s);
+    else S('circle',{cx,cy:y(p.v),r:4.8,fill:z.color,stroke:C.card,'stroke-width':1.5},s);
+    S('rect',{x:cx-gap/2,y:m.t,width:gap,height:Hh-m.t-m.b,fill:'transparent','data-tip':p.tip},s)}));
+}
+
+/* ---------- 가로 구간 그림 (행마다 한 구간) */
+function forest(el,c){
+  const W=Math.max(260,el.clientWidth),narrow=W<520,LW=narrow?Math.min(c.lw||200,W*.4):(c.lw||200),RW=narrow?0:(c.rw||0),rh=c.rh||26,top=6,bot=34;
+  const Hh=top+c.rows.length*rh+bot;el.innerHTML='';const s=S('svg',{width:W,height:Hh,viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':c.label},el);
+  let lo=0,hi=0;c.rows.forEach(r=>{if(r.head)return;lo=Math.min(lo,r.lo);hi=Math.max(hi,r.hi)});(c.refs||[]).forEach(r=>{lo=Math.min(lo,r.v);hi=Math.max(hi,r.v)});
+  const pad=(hi-lo)*.05;lo-=pad;hi+=pad;const x0=LW,x1=W-RW-8,x=v=>x0+(v-lo)/(hi-lo)*(x1-x0),tk=ticks(lo,hi,narrow?4:7),yb=top+c.rows.length*rh;
+  tk.forEach(v=>{S('line',{x1:x(v),x2:x(v),y1:top,y2:yb,stroke:C.grid,'stroke-width':1},s);S('text',{x:x(v),y:yb+14,'text-anchor':'middle','font-size':10.5,fill:C.ink2},s,tf(v,tk.step)+(c.unit||''))});
+  (c.refs||[]).forEach(r=>{S('line',{x1:x(r.v),x2:x(r.v),y1:top,y2:yb,stroke:r.v===0?C.ink:C.axis,'stroke-width':1,'stroke-dasharray':r.v===0?'':'4 3'},s);if(r.label)S('text',{x:x(r.v)+4,y:top+9,'font-size':10,fill:C.ink2},s,r.label)});
+  S('text',{x:(x0+x1)/2,y:yb+29,'text-anchor':'middle','font-size':11,fill:C.ink2},s,c.xlabel||'');
+  c.rows.forEach((r,i)=>{const cy=top+i*rh+rh/2;
+    if(r.head){S('text',{x:0,y:cy,dy:'.35em','font-size':12,'font-weight':700,fill:C.ink},s,r.label);S('line',{x1:0,x2:W,y1:cy+rh/2-1,y2:cy+rh/2-1,stroke:C.grid},s);return}
+    S('text',{x:LW-10,y:cy,dy:'.35em','text-anchor':'end','font-size':c.fs||12,fill:r.strong?C.ink:C.ink2,'font-weight':r.strong?700:400},s,r.label);
+    const bad=c.goodPos?r.hi<0:r.lo>0,good=c.goodPos?r.lo>0:r.hi<0,k=good?C.good:bad?C.bad:C.neutral;
+    S('line',{x1:x(r.lo),x2:x(r.hi),y1:cy,y2:cy,stroke:k,'stroke-width':2,'stroke-linecap':'round'},s);
+    if(bad)S('rect',{x:x(r.v)-4,y:cy-4,width:8,height:8,rx:1,fill:k,stroke:C.card,'stroke-width':1.5,transform:`rotate(45 ${x(r.v)} ${cy})`},s);
+    else S('circle',{cx:x(r.v),cy,r:4.5,fill:k,stroke:C.card,'stroke-width':1.5},s);
+    if(RW&&r.right)S('text',{x:W-RW+4,y:cy,dy:'.35em','font-size':11.5,fill:C.ink,'font-weight':r.rstrong?700:400},s,r.right);
+    S('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent','data-tip':r.tip},s)});
+}
+
+/* ---------- 신뢰도 곡선, PIT */
+function relChart(el,cur){
+  const W=Math.max(200,Math.min(el.clientWidth,330)),m={l:36,r:8,t:8,b:32},P=W-m.l-m.r,Hh=P+m.t+m.b;el.innerHTML='';
+  const s=S('svg',{width:W,height:Hh,viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':'신뢰도 곡선'},el),x=v=>m.l+v*P,y=v=>m.t+(1-v)*P;
+  [0,.2,.4,.6,.8,1].forEach(v=>{S('line',{x1:x(0),x2:x(1),y1:y(v),y2:y(v),stroke:C.grid},s);S('line',{x1:x(v),x2:x(v),y1:y(0),y2:y(1),stroke:C.grid},s);
+    S('text',{x:m.l-6,y:y(v),dy:'.35em','text-anchor':'end','font-size':10.5,fill:C.ink2},s,v.toFixed(1));S('text',{x:x(v),y:y(0)+14,'text-anchor':'middle','font-size':10.5,fill:C.ink2},s,v.toFixed(1))});
+  S('line',{x1:x(0),x2:x(1),y1:y(1/3),y2:y(1/3),stroke:C.axis},s);S('line',{x1:x(1/3),x2:x(1/3),y1:y(0),y2:y(1),stroke:C.axis},s);
+  S('line',{x1:x(0),x2:x(1),y1:y(0),y2:y(1),stroke:C.ink,'stroke-dasharray':'4 3'},s);
+  S('text',{x:x(.5),y:Hh-3,'text-anchor':'middle','font-size':11,fill:C.ink2},s,'예측 확률');
+  S('text',{x:10,y:y(.5),'text-anchor':'middle','font-size':11,fill:C.ink2,transform:`rotate(-90 10 ${y(.5)})`},s,'관측 빈도');
+  [['bn',C.accent,'평년보다 낮음',0],['an',C.mix,'평년보다 높음',1]].forEach(([k,col,nm,sq])=>{const pts=cur[k].filter(p=>p[2]>=0.003);
+    if(pts.length>1)S('polyline',{points:pts.map(p=>`${x(p[0])},${y(p[1])}`).join(' '),fill:'none',stroke:col,'stroke-width':2,'stroke-linejoin':'round'},s);
+    pts.forEach(p=>{const r=3+Math.sqrt(p[2])*10,tip=`<b>${nm}</b><br>예측 확률 ${p[0].toFixed(2)}<br>관측 빈도 ${p[1].toFixed(2)}<br>예측의 ${(p[2]*100).toFixed(1)}%`;
+      if(sq)S('rect',{x:x(p[0])-r,y:y(p[1])-r,width:2*r,height:2*r,rx:1.5,fill:col,'fill-opacity':.85,stroke:C.card,'stroke-width':1.5,'data-tip':tip},s);
+      else S('circle',{cx:x(p[0]),cy:y(p[1]),r,fill:col,'fill-opacity':.85,stroke:C.card,'stroke-width':1.5,'data-tip':tip},s)})});
+}
+function pitChart(el,v){
+  const W=Math.max(200,Math.min(el.clientWidth,330)),Hh=96,m={l:36,r:8,t:6,b:22},mx=Math.max(.16,...v)*1.05;el.innerHTML='';
+  const s=S('svg',{width:W,height:Hh,viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':'PIT 히스토그램'},el),bw=(W-m.l-m.r)/10,y=q=>m.t+(1-q/mx)*(Hh-m.t-m.b);
+  [0,.1].forEach(q=>S('text',{x:m.l-6,y:y(q),dy:'.35em','text-anchor':'end','font-size':10.5,fill:C.ink2},s,q.toFixed(1)));
+  v.forEach((q,i)=>S('rect',{x:m.l+bw*i+1,y:y(q),width:bw-2,height:y(0)-y(q),rx:2,fill:C.neutral,'data-tip':`<b>PIT ${(i/10).toFixed(1)}–${((i+1)/10).toFixed(1)}</b><br>빈도 ${q.toFixed(3)} (평평하면 0.100)`},s));
+  S('line',{x1:m.l,x2:W-m.r,y1:y(.1),y2:y(.1),stroke:C.ink,'stroke-dasharray':'4 3'},s);S('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:C.axis},s);
+  ['0','0.5','1'].forEach((t,i)=>S('text',{x:m.l+(W-m.l-m.r)*i/2,y:Hh-6,'text-anchor':i===0?'start':i===2?'end':'middle','font-size':10.5,fill:C.ink2},s,t));
+  S('text',{x:m.l+(W-m.l-m.r)*.25,y:Hh-6,'text-anchor':'middle','font-size':10.5,fill:C.ink2},s,'PIT');
+}
+
+/* ---------- 색, 지도 */
+const mixc=(a,b,t)=>a.map((q,i)=>Math.round(q+(b[i]-q)*t));
+function ramp(st,t){t=Math.max(0,Math.min(1,t))*(st.length-1);const i=Math.min(st.length-2,Math.floor(t));return `rgb(${mixc(st[i],st[i+1],t-i)})`}
+const DIVN=[[236,238,241],[143,191,232],[23,99,184]],DIVP=[[236,238,241],[240,163,145],[200,53,47]],SEQ=[[240,244,248],[150,203,240],[11,143,216],[9,74,128]];
+const div=(v,vmax,posBlue)=>{let t=v/vmax;if(posBlue)t=-t;return t>=0?ramp(DIVP,t):ramp(DIVN,-t)}, seq=(v,a,b)=>ramp(SEQ,(v-a)/(b-a));
+function cbar(par,colfn,a,b,labels){const d=H('div','cbar',par),st=[];for(let i=0;i<=20;i++)st.push(colfn(a+(b-a)*i/20));H('b','',d).style.background=`linear-gradient(90deg,${st.join(',')})`;H('div','',d,labels.map(t=>`<span>${t}</span>`).join(''));return d}
+const KX=Math.cos(38*Math.PI/180);
+function mapChart(el,vals,colfn,tipfn){
+  const [x0,x1,y0,y1]=[123.7,131.3,32.7,43.3],W=Math.max(150,Math.min(el.clientWidth,330)),k=W/((x1-x0)*KX),Hh=(y1-y0)*k,dd=D.grid.d;el.innerHTML='';
+  const s=S('svg',{width:W,height:Hh,viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':'격자 지도'},el),X=lo=>(lo-x0)*KX*k,Y=la=>(y1-la)*k;
+  S('rect',{x:0,y:0,width:W,height:Hh,fill:'#F7F9FB',rx:6},s);
+  const g=S('g',{},s);vals.forEach((v,i)=>S('rect',{x:X(D.grid.lon[i]-dd/2),y:Y(D.grid.lat[i]+dd/2),width:dd*KX*k+.5,height:dd*k+.5,fill:colfn(v),'data-tip':tipfn(v,D.grid.lat[i],D.grid.lon[i])},g));
+  const path=L=>L.map(l=>'M'+l.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('L')).join('');
+  S('path',{d:path(D.coast),fill:'none',stroke:'#3B4350','stroke-width':.8,'stroke-linejoin':'round','pointer-events':'none'},s);
+  S('path',{d:path(D.border),fill:'none',stroke:'#3B4350','stroke-width':.7,'stroke-dasharray':'3 2','pointer-events':'none'},s);
+  s.style.borderRadius='6px';s.style.overflow='hidden';
+}
+const ll=(la,lo)=>`${la.toFixed(2)}°N ${lo.toFixed(2)}°E`;
+
+/* ---------- 선택 단추 */
+function seg(el,opts){if(opts)el.innerHTML=opts.map(o=>`<button data-v="${o[0]}">${o[1]}</button>`).join('');const k=el.dataset.key;
+  el.querySelectorAll('button').forEach(b=>{b.type='button';b.setAttribute('aria-pressed',b.dataset.v===state[k]);b.onclick=()=>{state[k]=b.dataset.v;el.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));onState(k)}})}
+
+/* ---------- 원시 대 보정 */
+const C2={raw:css('--raw'),fin:css('--fin')},rw=(p,l)=>D.raw.find(r=>r.product===p&&r.leads===l);
+D.products.forEach(p=>{const pn=H('div','panel',$('rawgrid')),h=H('h3','',pn),el=H('div','plot',pn);
+  const cats=D.leads[sc(p)],core={week:['W03','W04','W05','W06'],mon:['M01','M02','M03']}[sc(p)];
+  reg(()=>{const t=vr(p)==='t15m',k=state.rm==='rpss'?'rpss':(state.rr==='r1'&&t?'crpss_r1':'crpss_r0'),kn=k==='rpss'?'RPSS':k==='crpss_r1'?'CRPSS (추세 기후값)':'CRPSS (고정 기후값)';
+    h.innerHTML=`${D.pname[p]} <span style="font-weight:400;color:var(--ink2)">· ${kn}${state.rr==='r1'&&!t&&k!=='rpss'?' · 강수는 고정 기후값':''}</span>`;
+    const mk=(nm,lab)=>Object.fromEntries(cats.map(l=>{const r=rw(p,l);return [l,{v:r[nm+'_'+k],lo:r[nm+'_'+k+'_lo'],hi:r[nm+'_'+k+'_hi'],
+      tip:`<b>${l} · ${lab}</b><br>${kn} ${ci(r,nm+'_'+k)}<br>CRPS ${r[nm+'_crps'].toFixed(t?3:2)} ${unit(p)} · 평균 오차 ${sg(r[nm+'_bias'],2)} ${unit(p)}<br>보정/원시 CRPS ${sg(r.change_pct,1)}% [${sg(r.change_lo,1)}, ${sg(r.change_hi,1)}]`}]}));
+    intervalChart(el,{cats,series:[{color:C2.raw,pts:mk('raw','원시')},{color:C2.fin,shape:'sq',pts:mk('final','보정')}],label:D.pname[p]+' 원시 대 보정',band:l=>l===TOP(p)?2:core.includes(l)?1:0})})});
+{const a=rw('t15m_week','W03'),b=rw('t15m_mon','M01'),c=rw('prcp_week','W03'),d=rw('prcp_mon','M01');
+ $('rawtake').textContent=`원시 예측은 네 상품 모두 고정 기후값보다 나쁘다(W03·M01 CRPSS: 기온 주별 ${sg(a.raw_crpss_r0)}, 기온 월별 ${sg(b.raw_crpss_r0)}, 강수 주별 ${sg(c.raw_crpss_r0)}, 강수 월별 ${sg(d.raw_crpss_r0)}). 보정 후 기온은 ${sg(a.final_crpss_r0)}, ${sg(b.final_crpss_r0)}로 기후값보다 좋아지고, 강수는 ${sg(c.final_crpss_r0)}, ${sg(d.final_crpss_r0)}로 기후값 수준이 된다. 원시 기온은 영역 평균 ${sg(a.raw_bias,2)} ℃(W03), ${sg(b.raw_bias,2)} ℃(M01) 차갑다`}
+reg(()=>{const rows=[];D.products.forEach(p=>{rows.push({head:1,label:D.pname[p]});
+  Object.keys(D.leads[sc(p)].length===8?{W03:1,'W03-W06':1,'W01-W02':1,'W07-W08':1}:{M01:1,'M01-M03':1}).forEach(l=>{const r=rw(p,l);
+    rows.push({label:dash(l),strong:l===TOP(p)||l===CORE(p),v:r.change_pct,lo:r.change_lo,hi:r.change_hi,right:`CRPSS ${sg(r.raw_crpss_r0)} → ${sg(r.final_crpss_r0)}`,
+      tip:`<b>${D.pname[p]} ${dash(l)}</b><br>보정/원시 CRPS ${sg(r.change_pct,1)}% [${sg(r.change_lo,1)}, ${sg(r.change_hi,1)}]<br>CRPS ${r.raw_crps.toFixed(3)} → ${r.final_crps.toFixed(3)} ${unit(p)}<br>CRPSS(고정 기후값) ${sg(r.raw_crpss_r0)} → ${sg(r.final_crpss_r0)}`})})});
+  forest($('rawchg'),{label:'보정으로 줄어든 CRPS',lw:120,rw:170,rh:24,unit:'%',xlabel:'원시 대비 보정 예측의 CRPS 변화율 (음수가 개선)',refs:[{v:0}],rows})});
+function heat(el,p,key,vmax){const L=D.leads[sc(p)],W=Math.max(240,Math.min(el.clientWidth,420)),m={l:34,r:4,t:4,b:22},cw=(W-m.l-m.r)/12,ch=sc(p)==='week'?20:30,Hh=m.t+L.length*ch+m.b;el.innerHTML='';
+  const s=S('svg',{width:W,height:Hh,viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':'월별 평균 오차'},el);
+  L.forEach((l,i)=>{S('text',{x:m.l-5,y:m.t+i*ch+ch/2,dy:'.35em','text-anchor':'end','font-size':10.5,fill:l===TOP(p)?C.ink:C.ink2,'font-weight':l===TOP(p)?700:400},s,l);
+    for(let mo=1;mo<=12;mo++){const r=D.rawbias.find(q=>q.product===p&&q.lead===l&&q.month===mo);if(!r)continue;const v=r[key];
+      S('rect',{x:m.l+(mo-1)*cw+.5,y:m.t+i*ch+.5,width:cw-1,height:ch-1,rx:2,fill:div(v,vmax,false),'data-tip':`<b>${D.pname[p]} ${l} · ${mo}월 시작</b><br>평균 오차 ${sg(v,2)} ${unit(p)}<br>원시 ${sg(r.raw_bias,2)} · 보정 ${sg(r.final_bias,2)}<br>사례 ${r.n}개`},s)}});
+  for(let mo=1;mo<=12;mo++)S('text',{x:m.l+(mo-.5)*cw,y:Hh-7,'text-anchor':'middle','font-size':10,fill:C.ink2},s,mo);}
+D.products.forEach(p=>{const pn=H('div','panel',$('rawbiasgrid')),h=H('h3','',pn),el=H('div','plot',pn),t=vr(p)==='t15m';
+  const vmax=+(Math.max(...D.rawbias.filter(r=>r.product===p).map(r=>Math.abs(r.raw_bias)))).toPrecision(1)||1;
+  cbar(pn,v=>div(v,vmax,false),-vmax,vmax,[`−${vmax} ${unit(p)}`,'0',`+${vmax}`]);
+  reg(()=>{h.textContent=`${D.pname[p]} · ${state.rb==='raw'?'원시':'보정'}`;heat(el,p,state.rb==='raw'?'raw_bias':'final_bias',vmax)})});
+{const a=rw('t15m_week','W03-W06'),b=rw('t15m_mon','M01-M03'),c=rw('prcp_mon','M01-M03');
+ $('rawbiastake').textContent=`원시 기온은 거의 모든 달과 리드에서 차갑다(W03–W06 평균 ${sg(a.raw_bias,2)} ℃, M01–M03 ${sg(b.raw_bias,2)} ℃). M1 보정 후 평균 오차는 ${sg(a.final_bias,2)} ℃, ${sg(b.final_bias,2)} ℃다. 강수 월별의 원시 평균 오차 ${sg(c.raw_bias,1)} mm는 보정 후 ${sg(c.final_bias,1)} mm다`}
+reg(()=>{const rows=[];D.products.forEach(p=>{rows.push({head:1,label:`${D.pname[p]} ${dash(CORE(p))}`});
+  D.rawregime.filter(r=>r.product===p).forEach(r=>{rows.push({label:`${r.regime} 원시`,v:r.raw,lo:r.raw_lo,hi:r.raw_hi,tip:`<b>${D.pname[p]} · ${r.regime}</b><br>원시 CRPSS ${sg(r.raw)} [${sg(r.raw_lo)}, ${sg(r.raw_hi)}]`});
+    rows.push({label:`${r.regime} 보정`,strong:1,v:r.final,lo:r.final_lo,hi:r.final_hi,tip:`<b>${D.pname[p]} · ${r.regime}</b><br>보정 CRPSS ${sg(r.final)} [${sg(r.final_lo)}, ${sg(r.final_hi)}]`})})});
+  forest($('rawregime'),{label:'구간별',lw:200,rh:19,fs:11,goodPos:1,xlabel:'CRPSS (고정 기후값, 양수가 좋음)',refs:[{v:0}],rows})});
+{const RG={all:'전체',south:'남한',north:'북한'};let h='<table><tr><th>상품·리드</th><th>영역</th><th>원시</th><th>보정</th><th>비고</th></tr>';
+ D.rawreg.forEach(r=>{h+=`<tr${r.leads===TOP(r.product)?' class="top"':''}><td>${D.pname[r.product]} ${dash(r.leads)}</td><td>${RG[r.region]}</td><td>${sg(r.raw_crpss_r0)}</td><td>${sg(r.final_crpss_r0)}</td><td style="text-align:left">${r.final_note}</td></tr>`});$('rawregtable').innerHTML=h+'</table>'}
+{let h='';D.products.forEach(p=>{const t=vr(p)==='t15m';h+=`<table><tr><th>${D.pname[p]}</th><th>CRPS 원시 → 보정 (${unit(p)})</th><th>변화율 [90%]</th><th>CRPSS 원시</th><th>CRPSS 보정</th>${t?'<th>추세 CRPSS 원시</th><th>추세 CRPSS 보정</th>':''}<th>RPSS 원시</th><th>RPSS 보정</th><th>평균 오차 원시 → 보정</th><th>절대 오차 원시 → 보정</th><th>퍼짐/오차 원시</th></tr>`;
+  [TOP(p),CORE(p),...D.leads[sc(p)].filter(l=>l!==TOP(p)),...(t||sc(p)==='week'?[]:[])].forEach(l=>{const r=rw(p,l);if(!r)return;
+    h+=`<tr${l===TOP(p)?' class="top"':''}><td>${dash(l)}</td><td>${r.raw_crps.toFixed(3)} → ${r.final_crps.toFixed(3)}</td><td>${sg(r.change_pct,1)}% [${sg(r.change_lo,1)}, ${sg(r.change_hi,1)}]</td><td>${ci(r,'raw_crpss_r0')}</td><td>${ci(r,'final_crpss_r0')}</td>${t?`<td>${ci(r,'raw_crpss_r1')}</td><td>${ci(r,'final_crpss_r1')}</td>`:''}<td>${ci(r,'raw_rpss')}</td><td>${ci(r,'final_rpss')}</td><td>${sg(r.raw_bias,2)} → ${sg(r.final_bias,2)}</td><td>${r.raw_mae.toFixed(2)} → ${r.final_mae.toFixed(2)}</td><td>${r.raw_spread_err.toFixed(2)}</td></tr>`});h+='</table><br>'});
+ $('rawtable').innerHTML=h}
+
+/* ---------- 머리말, 결론 */
+$('hsub').textContent=`Claude·Gemini·GPT 세 구현의 보정 결과를 한 채점기로 다시 검증한 최종 결과다. 실예측 230회(2022-03-07 ~ 2026-07-27 발행), ERA5 0.25° 육상 403격자, 공정 CRPS, 달력 월 균형 집계.`;
+D.products.forEach(p=>{const ref=vr(p)==='t15m'?'r1':'r0',r=sk(p,fin(p),TOP(p)),v=r['crpss_'+ref],lo=r['crpss_'+ref+'_lo'],hi=r['crpss_'+ref+'_hi'];
+  const st=lo>0?['good','기준보다 유의하게 좋음']:hi<0?['bad','기준보다 유의하게 나쁨']:['','기준과 차이 없음'];
+  const t=H('div','tile',$('tiles'));H('div','nm',t,D.pname[p]);
+  H('div','cfg',t,`${fin(p)==='M1'?'M1 · 멤버 비율':'M1 · 멤버 비율과 평년 확률 혼합'} · 학습 ${D.train[p]}`);
+  H('div','big',t,sg(v));H('div','ci',t,`${TOP(p)} CRPSS, 90% 구간 [${sg(lo)}, ${sg(hi)}]`);
+  const b=H('div','plot',t);reg(()=>{const W=Math.max(160,b.clientWidth),a=-.08,z=.24,x=q=>8+(q-a)/(z-a)*(W-16);b.innerHTML='';const s=S('svg',{width:W,height:26,viewBox:`0 0 ${W} 26`,role:'img','aria-label':'구간'},b);
+    S('line',{x1:8,x2:W-8,y1:13,y2:13,stroke:C.grid,'stroke-width':1},s);S('line',{x1:x(0),x2:x(0),y1:3,y2:23,stroke:C.ink},s);S('text',{x:x(0)+4,y:25,'font-size':9.5,fill:C.ink2},s,'0');
+    const col=fin(p)==='M1'?(ref==='r1'?C.accent:C.neutral):C.mix;S('line',{x1:x(lo),x2:x(hi),y1:13,y2:13,stroke:col,'stroke-width':3,'stroke-linecap':'round'},s);S('circle',{cx:x(v),cy:13,r:5,fill:col,stroke:C.card,'stroke-width':1.5},s)});
+  H('span','chip '+st[0],t,`<i></i>${st[1]}`);
+  if(ref==='r1')H('div','cfg',t,`고정 기후값(1991–2020) 기준으로는 ${sg(r.crpss_r0)}`);
+  else if(fin(p)!=='M1')H('div','cfg',t,`M1만 쓰면 ${sg(sk(p,'M1',TOP(p)).crpss_r0)}`); else H('div','cfg',t,`${CORE(p).replace('-','–')} 묶음은 ${sg(sk(p,'M1',CORE(p)).crpss_r0)}`);
+});
+{const md=Math.max(...D.agree.map(a=>a.m1)),nb=D.cand.filter(r=>r.hi<0).length,pc=sk('prcp_week','M1','W03-W06'),pm=sk('prcp_week',D.mixname,'W03-W06'),w3=sk('prcp_week',D.mixname,'W03'),
+  pos=D.leads.week.filter(l=>sk('prcp_week',D.mixname,l).crpss_r0_lo>0),neg=D.leads.week.filter(l=>sk('prcp_week',D.mixname,l).crpss_r0_hi<0),
+  cu=dq('cumulative_prcp_week','prcp_week','W03-W06'),cam=dq('cumulative_after_mix[참고]','prcp_week','W03-W06');
+ $('facts').innerHTML=`<li><b>보정은 원시 예측보다 확실히 낫다.</b> 원시 GloSea6는 네 상품 모두 고정 기후값보다 나쁘고, 기온은 W03 이후와 월별 리드에서 0.75–0.94 ℃ 차갑다. 보정 후 W03·M01의 CRPS 변화는 기온 주별 ${sg(rw('t15m_week','W03').change_pct,0)}%, 기온 월별 ${sg(rw('t15m_mon','M01').change_pct,0)}%, 강수 주별 ${sg(rw('prcp_week','W03').change_pct,0)}%, 강수 월별 ${sg(rw('prcp_mon','M01').change_pct,0)}%이고 모두 유의하다(<a href="#raw">원시 대 보정</a>).</li>
+ <li><b>세 구현의 M1 산출은 같다.</b> 같은 설정에서 CRPS 차이가 ${md} 이하다.</li>
+ <li><b>M1보다 유의하게 좋은 기법은 없다.</b> 다른 기법 ${new Set(D.cand.map(r=>r.method)).size}종의 비교 ${D.cand.length}건 중 ${nb}건이다.</li>
+ <li><b>강수 주별은 CRPSS로 보면 ${pos.join('·')}에서만 기후값보다 좋다.</b> W03은 평년 혼합 후 CRPSS ${ci(w3,'crpss_r0')}로 기후값과 구별되지 않고, 삼분위 확률의 RPSS는 ${ci(w3,'rpss_r0')}이다. 지표와 리드를 함께 봐야 한다.</li>
+ <li><b>M1만 쓰면 강수 주별 W03–W06은 기후값보다 나쁘다</b>(${ci(pc,'crpss_r0')}). 평년과 섞으면 묶음은 기후값과 구별되지 않는다(${ci(pm,'crpss_r0')}).${neg.length?` 다만 ${neg.join('·')}은 혼합 후에도 ${neg.map(l=>ci(sk('prcp_week',D.mixname,l),'crpss_r0')).join(', ')}로 조금 나쁘다.`:''}</li>
+ <li><b>누적 학습은 조건을 통과했지만 보류했다.</b> 실제 누적 적합의 CRPS는 W03–W06에서 고정 적합보다 낮다(${pct(cu,2)}). Holm 보정 p는 ${pv(cu.p_holm)}이고, 평년 혼합 뒤 고정 적합과의 차이는 ${pct(cam,3)}다.</li>
+ <li><b>사후 분석이다.</b> 같은 230회가 이미 여러 번 비교에 쓰였다. 새 발행분으로 다시 확인해야 한다.</li>`}
+
+/* ---------- 리드별 숙련도 */
+D.products.forEach(p=>{const pn=H('div','panel',$('skillgrid'));H('h3','',pn,`${D.pname[p]} <span style="font-weight:400;color:var(--ink2)">· 최종: ${fin(p)}, 학습 ${D.train[p]}</span>`);const el=H('div','plot',pn);
+  const cats=D.leads[sc(p)],core={week:['W03','W04','W05','W06'],mon:['M01','M02','M03']}[sc(p)];
+  const mk=(f,ref,nm)=>Object.fromEntries(cats.map(l=>{const r=sk(p,f,l);return [l,{v:r['crpss_'+ref],lo:r['crpss_'+ref+'_lo'],hi:r['crpss_'+ref+'_hi'],
+    tip:`<b>${l} · ${nm}</b><br>CRPSS ${ci(r,'crpss_'+ref)}<br>CRPS ${r.crps.toFixed(vr(p)==='t15m'?3:2)} ${unit(p)}<br>RPSS ${ci(r,'rpss_r0')}`}]}));
+  const series=[{name:'M1, 고정 기후값',color:C.neutral,pts:mk('M1','r0','M1, 고정 기후값 기준')}];
+  if(vr(p)==='t15m')series.push({name:'M1, 추세 기후값',color:C.accent,pts:mk('M1','r1','M1, 추세 기후값 기준')});
+  else series.push({name:'M1+평년 혼합',color:C.mix,shape:'sq',pts:mk(D.mixname,'r0','M1+평년 혼합, 고정 기후값 기준')});
+  reg(()=>intervalChart(el,{cats,series,label:D.pname[p]+' 리드별 CRPSS',band:k=>k===TOP(p)?2:core.includes(k)?1:0}))});
+{const a=sk('t15m_week','M1','W03'),b=sk('t15m_mon','M1','M01'),rp=(p,l)=>D.sens.find(r=>r.product===p&&r.forecast==='M1'&&r.leads===l&&r.setting.includes('뽑힌 횟수')),
+  ra=rp('t15m_week','W03'),rb=rp('t15m_mon','M01'),ga=rp('t15m_week','W03-W06'),gb=rp('t15m_mon','M01-M03');
+ $('skilltake').textContent=`기온은 추세 기후값 기준으로 W03 ${sg(a.crpss_r1)}, M01 ${sg(b.crpss_r1)}이고 둘 다 구간이 0 위에 있다. 뽑힌 횟수를 보존해도 W03 [${sg(ra.lo)}, ${sg(ra.hi)}], M01 [${sg(rb.lo)}, ${sg(rb.hi)}]이다. 묶음은 그 방식에서 W03–W06 [${sg(ga.lo)}, ${sg(ga.hi)}], M01–M03 [${sg(gb.lo)}, ${sg(gb.hi)}]이다`;
+ let h='';D.products.forEach(p=>{const f=fin(p),t=vr(p)==='t15m';h+=`<table><tr><th>${D.pname[p]} (${f})</th><th>CRPS (${unit(p)})</th><th>CRPSS: 고정 기후값</th><th>${t?'CRPSS: 추세 기후값':'M1만 썼을 때 CRPSS'}</th><th>RPSS</th></tr>`;
+   [TOP(p),CORE(p),...D.leads[sc(p)].filter(l=>l!==TOP(p))].forEach(l=>{const r=sk(p,f,l);h+=`<tr${l===TOP(p)?' class="top"':''}><td>${dash(l)}</td><td>${r.crps.toFixed(t?3:2)}</td><td>${ci(r,'crpss_r0')}</td><td>${t?ci(r,'crpss_r1'):ci(sk(p,'M1',l),'crpss_r0')}</td><td>${ci(r,'rpss_r0')}</td></tr>`});h+='</table><br>'});
+ $('skilltable').innerHTML=h}
+
+/* ---------- 설정 판정 */
+const DEC=[['k1_prcp_week','prcp_week','강수 주별 k=1'],['cumulative_prcp_week','prcp_week','강수 주별 누적 학습 (실험 C)'],...D.products.map(p=>['train30',p,D.pname[p]+' 30년 학습']),...D.products.map(p=>['clim_mix',p,D.pname[p]+' 평년 혼합'])];
+function verdict(d,p){const c=dq(d,p,CORE(p));if(d==='train30')return c.adopted?'30년 (기본값)':'24년 유지';if(c.rule_outcome&&!c.adopted)return '조건 통과, 보류';return c.adopted?'채택':'미채택'}
+reg(()=>forest($('decplot'),{label:'설정 판정',lw:190,rw:190,rh:28,unit:'%',xlabel:'기준 설정 대비 공정 CRPS 변화율 (음수가 개선)',refs:state.dl==='top'?[{v:0},{v:2,label:'+2% 한계'}]:[{v:0}],
+  rows:DEC.map(([d,p,nm])=>{const l=state.dl==='top'?TOP(p):CORE(p),r=dq(d,p,l),vd=verdict(d,p),n=d==='cumulative_prcp_week'?2:1;return {label:nm,v:r.rel_pct,lo:r.lo,hi:r.hi,right:`${vd} · ${r.p_holm!=null?'Holm p '+pv(r.p_holm):'p '+pv(r.p)}`,rstrong:vd==='채택'||vd==='24년 유지'||vd==='조건 통과, 보류',strong:vd==='채택',
+    tip:`<b>${nm}</b><br>${dash(l)}: ${pct(r,n)}<br>뽑힌 횟수 보존 구간 [${sg(r.lo_rep,n)}, ${sg(r.hi_rep,n)}]<br>p ${pv(r.p)}${r.p_holm!=null?', Holm p '+pv(r.p_holm):''} · ${r.n_inits}회<br>판정: ${vd}`}})}));
+{const m=dq('clim_mix','prcp_week','W03-W06'),cu=dq('cumulative_prcp_week','prcp_week','W03-W06'),ct=dq('cumulative_prcp_week','prcp_week','W03'),cam=dq('cumulative_after_mix[참고]','prcp_week','W03-W06'),cmx=dq('clim_mix[누적 적합 위, 참고]','prcp_week','W03-W06');
+ $('dectake').textContent=`규칙을 통과한 변경은 강수 주별 평년 혼합(W03–W06 ${pct(m)})과 누적 학습(${pct(cu,2)})이다. 설정에는 평년 혼합만 넣었다`;
+ $('cumnote').innerHTML=`<b>누적 학습을 보류한 이유.</b> 누적 적합의 CRPS는 고정 적합보다 낮고(W03 ${pct(ct,2)}, W03–W06 ${pct(cu,2)}) 규칙의 조건을 통과한다. 그러나 효과가 작고 Holm 보정 p가 ${pv(cu.p_holm)}이다. 평년 혼합을 얹은 최종 상품끼리 비교하면 W03–W06의 차이가 ${pct(cam,3)}로 0을 포함한다. 세 구현 어느 운영 명령도 누적 학습을 지원하지 않는다. 누적 적합 위에서도 평년 혼합은 조건을 통과한다(${pct(cmx,2)}). 새 발행분으로 다시 판정한다.`}
+
+/* ---------- 다른 기법, 일치표 */
+seg($('cpseg'),D.products.map(p=>[p,D.pname[p]]));
+reg(()=>{const p=state.cp,l=state.cl==='top'?TOP(p):CORE(p),rows=D.cand.filter(r=>r.product===p&&r.leads===l).sort((a,b)=>a.rel_pct-b.rel_pct);
+  forest($('candplot'),{label:'다른 기법',lw:150,rh:17,fs:11,unit:'%',xlabel:`M1 대비 CRPS 변화율, ${D.pname[p]} ${dash(l)}`,refs:[{v:0}],
+    rows:rows.map(r=>({label:`${r.model} ${r.method}`,v:r.rel_pct,lo:r.lo,hi:r.hi,tip:`<b>${r.model} ${r.method}</b> (${r.type})<br>${pct(r)}<br>p ${pv(r.p)}`}))});
+  const nb=rows.filter(r=>r.hi<0).length,nw=rows.filter(r=>r.lo>0).length;$('candtake').textContent=`${D.pname[p]} ${dash(l)}: ${rows.length}건 중 M1보다 유의하게 좋은 것 ${nb}건, 나쁜 것 ${nw}건`});
+{const f=x=>x<5e-7?'0':x.toFixed(5).replace(/0+$/,'');$('agreetable').innerHTML='<table><tr><th>상품</th><th>기준 묶음: 구현 간 차이</th><th>30년 학습 묶음: 구현 간 차이</th><th>저장 CRPS 대 재채점</th><th>저장 공정 CRPS 대 재채점</th><th>저장 평년 CRPS 대 재채점</th></tr>'+
+  D.agree.map(a=>`<tr><td>${D.pname[a.product]}</td><td>${f(a.m1)}</td><td>${f(a.y30)}</td><td>${f(a.stored)}</td><td>${f(a.fair)}</td><td>${f(a.clim)}</td></tr>`).join('')+'</table>'}
+
+/* ---------- 신뢰도 */
+const relEls=D.products.map(p=>{const pn=H('div','panel',$('relgrid'));return {p,h:H('h3','',pn),r:H('div','plot',pn),t:H('div','plot',pn),c:H('p','note',pn)}});
+reg(()=>relEls.forEach(e=>{const p=e.p,l=state.rl==='top'?TOP(p):CORE(p),f=state.rf==='final'?fin(p):state.rf==='mix'?D.mixname:state.rf==='raw'?'RAW':'M1',d=D.diag.find(r=>r.product===p&&r.forecast===f&&r.leads===l);
+  e.h.innerHTML=`${D.pname[p]} ${dash(l)} <span style="font-weight:400;color:var(--ink2)">· ${f==='M1'?'M1':f==='RAW'?'원시':'평년 혼합'}</span>`;relChart(e.r,D.rel[p][l][f]);pitChart(e.t,D.pit[p][l][f]);
+  e.c.textContent=`기울기 낮음 ${d.slope_bn.toFixed(2)}, 높음 ${d.slope_an.toFixed(2)} · 80% 구간 포함률 ${d.cov80.toFixed(2)}`+(d.spread_err!=null?` · 퍼짐/오차 ${d.spread_err.toFixed(2)}`:'')}));
+{const g=(p,l,k)=>D.diag.find(r=>r.product===p&&r.forecast==='M1'&&r.leads===l)[k];
+ $('reltake').textContent=`M1의 삼분위 확률은 과신이다. W03 기울기는 기온 ${g('t15m_week','W03','slope_bn').toFixed(2)}~${g('t15m_week','W03','slope_an').toFixed(2)}, 강수 ${g('prcp_week','W03','slope_bn').toFixed(2)}~${g('prcp_week','W03','slope_an').toFixed(2)}이다`}
+
+/* ---------- 격자 RPSS, 계절, 구간 */
+D.products.forEach(p=>{const pn=H('div','panel',$('rpssgrid')),vmax=vr(p)==='t15m'?.7:.2,h=H('h3','',pn);const el=H('div','plot',pn);
+  cbar(pn,v=>div(v,vmax,true),-vmax,vmax,[`−${vmax}`,'0',`+${vmax}`]);const cap=H('div','mapcap',pn);
+  reg(()=>{const raw=state.sm==='raw',vals=raw?D.rpssraw[p]:D.rpssmap[p],nm=raw?'원시':'보정';h.textContent=`${D.pname[p]} ${TOP(p)} · ${nm}`;
+    mapChart(el,vals,v=>div(v,vmax,true),(v,la,lo)=>`<b>${D.pname[p]} ${TOP(p)} · ${nm}</b><br>${ll(la,lo)}<br>RPSS ${sg(v)}`);
+    const a=vals.slice().sort((x,y)=>x-y);cap.textContent=`격자 범위 ${sg(a[0],2)} ~ ${sg(a[a.length-1],2)}, 중앙값 ${sg(a[a.length>>1],2)}, 기후값보다 좋은 격자 ${Math.round(100*a.filter(x=>x>0).length/a.length)}%`})});
+D.products.forEach((p,i)=>{$('st'+i).textContent=`${D.pname[p]} ${TOP(p)}`});
+{const n=p=>D.season.filter(r=>r.product===p).map(r=>r.n),w=n('t15m_week'),m=n('t15m_mon');
+ $('seasonlead').textContent=`목표 기간이 시작하는 달로 묶은 점 추정이다. 구간은 계산하지 않았다. 한 달에 든 목표 기간은 주별 ${Math.min(...w)}~${Math.max(...w)}개, 월별 ${Math.min(...m)}~${Math.max(...m)}개뿐이라 월별 상품의 막대는 변동이 크다. 기온은 추세 기후값, 강수는 고정 기후값이 기준이다.`}
+const RN={early:'3멤버 과거재현 (32회)',main:'본 구간 (186회)',ext:'30년 과거재현 (12회)','영역 south':'남한','영역 north':'북한'};
+function groupRows(src,keyf,namef){const rows=[];D.products.forEach(p=>{const l=state.gl==='top'?TOP(p):CORE(p),k=vr(p)==='t15m'?'crpss_r1':'crpss_r0';rows.push({head:1,label:`${D.pname[p]} ${dash(l)}`});
+  src.filter(r=>r.product===p&&r.forecast==='M1'&&r.leads===l).forEach(r=>{const q=keyf(r,k);rows.push({label:namef(r),v:q[0],lo:q[1],hi:q[2],tip:`<b>${D.pname[p]} ${dash(l)} · ${namef(r)}</b><br>CRPSS ${sg(q[0])} [${sg(q[1])}, ${sg(q[2])}]`})})});return rows}
+reg(()=>forest($('regplot'),{label:'구간별 숙련도',lw:170,rh:22,fs:11.5,goodPos:1,xlabel:'CRPSS (양수가 기준보다 좋음)',refs:[{v:0}],rows:groupRows(D.regimes,(r,k)=>[r[k],r[k+'_lo'],r[k+'_hi']],r=>RN[r.regime]||r.regime)}));
+reg(()=>forest($('sensplot'),{label:'민감도',lw:170,rh:22,fs:11.5,goodPos:1,xlabel:'CRPSS (양수가 기준보다 좋음)',refs:[{v:0}],rows:groupRows(D.sens,r=>[r.crpss,r.lo,r.hi],r=>r.setting.replace('달력 월 균형, 블록 8, 뽑힌','블록 8, 뽑힌'))}));
+{const e=D.regimes.find(r=>r.product==='t15m_mon'&&r.forecast==='M1'&&r.leads==='M01'&&r.regime==='early'),m=D.regimes.find(r=>r.product==='t15m_mon'&&r.forecast==='M1'&&r.leads==='M01'&&r.regime==='main');
+ $('regtake').textContent=`3멤버 과거재현 구간에서는 기온 숙련도가 없다 (M01 ${sg(e.crpss_r1)}, 본 구간은 ${sg(m.crpss_r1)})`}
+
+/* ---------- 평년 혼합 가중 */
+$('wlatest').innerHTML='<span>최근 발행분의 가중</span>'+D.leads.week.map(l=>`<span><b style="color:var(--ink)">${l}</b> ${D.weights_latest[l].toFixed(2)}</span>`).join('');
+$('mixtake').textContent=`W03은 ${D.weights_latest.W03.toFixed(2)}, W04 이후는 ${Math.min(...D.leads.week.slice(3).map(l=>D.weights_latest[l])).toFixed(2)} 이상이라 사실상 평년 확률이다`;
+
+/* ---------- 최근 발행분 */
+$('fctitle').textContent=`최근 발행분 (${D.init.slice(0,4)}-${D.init.slice(4,6)}-${D.init.slice(6)} 발행)`;
+seg($('fpseg'),D.products.map(p=>[p,D.pname[p]]));
+function fcLeads(){const L=D.leads[sc(state.fp)];if(!L.includes(state.fl))state.fl=TOP(state.fp);seg($('flseg'),L.map(l=>[l,l]))}
+fcLeads();
+const fcEls=[0,1,2,3].map(()=>{const pn=H('div','panel',$('fcgrid'));return {h:H('h3','',pn),m:H('div','plot',pn),b:H('div','',pn),c:H('div','mapcap',pn)}});
+const CATN={bn:'낮음',nn:'비슷',an:'높음'},RGN={all:'전체',south:'남한',north:'북한'},topc=(r,pre)=>['bn','nn','an'].reduce((a,k)=>r[pre+k]>r[pre+a]?k:a,'bn');
+const AW=D.grid.lat.map(a=>Math.cos(a*Math.PI/180)),AWS=AW.reduce((a,b)=>a+b,0),amean=v=>v.reduce((a,x,i)=>a+x*AW[i],0)/AWS;
+reg(()=>{const p=state.fp,l=state.fl,j=D.leads[sc(p)].indexOf(l),f0=D.fc[p],t=vr(p)==='t15m',s0=D.summary.find(r=>r.product===p&&r.lead===l&&r.region==='all'),am=t?3:100,raw=state.fm==='raw';
+  const f=raw?f0.raw:f0,s=raw?{n_members:f0.raw.n,ens_mean:f0.raw.mean[j],departure:f0.raw.dep[j],pct_of_normal:100*f0.raw.mean[j]/(f0.raw.mean[j]-f0.raw.dep[j]),
+    prob_bn:amean(f.bn[j]),prob_nn:amean(f.nn[j]),prob_an:amean(f.an[j]),grid_prob_bn:amean(f.bn[j]),grid_prob_nn:amean(f.nn[j]),grid_prob_an:amean(f.an[j])}:s0;
+  $('fcmeta').textContent=`${D.pname[p]} ${l} · ${raw?'원시 (보정 전, 보간만)':'보정 (최종 설정)'} · 대상 기간 ${f0.valid[j]} · 멤버 ${s.n_members}개`+(raw?'':` · 평년 가중 ${f0.w[j].toFixed(2)}`);
+  const defs=[[t?'평년 편차 (℃)':'평년 대비 (%)',f.anom[j],v=>div(v,am,!t),v=>t?sg(v,2)+' ℃':sg(v,0)+'%',[t?'−3':'−100',  '0', t?'+3':'+100'],-am,am,`영역 평균 ${t?s.ens_mean.toFixed(2)+' ℃':s.ens_mean.toFixed(1)+' mm'}, 편차 ${sg(s.departure,t?2:1)} ${unit(p)}${t?'':', 평년비 '+s.pct_of_normal.toFixed(0)+'%'}`],
+    ...['bn','nn','an'].map(k=>[`확률: ${{bn:'평년보다 낮음',nn:'평년과 비슷',an:'평년보다 높음'}[k]}`,f[k][j],v=>seq(v,0,1),v=>v.toFixed(2),['0','0.5','1'],0,1,raw?`격자 확률의 평균 ${s['grid_prob_'+k].toFixed(2)} (보정: 영역 확률 ${s0['prob_'+k].toFixed(2)})`:`영역 확률 ${s['prob_'+k].toFixed(2)} · 격자 확률의 평균 ${s['grid_prob_'+k].toFixed(2)}`])];
+  defs.forEach((d,i)=>{const e=fcEls[i];e.h.textContent=d[0];mapChart(e.m,d[1],d[2],(v,la,lo)=>`<b>${d[0]}</b><br>${ll(la,lo)}<br>${d[3](v)}`);e.b.innerHTML='';cbar(e.b,d[2],d[5],d[6],d[4]);e.c.textContent=d[7]});
+  const a=topc(s,'prob_'),g=topc(s,'grid_prob_');
+  if(raw){const a0=topc(s0,'prob_');$('fctake').textContent=`${D.pname[p]} ${l} 전체 영역: 원시 예측의 편차는 ${sg(s.departure,t?2:1)} ${unit(p)}, 보정 후 ${sg(s0.departure,t?2:1)} ${unit(p)}이다. 원시 격자 확률의 평균은 ‘${CATN[g]}’ ${s['grid_prob_'+g].toFixed(2)}, 보정 영역 확률은 ‘${CATN[a0]}’ ${s0['prob_'+a0].toFixed(2)}이 가장 크다`;return}
+  $('fctake').textContent=`${D.pname[p]} ${l} 전체 영역: 영역 확률은 ‘${CATN[a]}’ ${s['prob_'+a].toFixed(2)}이 가장 크다`+(a!==g?`. 격자 확률의 평균으로는 ‘${CATN[g]}’ ${s['grid_prob_'+g].toFixed(2)}이 가장 커서 두 값의 결론이 다르다`:` (격자 확률의 평균도 ‘${CATN[g]}’ ${s['grid_prob_'+g].toFixed(2)})`)});
+{const w=D.summary.filter(r=>r.spread_warning);$('fcwarn').textContent=w.length?`퍼짐 경고: 영역평균 앙상블의 표준편차가 평년 표준편차의 1.2배를 넘는 곳은 ${w.map(r=>`${D.pname[r.product]} ${r.lead} ${RGN[r.region]}(${r.spread_ratio.toFixed(2)}배)`).join(', ')}이다. 경고만 남기고 발행은 막지 않는다.`:'퍼짐 경고는 없다.'}
+reg(()=>{$('fctable').innerHTML='<table><tr><th>상품</th><th>리드</th><th class="wide">대상 기간</th><th class="wide">멤버</th><th>영역 평균</th><th>평년 편차</th><th>평년비</th><th>영역 확률: 낮음</th><th>비슷</th><th>높음</th><th>격자 확률의 평균: 낮음</th><th>비슷</th><th>높음</th><th>평년 가중</th><th>퍼짐 비</th></tr>'+
+  D.summary.filter(r=>r.region===state.fr).map(r=>{const t=vr(r.product)==='t15m',f2=x=>x.toFixed(2);return `<tr${r.lead===TOP(r.product)?' class="top"':''}><td>${D.pname[r.product]}</td><td>${r.lead}</td><td class="wide">${r.valid_start}–${r.valid_end}</td><td class="wide">${r.n_members}</td><td>${r.ens_mean.toFixed(t?2:1)}</td><td>${sg(r.departure,t?2:1)}</td><td>${r.pct_of_normal==null?'–':r.pct_of_normal.toFixed(0)+'%'}</td><td>${f2(r.prob_bn)}</td><td>${f2(r.prob_nn)}</td><td>${f2(r.prob_an)}</td><td>${f2(r.grid_prob_bn)}</td><td>${f2(r.grid_prob_nn)}</td><td>${f2(r.grid_prob_an)}</td><td>${f2(r.mix_weight)}</td><td>${f2(r.spread_ratio)}${r.spread_warning?' ⚠':''}</td></tr>`}).join('')+'</table>'});
+
+/* ---------- 상태, 크기 변화, 풍선말 */
+document.querySelectorAll('.seg').forEach(e=>{if(!e.id)seg(e)});
+function onState(k){if(k==='fp')fcLeads();charts.forEach(f=>f())}
+charts.forEach(f=>f());
+let lw=document.body.clientWidth,rt;new ResizeObserver(()=>{const w=document.body.clientWidth;if(w===lw)return;lw=w;clearTimeout(rt);rt=setTimeout(()=>charts.forEach(f=>f()),120)}).observe(document.body);
+const tip=$('tip');function showTip(e){const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}tip.innerHTML=t.dataset.tip;tip.hidden=false;
+  const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
+document.addEventListener('pointermove',showTip);document.addEventListener('pointerdown',showTip);document.addEventListener('scroll',()=>{tip.hidden=true},true);document.addEventListener('pointerleave',()=>{tip.hidden=true});
+</script>
+</body>
+</html>

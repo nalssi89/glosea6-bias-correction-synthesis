@@ -1,0 +1,10 @@
+primary: CRPS
+secondary: RPS
+margin: 0.05
+replicates: 2000
+alpha: 0.10
+seed: 4612
+blocks: {week: 8, mon: 3}
+priority: [M1, M2, M4, M3, M5, M6, M7, M7_area, M7_history, M8, M8_history, M10]
+core: {week: [3,4,5,6], mon: [1,2,3]}
+path: G1

@@ -1,0 +1,14 @@
+# Final comparison set (baselines + Stage 1b candidates) for G2, the ASOS check and the operational config
+common:
+  M0: "M0"
+  M1: "M1"
+  M5: "M5"
+t15m:
+  M2_infl: "M2 match=infl"
+  M3_infl: "M3 match=infl"
+prcp_week:
+  M1_k1: "M1 k=1"
+  M4_dq: "M4 dq=1"
+prcp_mon:
+  M4_dq: "M4 dq=1"
+  M8_sn: "M8 space=sn"

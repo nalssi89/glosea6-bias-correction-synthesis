@@ -1,0 +1,107 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "lead": "W01",
+   "ref": "고정 기후값 기준",
+   "crpss": 0.637
+  },
+  {
+   "lead": "W01",
+   "ref": "추세 기후값 기준",
+   "crpss": 0.59
+  },
+  {
+   "lead": "W02",
+   "ref": "고정 기후값 기준",
+   "crpss": 0.351
+  },
+  {
+   "lead": "W02",
+   "ref": "추세 기후값 기준",
+   "crpss": 0.266
+  },
+  {
+   "lead": "W03",
+   "ref": "고정 기후값 기준",
+   "crpss": 0.194
+  },
+  {
+   "lead": "W03",
+   "ref": "추세 기후값 기준",
+   "crpss": 0.089
+  },
+  {
+   "lead": "W04",
+   "ref": "고정 기후값 기준",
+   "crpss": 0.131
+  },
+  {
+   "lead": "W04",
+   "ref": "추세 기후값 기준",
+   "crpss": 0.017
+  },
+  {
+   "lead": "W05",
+   "ref": "고정 기후값 기준",
+   "crpss": 0.129
+  },
+  {
+   "lead": "W05",
+   "ref": "추세 기후값 기준",
+   "crpss": 0.013
+  },
+  {
+   "lead": "W06",
+   "ref": "고정 기후값 기준",
+   "crpss": 0.148
+  },
+  {
+   "lead": "W06",
+   "ref": "추세 기후값 기준",
+   "crpss": 0.034
+  },
+  {
+   "lead": "W07",
+   "ref": "고정 기후값 기준",
+   "crpss": 0.147
+  },
+  {
+   "lead": "W07",
+   "ref": "추세 기후값 기준",
+   "crpss": 0.036
+  },
+  {
+   "lead": "W08",
+   "ref": "고정 기후값 기준",
+   "crpss": 0.133
+  },
+  {
+   "lead": "W08",
+   "ref": "추세 기후값 기준",
+   "crpss": 0.022
+  }
+ ],
+ "encoding": {
+  "x": "lead",
+  "y": "crpss",
+  "series": "ref"
+ },
+ "options": {
+  "layout": "grouped",
+  "locale": "ko-KR",
+  "highlight": "추세 기후값 기준",
+  "showLabels": true,
+  "format": {
+   "minimumFractionDigits": 2,
+   "maximumFractionDigits": 2
+  }
+ },
+ "card": {
+  "title": "기온 주별 M1의 리드별 숙련도",
+  "subtitle": "CRPSS, 실예측 230회 (공정 CRPS, 달력 월 균형)",
+  "takeaway": "추세를 빼면 W03 숙련도는 0.19에서 0.09로 준다",
+  "level": "basic",
+  "legend": "auto"
+ }
+}

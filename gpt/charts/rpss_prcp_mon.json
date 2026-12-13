@@ -1,0 +1,64 @@
+{
+  "type": "line",
+  "data": [
+    {
+      "lead": "M01",
+      "model": "M0",
+      "score": -0.1132
+    },
+    {
+      "lead": "M01",
+      "model": "M1",
+      "score": 0.0074
+    },
+    {
+      "lead": "M01",
+      "model": "M6",
+      "score": -0.0081
+    },
+    {
+      "lead": "M02",
+      "model": "M0",
+      "score": -0.1089
+    },
+    {
+      "lead": "M02",
+      "model": "M1",
+      "score": 0.0302
+    },
+    {
+      "lead": "M02",
+      "model": "M6",
+      "score": 0.0369
+    },
+    {
+      "lead": "M03",
+      "model": "M0",
+      "score": -0.1397
+    },
+    {
+      "lead": "M03",
+      "model": "M1",
+      "score": 0.0128
+    },
+    {
+      "lead": "M03",
+      "model": "M6",
+      "score": 0.0143
+    }
+  ],
+  "options": {
+    "highlight": "M1"
+  },
+  "encoding": {
+    "x": "lead",
+    "y": "score",
+    "series": "model"
+  },
+  "card": {
+    "title": "월별 강수 리드별 RPSS",
+    "subtitle": "실험 B  ·  24년 고정  ·  한반도 육상 403격자",
+    "takeaway": "0보다 크면 평년보다 우수합니다.",
+    "level": "basic"
+  }
+}

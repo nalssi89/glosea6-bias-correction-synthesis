@@ -1,0 +1,5 @@
+product,leads,members,valid_member_values,raw_id_min,raw_id_max,output_id_min,output_id_max,shared_ids,absent_contract_fields,stored_intermodel_diff,run_manifest
+t15m_week,8,70,225680,100,183,0,69,0,original_lead|outlook_lead|quantiles|fallback_flag|quality_flag|land_mask_south|land_mask_north,1.872966635e-06,False
+t15m_mon,3,84,101556,100,183,0,83,0,original_lead|outlook_lead|quantiles|fallback_flag|quality_flag|land_mask_south|land_mask_north,9.754658841e-07,False
+prcp_week,8,70,225680,100,183,0,69,0,original_lead|outlook_lead|quantiles|fallback_flag|quality_flag|land_mask_south|land_mask_north,4.821759262e-05,False
+prcp_mon,3,84,101556,100,183,0,83,0,original_lead|outlook_lead|quantiles|fallback_flag|quality_flag|land_mask_south|land_mask_north,6.875575946e-05,False

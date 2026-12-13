@@ -1,0 +1,139 @@
+{
+  "type": "line",
+  "data": [
+    {
+      "lead": "W01",
+      "model": "M0",
+      "score": 0.3223
+    },
+    {
+      "lead": "W01",
+      "model": "M6",
+      "score": 0.3128
+    },
+    {
+      "lead": "W01",
+      "model": "M1",
+      "score": 0.3451
+    },
+    {
+      "lead": "W02",
+      "model": "M0",
+      "score": 0.1023
+    },
+    {
+      "lead": "W02",
+      "model": "M6",
+      "score": 0.0875
+    },
+    {
+      "lead": "W02",
+      "model": "M1",
+      "score": 0.1201
+    },
+    {
+      "lead": "W03",
+      "model": "M0",
+      "score": -0.0301
+    },
+    {
+      "lead": "W03",
+      "model": "M6",
+      "score": -0.0562
+    },
+    {
+      "lead": "W03",
+      "model": "M1",
+      "score": -0.0068
+    },
+    {
+      "lead": "W04",
+      "model": "M6",
+      "score": -0.0555
+    },
+    {
+      "lead": "W04",
+      "model": "M1",
+      "score": -0.0143
+    },
+    {
+      "lead": "W04",
+      "model": "M0",
+      "score": -0.046
+    },
+    {
+      "lead": "W05",
+      "model": "M1",
+      "score": -0.0162
+    },
+    {
+      "lead": "W05",
+      "model": "M0",
+      "score": -0.052
+    },
+    {
+      "lead": "W05",
+      "model": "M6",
+      "score": -0.0366
+    },
+    {
+      "lead": "W06",
+      "model": "M1",
+      "score": -0.0144
+    },
+    {
+      "lead": "W06",
+      "model": "M0",
+      "score": -0.048
+    },
+    {
+      "lead": "W06",
+      "model": "M6",
+      "score": -0.0371
+    },
+    {
+      "lead": "W07",
+      "model": "M6",
+      "score": -0.0653
+    },
+    {
+      "lead": "W07",
+      "model": "M1",
+      "score": -0.0215
+    },
+    {
+      "lead": "W07",
+      "model": "M0",
+      "score": -0.0515
+    },
+    {
+      "lead": "W08",
+      "model": "M1",
+      "score": -0.019
+    },
+    {
+      "lead": "W08",
+      "model": "M0",
+      "score": -0.0517
+    },
+    {
+      "lead": "W08",
+      "model": "M6",
+      "score": -0.028
+    }
+  ],
+  "options": {
+    "highlight": "M1"
+  },
+  "encoding": {
+    "x": "lead",
+    "y": "score",
+    "series": "model"
+  },
+  "card": {
+    "title": "주별 강수 리드별 RPSS",
+    "subtitle": "실험 B  ·  24년 고정  ·  한반도 육상 403격자",
+    "takeaway": "0보다 크면 평년보다 우수합니다.",
+    "level": "basic"
+  }
+}

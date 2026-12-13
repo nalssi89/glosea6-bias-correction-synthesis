@@ -1,0 +1,38 @@
+product,check,n,max_abs_diff,mean_a,mean_b
+t15m_week,gpt_m1 대 claude_m1 (공정 CRPS),1840,0.0,1.0419,1.0419
+t15m_week,gemini_m1 대 claude_m1 (공정 CRPS),1840,1e-05,1.0419,1.0419
+t15m_week,"claude_30 대 gpt_op (30년 학습, 공정 CRPS)",1840,0.0,1.04205,1.04205
+t15m_week,"gemini_op 대 gpt_op (30년 학습, 공정 CRPS)",1840,1e-05,1.04205,1.04205
+t15m_week,Claude 저장 CRPS(멤버 그대로) 대 재채점,1840,0.0,1.06057,1.06057
+t15m_week,Claude 저장 공정 CRPS 대 재채점,1840,0.0,1.0419,1.0419
+t15m_week,Claude 저장 평년 CRPS 대 재채점,1840,0.0,1.40987,1.40987
+t15m_week,GPT 저장 CRPS(멤버 그대로) 대 재채점,1840,0.0,1.06057,1.06057
+t15m_week,Gemini 저장 CRPS(멤버 그대로) 대 재채점,1840,1e-05,1.06057,1.06057
+t15m_mon,gpt_m1 대 claude_m1 (공정 CRPS),690,1e-05,0.67645,0.67645
+t15m_mon,gemini_m1 대 claude_m1 (공정 CRPS),690,1e-05,0.67645,0.67645
+t15m_mon,"claude_30 대 gemini_op (30년 학습, 공정 CRPS)",690,1e-05,0.67755,0.67755
+t15m_mon,Claude 저장 CRPS(멤버 그대로) 대 재채점,690,0.0,0.686,0.686
+t15m_mon,Claude 저장 공정 CRPS 대 재채점,690,1e-05,0.67645,0.67645
+t15m_mon,Claude 저장 평년 CRPS 대 재채점,690,0.0,1.02481,1.02481
+t15m_mon,GPT 저장 CRPS(멤버 그대로) 대 재채점,690,0.0,0.686,0.686
+t15m_mon,Gemini 저장 CRPS(멤버 그대로) 대 재채점,690,0.0,0.686,0.686
+prcp_week,gpt_m1 대 claude_m1 (공정 CRPS),1840,0.0,12.55003,12.55003
+prcp_week,gemini_m1 대 claude_m1 (공정 CRPS),1840,1e-05,12.55003,12.55003
+prcp_week,"claude_30 대 gpt_op (30년 학습, 공정 CRPS)",1840,0.0,12.55297,12.55297
+prcp_week,"gemini_op 대 gpt_op (30년 학습, 공정 CRPS)",1840,1e-05,12.55297,12.55297
+prcp_week,Claude 저장 CRPS(멤버 그대로) 대 재채점,1840,0.0,12.8251,12.8251
+prcp_week,Claude 저장 공정 CRPS 대 재채점,1840,0.0,12.55003,12.55003
+prcp_week,Claude 저장 평년 CRPS 대 재채점,1840,0.0,13.31928,13.31928
+prcp_week,GPT 저장 CRPS(멤버 그대로) 대 재채점,1840,5e-05,12.8251,12.8251
+prcp_week,Gemini 저장 CRPS(멤버 그대로) 대 재채점,1840,5e-05,12.8251,12.8251
+prcp_mon,gpt_m1 대 claude_m1 (공정 CRPS),690,0.0,29.84596,29.84596
+prcp_mon,gemini_m1 대 claude_m1 (공정 CRPS),690,1e-05,29.84596,29.84596
+prcp_mon,"claude_30 대 gpt_op (30년 학습, 공정 CRPS)",690,0.0,29.88237,29.88237
+prcp_mon,"gemini_op 대 gpt_op (30년 학습, 공정 CRPS)",690,1e-05,29.88237,29.88237
+prcp_mon,Claude 저장 CRPS(멤버 그대로) 대 재채점,690,1e-05,30.33943,30.33943
+prcp_mon,Claude 저장 공정 CRPS 대 재채점,690,0.0,29.84596,29.84596
+prcp_mon,Claude 저장 평년 CRPS 대 재채점,690,0.0,30.96479,30.96479
+prcp_mon,GPT 저장 CRPS(멤버 그대로) 대 재채점,690,0.0004,30.33942,30.33943
+prcp_mon,Gemini 저장 CRPS(멤버 그대로) 대 재채점,690,0.0004,30.33942,30.33943
+prcp_week,실험 C 고정 적합 대 gpt_op (공정 CRPS),1840,1e-05,12.55297,12.55297
+prcp_week,실험 C 고정 적합 대 gemini_op (공정 CRPS),1840,0.0,12.55297,12.55297

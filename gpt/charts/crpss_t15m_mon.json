@@ -1,0 +1,64 @@
+{
+  "type": "line",
+  "data": [
+    {
+      "lead": "M01",
+      "model": "M0",
+      "score": -0.146
+    },
+    {
+      "lead": "M01",
+      "model": "M1",
+      "score": 0.3424
+    },
+    {
+      "lead": "M01",
+      "model": "M2",
+      "score": 0.3259
+    },
+    {
+      "lead": "M02",
+      "model": "M0",
+      "score": -0.1977
+    },
+    {
+      "lead": "M02",
+      "model": "M1",
+      "score": 0.3062
+    },
+    {
+      "lead": "M02",
+      "model": "M2",
+      "score": 0.3012
+    },
+    {
+      "lead": "M03",
+      "model": "M0",
+      "score": -0.1895
+    },
+    {
+      "lead": "M03",
+      "model": "M1",
+      "score": 0.2993
+    },
+    {
+      "lead": "M03",
+      "model": "M2",
+      "score": 0.2921
+    }
+  ],
+  "options": {
+    "highlight": "M1"
+  },
+  "encoding": {
+    "x": "lead",
+    "y": "score",
+    "series": "model"
+  },
+  "card": {
+    "title": "월별 기온 리드별 CRPSS",
+    "subtitle": "실험 B  ·  24년 고정  ·  한반도 육상 403격자",
+    "takeaway": "0보다 크면 평년보다 우수합니다.",
+    "level": "basic"
+  }
+}

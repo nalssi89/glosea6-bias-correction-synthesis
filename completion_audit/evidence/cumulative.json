@@ -1,0 +1,58 @@
+[
+  {
+    "init": "20240819",
+    "archive_inits": 230,
+    "prior_inits": 128,
+    "on": {
+      "hcst_regime": "24y_7m",
+      "actual_k": 0,
+      "n_prior_history_inits": 0,
+      "fit_allowed_date_range": [
+        "1993-08-19",
+        "2016-10-13"
+      ],
+      "config_sha256": "70e7da8706d5e1fbad32d09ec9db5107ee09ba30840332e089e0c8456004600a"
+    },
+    "off": {
+      "hcst_regime": "24y_7m",
+      "actual_k": 0,
+      "n_prior_history_inits": 0,
+      "fit_allowed_date_range": [
+        "1993-08-19",
+        "2016-10-13"
+      ],
+      "config_sha256": "0660430379f315db7c51711d4166c34536fd339575c047f2936777334d28ac90"
+    },
+    "finite_count": 180544,
+    "max_abs_diff": 0.0,
+    "equal": true
+  },
+  {
+    "init": "20260727",
+    "archive_inits": 230,
+    "prior_inits": 229,
+    "on": {
+      "hcst_regime": "30y_7m",
+      "actual_k": 0,
+      "n_prior_history_inits": 0,
+      "fit_allowed_date_range": [
+        "1993-07-27",
+        "2022-09-20"
+      ],
+      "config_sha256": "70e7da8706d5e1fbad32d09ec9db5107ee09ba30840332e089e0c8456004600a"
+    },
+    "off": {
+      "hcst_regime": "30y_7m",
+      "actual_k": 0,
+      "n_prior_history_inits": 0,
+      "fit_allowed_date_range": [
+        "1993-07-27",
+        "2022-09-20"
+      ],
+      "config_sha256": "0660430379f315db7c51711d4166c34536fd339575c047f2936777334d28ac90"
+    },
+    "finite_count": 225680,
+    "max_abs_diff": 0.0,
+    "equal": true
+  }
+]

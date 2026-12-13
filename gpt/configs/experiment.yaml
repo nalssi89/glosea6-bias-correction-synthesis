@@ -1,0 +1,11 @@
+seed: 4612
+training: 24
+k: 0
+delay_days: 7
+alignment: auto
+methods:
+  t15m_week: M1
+  t15m_mon: M1
+  prcp_week: M1
+  prcp_mon: M1
+status: baseline

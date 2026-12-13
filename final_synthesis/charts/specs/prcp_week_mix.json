@@ -1,0 +1,107 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "lead": "W01",
+   "fc": "M1",
+   "crpss": 0.286
+  },
+  {
+   "lead": "W01",
+   "fc": "M1+평년 혼합 (최종)",
+   "crpss": 0.278
+  },
+  {
+   "lead": "W02",
+   "fc": "M1",
+   "crpss": 0.09
+  },
+  {
+   "lead": "W02",
+   "fc": "M1+평년 혼합 (최종)",
+   "crpss": 0.088
+  },
+  {
+   "lead": "W03",
+   "fc": "M1",
+   "crpss": -0.012
+  },
+  {
+   "lead": "W03",
+   "fc": "M1+평년 혼합 (최종)",
+   "crpss": 0.0
+  },
+  {
+   "lead": "W04",
+   "fc": "M1",
+   "crpss": -0.023
+  },
+  {
+   "lead": "W04",
+   "fc": "M1+평년 혼합 (최종)",
+   "crpss": -0.006
+  },
+  {
+   "lead": "W05",
+   "fc": "M1",
+   "crpss": -0.019
+  },
+  {
+   "lead": "W05",
+   "fc": "M1+평년 혼합 (최종)",
+   "crpss": -0.001
+  },
+  {
+   "lead": "W06",
+   "fc": "M1",
+   "crpss": -0.019
+  },
+  {
+   "lead": "W06",
+   "fc": "M1+평년 혼합 (최종)",
+   "crpss": -0.002
+  },
+  {
+   "lead": "W07",
+   "fc": "M1",
+   "crpss": -0.031
+  },
+  {
+   "lead": "W07",
+   "fc": "M1+평년 혼합 (최종)",
+   "crpss": -0.005
+  },
+  {
+   "lead": "W08",
+   "fc": "M1",
+   "crpss": -0.025
+  },
+  {
+   "lead": "W08",
+   "fc": "M1+평년 혼합 (최종)",
+   "crpss": -0.004
+  }
+ ],
+ "encoding": {
+  "x": "lead",
+  "y": "crpss",
+  "series": "fc"
+ },
+ "options": {
+  "layout": "grouped",
+  "locale": "ko-KR",
+  "highlight": "M1+평년 혼합 (최종)",
+  "showLabels": true,
+  "format": {
+   "minimumFractionDigits": 2,
+   "maximumFractionDigits": 2
+  }
+ },
+ "card": {
+  "title": "강수 주별의 리드별 숙련도",
+  "subtitle": "기후값 대비 CRPSS, 실예측 230회 (공정 CRPS, 달력 월 균형)",
+  "takeaway": "W03 이후 M1은 기후값보다 나쁘다. 평년과 섞으면 W03–W06은 기후값과 구별되지 않는다",
+  "level": "basic",
+  "legend": "auto"
+ }
+}

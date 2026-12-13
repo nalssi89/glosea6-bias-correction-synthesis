@@ -1,0 +1,119 @@
+{
+ "config": "/Users/mac_mini_seoul/Projects/objective_climate_prediction/claude/configs/operational.yaml",
+ "methods": {
+  "t15m_week": "M1",
+  "t15m_mon": "M1",
+  "prcp_week": "M1 k=1",
+  "prcp_mon": "M1"
+ },
+ "dates": {
+  "20220829": {
+   "state_products": [],
+   "state_warnings": [],
+   "qc_pass": true,
+   "warnings": [
+    "prcp week W08: area-mean ensemble sd / normal sd = 1.60 > 1.2"
+   ],
+   "archive_qc_pass": true,
+   "archive_vs_cubes_diff": [],
+   "fit_days": 2424,
+   "normal_days": 2820,
+   "fit_last_day": "2016-11-30",
+   "restricted_qc_pass": true,
+   "restricted_all_outputs_diff": [],
+   "fit_only_members_diff": [],
+   "kma62_files": true,
+   "kma62_qc_pass": true,
+   "pass": true
+  },
+  "20240819": {
+   "state_products": [],
+   "state_warnings": [],
+   "qc_pass": true,
+   "warnings": [
+    "prcp mon M01: area-mean ensemble sd / normal sd = 1.23 > 1.2",
+    "prcp mon M02: area-mean ensemble sd / normal sd = 1.34 > 1.2",
+    "prcp week W06: area-mean ensemble sd / normal sd = 1.53 > 1.2",
+    "prcp week W08: area-mean ensemble sd / normal sd = 1.89 > 1.2"
+   ],
+   "archive_qc_pass": true,
+   "archive_vs_cubes_diff": [],
+   "fit_days": 2664,
+   "normal_days": 3120,
+   "fit_last_day": "2016-11-30",
+   "restricted_qc_pass": true,
+   "restricted_all_outputs_diff": [],
+   "fit_only_members_diff": [],
+   "kma62_files": true,
+   "kma62_qc_pass": true,
+   "pass": true
+  },
+  "20260209": {
+   "state_products": [],
+   "state_warnings": [],
+   "qc_pass": true,
+   "warnings": [
+    "prcp week W04: area-mean ensemble sd / normal sd = 1.29 > 1.2",
+    "prcp week W06: area-mean ensemble sd / normal sd = 1.37 > 1.2",
+    "prcp week W07: area-mean ensemble sd / normal sd = 1.26 > 1.2",
+    "t15m mon M03: area-mean ensemble sd / normal sd = 1.23 > 1.2",
+    "t15m week W04: area-mean ensemble sd / normal sd = 1.30 > 1.2"
+   ],
+   "archive_qc_pass": true,
+   "archive_vs_cubes_diff": [],
+   "fit_days": 2862,
+   "normal_days": 3368,
+   "fit_last_day": "2016-05-31",
+   "restricted_qc_pass": true,
+   "restricted_all_outputs_diff": [],
+   "fit_only_members_diff": [],
+   "kma62_files": true,
+   "kma62_qc_pass": true,
+   "pass": true
+  },
+  "20260406": {
+   "state_products": [],
+   "state_warnings": [],
+   "qc_pass": true,
+   "warnings": [
+    "prcp mon M01: area-mean ensemble sd / normal sd = 1.23 > 1.2",
+    "prcp mon M02: area-mean ensemble sd / normal sd = 1.48 > 1.2",
+    "prcp mon M03: area-mean ensemble sd / normal sd = 1.71 > 1.2",
+    "prcp week W04: area-mean ensemble sd / normal sd = 1.33 > 1.2",
+    "t15m mon M02: area-mean ensemble sd / normal sd = 1.28 > 1.2",
+    "t15m week W08: area-mean ensemble sd / normal sd = 1.29 > 1.2"
+   ],
+   "archive_qc_pass": true,
+   "archive_vs_cubes_diff": [],
+   "fit_days": 2976,
+   "normal_days": 3510,
+   "fit_last_day": "2016-07-31",
+   "restricted_qc_pass": true,
+   "restricted_all_outputs_diff": [],
+   "fit_only_members_diff": [],
+   "kma62_files": true,
+   "kma62_qc_pass": true,
+   "pass": true
+  },
+  "20260727": {
+   "state_products": [],
+   "state_warnings": [],
+   "qc_pass": true,
+   "warnings": [
+    "prcp mon M03: area-mean ensemble sd / normal sd = 1.24 > 1.2",
+    "prcp week W04: area-mean ensemble sd / normal sd = 1.24 > 1.2"
+   ],
+   "archive_qc_pass": true,
+   "archive_vs_cubes_diff": [],
+   "fit_days": 2496,
+   "normal_days": 2910,
+   "fit_last_day": "2016-10-31",
+   "restricted_qc_pass": true,
+   "restricted_all_outputs_diff": [],
+   "fit_only_members_diff": [],
+   "kma62_files": true,
+   "kma62_qc_pass": true,
+   "pass": true
+  }
+ }
+}

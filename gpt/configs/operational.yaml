@@ -1,0 +1,23 @@
+seed: 4612
+training: 24
+k: 0
+delay_days: 7
+alignment: auto
+methods:
+  t15m_week: M1
+  t15m_mon: M1
+  prcp_week: M1
+  prcp_mon: M1
+status: verified
+rule_sha: b5d564f3820e02d64bb53a4b5139e3e38fada50f0c07f33714a8fc7d1d153497
+candidate_sha: 84af9ae7185246e10c7d51e07666e162215c8958ebfef7671513ab1d4b014b95
+training_by_product:
+  t15m_week: 30
+  t15m_mon: 24
+  prcp_week: 30
+  prcp_mon: 30
+causal:
+  t15m_week: false
+  t15m_mon: false
+  prcp_week: false
+  prcp_mon: false

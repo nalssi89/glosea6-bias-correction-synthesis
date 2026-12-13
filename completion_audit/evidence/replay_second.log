@@ -1,0 +1,62 @@
+Second pass using 6440 freshly regenerated model files from the first pass.
+2026-12-13 13:34:27 KST   01_run_models
+claude_m1 920 files
+claude_op 920 files
+gpt_m1 920 files
+claude_k1_30 920 files
+claude_30 920 files
+gemini_m1 920 files
+gemini_op 920 files
+230 inits; 0 failures
+2026-12-13 13:34:27 KST   02_score
+claude_m1 t15m week 230 5520
+claude_m1 t15m mon 230 2070
+claude_m1 prcp week 230 5520
+claude_m1 prcp mon 230 2070
+claude_op t15m week 230 5520
+claude_op t15m mon 230 2070
+claude_op prcp week 230 5520
+claude_op prcp mon 230 2070
+claude_k1_30 t15m week 230 5520
+claude_k1_30 t15m mon 230 2070
+claude_k1_30 prcp week 230 5520
+claude_k1_30 prcp mon 230 2070
+claude_30 t15m week 230 5520
+claude_30 t15m mon 230 2070
+claude_30 prcp week 230 5520
+claude_30 prcp mon 230 2070
+gpt_m1 t15m week 230 5520
+gpt_m1 t15m mon 230 2070
+gpt_m1 prcp week 230 5520
+gpt_m1 prcp mon 230 2070
+gemini_m1 t15m week 230 5520
+gemini_m1 t15m mon 230 2070
+gemini_m1 prcp week 230 5520
+gemini_m1 prcp mon 230 2070
+gemini_op t15m week 230 5520
+gemini_op t15m mon 230 2070
+gemini_op prcp week 230 5520
+gemini_op prcp mon 230 2070
+gpt_op t15m week 230 5520
+gpt_op t15m mon 230 2070
+gpt_op prcp week 230 5520
+gpt_op prcp mon 230 2070
+2026-12-13 13:35:41 KST   03_analyze
+K1 False CUM False T30 {('t15m', 'week'): True, ('t15m', 'mon'): False, ('prcp', 'week'): True, ('prcp', 'mon'): False} 
+BASE {('t15m', 'week'): 'gpt_op', ('t15m', 'mon'): 'claude_m1', ('prcp', 'week'): 'gpt_op', ('prcp', 'mon'): 'claude_m1'} 
+MIX {('t15m', 'week'): False, ('t15m', 'mon'): False, ('prcp', 'week'): True, ('prcp', 'mon'): False}
+2026-12-13 13:36:45 KST   05_final_product
+t15m week ['gpt_op', 'gemini_op', 'claude_30'] max diff 1.87e-06
+t15m mon ['gpt_m1', 'gemini_m1', 'claude_m1'] max diff 9.75e-07
+prcp week ['gpt_op', 'gemini_op', 'claude_30'] max diff 4.82e-05
+prcp mon ['gpt_m1', 'gemini_m1', 'claude_m1'] max diff 6.88e-05
+2026-12-13 13:36:47 KST   06_report
+README.md 104 blocks
+2026-12-13 13:36:47 KST   04_figures
+Matplotlib is building the font cache; this may take a moment.
+figures ok
+t15m_week_reference ok
+prcp_week_mix ok
+2026-12-13 13:37:00 KST   07_dashboard
+dashboard/index.html 0.46 MB coast 122 4213 border 106
+2026-12-13 13:37:02 KST   done

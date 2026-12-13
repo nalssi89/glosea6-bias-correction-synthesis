@@ -1,0 +1,7 @@
+init,scenario,exit_code,netcdf_count,summary,missing_prob_values,max_probability_sum_error,t15m_week_members,t15m_week_missing_leads,t15m_mon_members,t15m_mon_missing_leads,prcp_week_members,prcp_week_missing_leads,prcp_mon_members,prcp_mon_missing_leads,separate_check_exit,separate_check_message
+20220829,complete,0,4,True,0,5.960464477539063e-08,24,,40,,24,,40,,0,"20220829 예시 4종, 22개 리드의 날짜, 가중치, 육상 확률 검사 통과"
+20240819,complete,0,4,True,0,1.1920928955078125e-07,56,,84,,56,,84,,0,"20240819 예시 4종, 22개 리드의 날짜, 가중치, 육상 확률 검사 통과"
+20260209,complete,0,4,True,0,5.960464477539063e-08,70,,84,,70,,84,,0,"20260209 예시 4종, 22개 리드의 날짜, 가중치, 육상 확률 검사 통과"
+20260406,complete,0,4,True,0,1.1920928955078125e-07,58,,52,,58,,52,,0,"20260406 예시 4종, 22개 리드의 날짜, 가중치, 육상 확률 검사 통과"
+20260727,complete,0,4,True,0,1.1920928955078125e-07,70,,84,,70,,84,,0,"20260727 예시 4종, 22개 리드의 날짜, 가중치, 육상 확률 검사 통과"
+20260727,missing_prcp_week_W03,0,4,True,1209,1.1920928955078125e-07,70,,84,,70,W03,84,,1,검사 실패 — 주별 강수 혼합 가중치가 W01–W08에 각 한 행씩 필요합니다. / prcp_week/W03 육상 확률 결측 1209개 / prcp_week/W03 가중치 불일치

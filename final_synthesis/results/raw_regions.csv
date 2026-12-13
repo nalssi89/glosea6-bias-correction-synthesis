@@ -1,0 +1,25 @@
+product,leads,region,raw_crpss_r0,final_crpss_r0,final_note
+t15m_week,W03,all,-0.012661,0.19402,
+t15m_week,W03,south,0.039257,0.20238,
+t15m_week,W03,north,-0.050513,0.18792,
+t15m_week,W03-W06,all,-0.072709,0.15041,
+t15m_week,W03-W06,south,-0.016734,0.15858,
+t15m_week,W03-W06,north,-0.11364,0.14443,
+t15m_mon,M01,all,-0.16354,0.33616,
+t15m_mon,M01,south,-0.066601,0.36074,
+t15m_mon,M01,north,-0.23493,0.31805,
+t15m_mon,M01-M03,all,-0.19543,0.3098,
+t15m_mon,M01-M03,south,-0.09458,0.33378,
+t15m_mon,M01-M03,north,-0.26949,0.29219,
+prcp_week,W03,all,-0.033306,0.00034097,
+prcp_week,W03,south,-0.043377,-0.018182,M1 (혼합 전)
+prcp_week,W03,north,-0.023034,-0.0053782,M1 (혼합 전)
+prcp_week,W03-W06,all,-0.044011,-0.0022998,
+prcp_week,W03-W06,south,-0.049161,-0.023729,M1 (혼합 전)
+prcp_week,W03-W06,north,-0.038725,-0.01232,M1 (혼합 전)
+prcp_mon,M01,all,-0.148,-0.0065111,
+prcp_mon,M01,south,-0.087036,0.0089253,
+prcp_mon,M01,north,-0.20793,-0.021683,
+prcp_mon,M01-M03,all,-0.16107,0.0045301,
+prcp_mon,M01-M03,south,-0.097683,0.00998,
+prcp_mon,M01-M03,north,-0.2236,-0.00084576,

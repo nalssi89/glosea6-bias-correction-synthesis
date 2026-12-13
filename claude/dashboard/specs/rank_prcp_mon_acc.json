@@ -1,0 +1,92 @@
+{
+ "type": "bar",
+ "data": [
+  {
+   "기법": "M1 평균편차",
+   "실험 B ACC": 0.2671
+  },
+  {
+   "기법": "M5_dq Pre_Task식",
+   "실험 B ACC": 0.2666
+  },
+  {
+   "기법": "M3_dq EQM",
+   "실험 B ACC": 0.2628
+  },
+  {
+   "기법": "M5 Pre_Task식",
+   "실험 B ACC": 0.2624
+  },
+  {
+   "기법": "M3 EQM",
+   "실험 B ACC": 0.2611
+  },
+  {
+   "기법": "M1_k1 평균편차",
+   "실험 B ACC": 0.2588
+  },
+  {
+   "기법": "M6_dq QDM",
+   "실험 B ACC": 0.2565
+  },
+  {
+   "기법": "M6 QDM",
+   "실험 B ACC": 0.2565
+  },
+  {
+   "기법": "M2 MVA",
+   "실험 B ACC": 0.2499
+  },
+  {
+   "기법": "M4 모수QM",
+   "실험 B ACC": 0.2492
+  },
+  {
+   "기법": "M4_dq 모수QM",
+   "실험 B ACC": 0.2489
+  },
+  {
+   "기법": "M10 결합",
+   "실험 B ACC": 0.2372
+  },
+  {
+   "기법": "M7w_sn 회귀",
+   "실험 B ACC": 0.2367
+  },
+  {
+   "기법": "M7w 회귀",
+   "실험 B ACC": 0.2362
+  },
+  {
+   "기법": "M8w_sn EMOS",
+   "실험 B ACC": 0.1537
+  },
+  {
+   "기법": "M8_sn EMOS",
+   "실험 B ACC": 0.152
+  },
+  {
+   "기법": "M0 RAW",
+   "실험 B ACC": 0.1144
+  }
+ ],
+ "encoding": {
+  "x": "기법",
+  "y": "실험 B ACC"
+ },
+ "options": {
+  "locale": "ko-KR",
+  "height": 444,
+  "format": {
+   "maximumFractionDigits": 3
+  },
+  "highlight": "M1 평균편차",
+  "orientation": "horizontal"
+ },
+ "card": {
+  "title": "강수 · 3개월 전망 (월별 M01–M03) · 실험 B ACC",
+  "subtitle": "목표 리드, 운영 기법 강조",
+  "takeaway": "운영 M1 1위 / 17개, 1위 M1 +0.267",
+  "level": "basic"
+ }
+}

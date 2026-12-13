@@ -1,0 +1,45 @@
+pairs 128084
+archive Counter({24: 218, 30: 12}) {'week': 6277, 'mon': 370}
+2016 spill 52 Counter({'M03': 52, 'M02': 34, 'W08': 31, 'W07': 27, 'W06': 23, 'W05': 19, 'M01': 18, 'W04': 15, 'W03': 11, 'W02': 7, 'W01': 3}) 240 20170331 normal year spill 24 [('20221107', 'W08', '20221226'), ('20221114', 'W07', '20221226')]
+('HCST', 'week') Counter({'total': 105041664, 'clean': 15288587, 'raw': 14993462}) raw/clean % 14.2738 14.5548
+('HCST', 'mon') Counter({'total': 39390624, 'clean': 1363921, 'raw': 255842}) raw/clean % 0.6495 3.4626
+('FCST', 'week') Counter({'total': 35870016, 'clean': 10351079, 'raw': 10349456, 'clean_tie': 608293, 'raw_tie': 608219, 'raw_all': 361, 'clean_all': 361, 'raw_domain': 1, 'clean_domain': 1}) raw/clean % 28.8527 28.8572
+('FCST', 'mon') Counter({'total': 19592664, 'clean': 1796877, 'raw': 1711649, 'clean_tie': 95296, 'raw_tie': 92979, 'raw_all': 0, 'raw_domain': 0, 'clean_all': 0, 'clean_domain': 0}) raw/clean % 8.7362 9.1712
+Stage 1a ['20240101', '20240129', '20240226', '20240325', '20240422', '20240520', '20240617', '20240715', '20240812', '20240909', '20241007', '20241104', '20241202', '20241230']
+W Counter({56: 173, 28: 31, 70: 24, 58: 1, 24: 1}) issues with remainder 229
+M Counter({84: 197, 42: 31, 52: 1, 40: 1}) issues with remainder 229
+A-T W01-02 24 obs, model, diff [0.6146029  0.78294192] 0.1683390209798148 months [0.64073725 0.83761919] 0.19688193956673328
+A-T W03-06 48 obs, model, diff [0.64436055 0.91125364] 0.26689309233419045 months [0.6158851  0.91517855] 0.29929345593963974
+A-T W07-08 24 obs, model, diff [0.64698711 0.856668  ] 0.2096808912528697 months [0.56123031 0.83872671] 0.27749639537109316
+A-T M01-03 36 obs, model, diff [0.5327647  0.83702539] 0.30426068703040077 months [0.53225097 0.83175917] 0.29950820535680833
+W01 Stage 1a months 12 A-T months ['05', '06', '07']
+W02 Stage 1a months 12 A-T months ['05', '06', '07', '08']
+W03 Stage 1a months 12 A-T months ['05', '06', '07', '08']
+W04 Stage 1a months 12 A-T months ['06', '07', '08']
+W05 Stage 1a months 12 A-T months ['06', '07', '08']
+W06 Stage 1a months 12 A-T months ['06', '07', '08']
+W07 Stage 1a months 12 A-T months ['06', '07', '08', '09']
+W08 Stage 1a months 12 A-T months ['06', '07', '08', '09']
+M01 Stage 1a months 12 A-T months ['06', '07', '08']
+M02 Stage 1a months 12 A-T months ['07', '08', '09']
+M03 Stage 1a months 12 A-T months ['08', '09', '10']
+5.5 t15m W01-02 fair CRPSS vs empirical/fair 0.40181 0.3758
+5.5 temperature M1 M5 M7 vs Gaussian [0.39259 0.36842 0.40513] vs empirical [0.40181 0.37801 0.41416]
+5.6 temperature M1 vs Gaussian 0.42601
+5.6 W01-02 34 warming obs, model 0.61761 0.7046 M1 CRPSS fair/empirical vs empirical 0.42997 0.38906
+5.5 t15m W03-06 fair CRPSS vs empirical/fair 0.04828 0.0069
+5.5 temperature M1 M5 M7 vs Gaussian [ 0.03372 -0.00287  0.04351] vs empirical [0.04828 0.01225 0.05792]
+5.6 temperature M1 vs Gaussian -0.04146
+5.6 W03-06 68 warming obs, model 0.61463 0.98624 M1 CRPSS fair/empirical vs empirical -0.03701 -0.11407
+5.5 t15m W07-08 fair CRPSS vs empirical/fair 0.02482 -0.01758
+5.5 temperature M1 M5 M7 vs Gaussian [ 0.00998 -0.02062  0.0141 ] vs empirical [ 0.02482 -0.00532  0.02888]
+5.6 temperature M1 vs Gaussian -0.13543
+5.6 W07-08 34 warming obs, model 0.52064 0.93114 M1 CRPSS fair/empirical vs empirical -0.13421 -0.21666
+5.5 t15m M01-03 fair CRPSS vs empirical/fair 0.05629 0.01526
+5.5 temperature M1 M5 M7 vs Gaussian [0.04156 0.00201 0.06337] vs empirical [0.05629 0.01734 0.07776]
+5.6 temperature M1 vs Gaussian -0.17667
+5.6 M01-03 51 warming obs, model 0.44281 0.85067 M1 CRPSS fair/empirical vs empirical -0.16591 -0.22693
+5.5 prcp W01-02 fair CRPSS vs empirical/fair 0.18622 0.15084
+5.5 prcp W03-06 fair CRPSS vs empirical/fair 0.00222 -0.04117
+5.5 prcp W07-08 fair CRPSS vs empirical/fair -0.01029 -0.05422
+5.5 prcp M01-03 fair CRPSS vs empirical/fair -0.04083 -0.08608

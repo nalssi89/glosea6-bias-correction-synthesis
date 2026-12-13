@@ -1,0 +1,16 @@
+[project]
+name = "ocp"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy", "scipy", "netCDF4", "PyYAML", "pandas", "pyarrow", "matplotlib"]
+[dependency-groups]
+dev = ["pytest"]
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[project.scripts]
+ocp-correct = "ocp.pipeline.cli:main"
+ocp-run = "ocp.pipeline.run:main"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

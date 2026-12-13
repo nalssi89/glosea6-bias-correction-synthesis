@@ -1,0 +1,1513 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GloSea6 한반도 편의보정: 세 구현(Claude·Gemini·GPT) 종합 최종 결과</title><style>
+:root{--bg:#F3F5F8;--card:#fff;--ink:#14171B;--ink2:#5D6570;--line:rgba(20,23,27,.09);--grid:#E6E9ED;--accent:#0B8FD8;--raw:#8E5BB5}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top b{font-size:15px;margin-right:6px}.top a{font-size:13.5px;color:var(--ink);text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.top a.on{background:var(--ink);color:#fff;border-color:var(--ink)}.top a.gh{margin-left:auto}
+.top details{position:relative}.top summary{list-style:none;cursor:pointer;font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.top summary::-webkit-details-marker{display:none}.top details[open] .menu{display:flex}
+.menu{display:none;position:absolute;top:36px;left:0;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);min-width:200px}
+.menu a{border:0;border-radius:8px}.menu a:hover{background:var(--bg)}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+nav.toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:13px}
+nav.toc ul{list-style:none;margin:0;padding-left:10px}nav.toc>div>ul{padding-left:0}nav.toc a{color:var(--ink2);text-decoration:none;display:block;padding:2px 4px;border-radius:6px}
+nav.toc a:hover,nav.toc a.cur{color:var(--ink);background:var(--bg)}nav.toc .t{font-weight:700;margin:0 4px 6px;color:var(--ink)}
+main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 38px;min-width:0}
+main h1{font-size:28px;line-height:1.3;margin:0 0 12px}main h2{font-size:22px;margin:38px 0 10px;padding-top:12px;border-top:1px solid var(--grid)}
+main h3{font-size:17px;margin:26px 0 8px}main h4{font-size:15px}
+main a{color:#0A6FB0}main img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+main table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;display:block;overflow-x:auto;max-width:100%;margin:10px 0 16px}
+main th,main td{border-bottom:1px solid var(--grid);padding:6px 10px;vertical-align:top}main th{background:#F7F9FB;text-align:left;white-space:nowrap}
+main{overflow-wrap:anywhere}main code{overflow-wrap:anywhere;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+main pre{background:#0F1720;color:#E6EDF3;padding:14px 16px;border-radius:10px;overflow:auto;font-size:12.5px;line-height:1.55}main pre code{background:none;color:inherit;padding:0;overflow-wrap:normal}
+main blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--accent);background:#F4F9FD;border-radius:6px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:6px 0 22px}
+.hero a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(180deg,#fff,#F7FAFD)}
+.hero a b{display:block;font-size:15px;margin-bottom:3px}.hero a span{font-size:12.5px;color:var(--ink2)}.hero a:hover{border-color:var(--accent)}
+footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}main{padding:20px 16px}.top a.gh{margin-left:0}}
+</style></head><body><div class="top"><div class="in"><b>GloSea6 편의보정</b><a href="../index.html" class="">종합 문서</a><a href="../dashboard/index.html">검증 대시보드</a><a href="../dashboard/index.html#raw">원시 대 보정</a><details><summary>세부 문서 ▾</summary><div class="menu"><a href="final_synthesis.html">종합 검증 보고서</a><a href="implementation_plan.html">구현계획서 v4.6</a><a href="claude_report.html">Claude 구현 보고서</a><a href="gemini_report.html">Gemini 구현 보고서</a><a href="gpt_report.html">GPT 구현 보고서</a><a href="completion_audit.html">완결성 점검</a><a href="era5_asos.html">관측 자료 설명</a></div></details><a class="gh" href="https://github.com/nalssi89/glosea6-bias-correction-synthesis">GitHub 저장소</a></div></div><div class="wrap"><nav class="toc"><div class="t">종합 검증 보고서</div><div class="toc">
+<ul>
+<li><a href="#1-결론">1. 결론</a></li>
+<li><a href="#2-두-버전의-문제와-이-종합판의-처리">2. 두 버전의 문제와 이 종합판의 처리</a></li>
+<li><a href="#3-방법">3. 방법</a></li>
+<li><a href="#4-세-구현의-일치">4. 세 구현의 일치</a></li>
+<li><a href="#5-최종-설정의-리드별-숙련도">5. 최종 설정의 리드별 숙련도</a><ul>
+<li><a href="#기온-주별-m1-학습-30년">기온 주별 (M1, 학습 30년)</a></li>
+<li><a href="#기온-월별-m1-학습-24년">기온 월별 (M1, 학습 24년)</a></li>
+<li><a href="#강수-주별-m1기후값-혼합-학습-30년">강수 주별 (M1+기후값 혼합, 학습 30년)</a></li>
+<li><a href="#강수-월별-m1-학습-24년">강수 월별 (M1, 학습 24년)</a></li>
+<li><a href="#원시-예측raw-대비">원시 예측(RAW) 대비</a></li>
+</ul>
+</li>
+<li><a href="#6-설정-판정">6. 설정 판정</a></li>
+<li><a href="#7-세-구현의-다른-기법">7. 세 구현의 다른 기법</a></li>
+<li><a href="#8-확률-예보의-신뢰도">8. 확률 예보의 신뢰도</a></li>
+<li><a href="#9-구간별-숙련도-m1">9. 구간별 숙련도 (M1)</a></li>
+<li><a href="#10-민감도">10. 민감도</a></li>
+<li><a href="#11-최근-발행분-예시-20260727">11. 최근 발행분 예시 (20260727)</a></li>
+<li><a href="#12-한계와-남은-검증">12. 한계와 남은 검증</a></li>
+<li><a href="#13-파일과-재현-방법">13. 파일과 재현 방법</a></li>
+<li><a href="#14-완결성-점검-반영-내역">14. 완결성 점검 반영 내역</a></li>
+</ul>
+</div>
+</nav><main><h1 id="glosea6-한반도-편의보정-세-구현claudegeminigpt-종합-최종-결과">GloSea6 한반도 편의보정: 세 구현(Claude·Gemini·GPT) 종합 최종 결과</h1>
+<p>2026-12-13 작성. 실예측 230회(2022-03-07 ~ 2026-07-27 발행)를 ERA5(KST, 0.25°, 육상 403격자)로 검증했다. 같은 날 <a href="completion_audit.html">완결성 점검</a>의 지적을 반영해 고쳤다(14절).</p>
+<h2 id="1-결론">1. 결론</h2>
+<p><strong>네 상품 모두 M1(평균편차 보정, k=0)을 적용한다. 강수 주별만 삼분위 확률을 평년 확률과 섞어 낸다.</strong></p>
+<table>
+<thead>
+<tr>
+<th>상품</th>
+<th>기법</th>
+<th>학습 기간</th>
+<th>확률 산출</th>
+<th>최우선 리드의 숙련도 (CRPSS, 90% 구간)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별</td>
+<td>M1</td>
+<td>1993–2022 (30년 과거재현이 없는 발행분은 1993–2016)</td>
+<td>멤버 비율</td>
+<td>W03: 추세 기후값 대비 +0.089 [+0.046, +0.132]</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M1</td>
+<td>1993–2016</td>
+<td>멤버 비율</td>
+<td>M01: 추세 기후값 대비 +0.120 [+0.045, +0.203]</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>M1</td>
+<td>1993–2022 (없으면 1993–2016)</td>
+<td>멤버 비율과 평년 확률의 혼합</td>
+<td>W03: 기후값 대비 +0.000 [-0.012, +0.011]</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M1</td>
+<td>1993–2016</td>
+<td>멤버 비율</td>
+<td>M01: 기후값 대비 -0.007 [-0.032, +0.023]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>세 구현의 M1 산출은 같다.</strong> 같은 설정에서 발행분·리드별 공정 CRPS의 차이가 기온 0.00001 ℃, 강수 0.00001 mm 이하다(4절).</li>
+<li><strong>기온은 W03과 M01에서 추세 기후값보다 유의하게 좋다.</strong> 고정 기후값(1991–2020) 대비 CRPSS는 W03 +0.194, M01 +0.336이고, 온난화 추세를 반영한 기후값 대비로는 +0.089, +0.120이다. W04 이후와 M02 이후는 추세 기후값 대비 구간에 0이 들어간다(5절). 재표집에서 뽑힌 횟수를 보존해도 W03 [+0.040, +0.137]과 M01 [+0.012, +0.215]의 구간은 0보다 위다. 묶음은 그 방식에서 W03–W06 [-0.006, +0.083], M01–M03 [-0.001, +0.159]로 구간이 0을 포함한다. 묶음의 개선은 최우선 리드만큼 확실하지 않다(10절).</li>
+<li><strong>강수 주별은 CRPSS로 보면 W01·W02에서만 기후값보다 좋다.</strong> 평년 혼합 후 CRPSS는 W01 +0.278, W02 +0.088이고 이 리드들만 90% 구간이 0보다 위다. W03은 CRPSS +0.000 [-0.012, +0.011]로 기후값과 구별되지 않는다. 삼분위 확률만 채점하는 RPSS로는 W03이 +0.012 [+0.002, +0.021]로 구간이 0보다 위다. 강수의 예측 기술은 지표와 리드를 함께 적어야 한다(5절).</li>
+<li><strong>M1만 쓰면 강수 주별 W03–W06은 기후값보다 나쁘다</strong>(-0.018 [-0.032, -0.005]). 평년 확률과 섞으면 W03–W06 묶음은 기후값과 구별되지 않는다(-0.002 [-0.007, +0.002]). 다만 W07은 혼합 후에도 -0.005 [-0.009, -0.001]로 기후값보다 조금 나쁘다. 혼합이 모든 리드에서 기후값 수준을 보장하지는 않는다. 최근 발행분의 평년 가중은 W03 0.65, W04–W08 0.90~1.00이다.</li>
+<li><strong>강수 월별은 기후값과 차이가 없다</strong>(M01 -0.007 [-0.032, +0.023]). M1을 내되 평년 예측을 함께 제시한다.</li>
+<li><strong>M1보다 유의하게 좋은 기법은 없다.</strong> 세 구현이 저장한 다른 기법 27종의 비교 262건 중 같은 채점 조건에서 M1보다 유의하게 좋은 것은 0건이다(7절).</li>
+<li><strong>강수 주별 누적 학습은 규칙의 조건을 통과했지만 설정에 넣지 않았다.</strong> 실제 누적 적합의 CRPS는 W03–W06에서 고정 적합보다 낮다(-0.22% [-0.41, -0.05]). 효과가 작고 Holm 보정 p가 0.23이며, 평년 혼합 뒤에는 고정 적합과의 차이가 -0.007% [-0.028, +0.014]로 불확실하다. 새 발행분으로 다시 판정한다(6절).</li>
+<li><strong>영역 확률은 멤버별 영역평균으로 계산한다.</strong> 격자 확률을 평균한 값과 다르고, 가장 큰 범주가 바뀌는 리드가 있다(11절).</li>
+<li><strong>이 결과는 사후 분석이다.</strong> 같은 230회가 이미 여러 번 비교에 쓰였다. 2026-08 이후 발행분으로 다시 확인해야 한다. 그때까지 운영 인수는 보류한다(12절).</li>
+</ul>
+<p>설정 파일은 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/config/final_method.yaml">config/final_method.yaml</a>, 평가 규칙은 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/config/evaluation_rule.yaml">config/evaluation_rule.yaml</a>이다.</p>
+<h2 id="2-두-버전의-문제와-이-종합판의-처리">2. 두 버전의 문제와 이 종합판의 처리</h2>
+<table>
+<thead>
+<tr>
+<th>문제</th>
+<th>어느 버전</th>
+<th>종합판의 처리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기법마다 채점 조건이 달랐다. 무작위 멤버(M1)는 표본 잡음만큼 불리했다</td>
+<td>현재(실험 B), 지난주(B1 대 회귀)</td>
+<td>예측과 기준 모두 공정 CRPS로 채점. 분포형 기법의 저장 점수는 M1의 공정 CRPS와 비교</td>
+</tr>
+<tr>
+<td>기준 기후값이 약했다 (30개 값을 그대로 채점)</td>
+<td>현재</td>
+<td>기준도 공정 CRPS로 채점. 기준 CRPS가 2~3% 낮아져 숙련도가 그만큼 엄격해진다</td>
+</tr>
+<tr>
+<td>추세 기준이 약했다. 강수의 추세 기준 숙련도는 의미가 없었다</td>
+<td>현재</td>
+<td>지난주의 추세 기후값 방식을 발행 시점에 얻을 수 있는 관측만으로 다시 구현(R1). 기온에만 적용</td>
+</tr>
+<tr>
+<td>달력 월 균형이 없었다</td>
+<td>지난주</td>
+<td>달력 월 균형 집계. 단순 평균은 민감도로 확인</td>
+</tr>
+<tr>
+<td>신뢰구간이 좁았다 (발행 연월 블록, 발행 1회 블록)</td>
+<td>지난주, 현재(Claude)</td>
+<td>발행 8회 순환 블록. 4회와 13회로 민감도 확인</td>
+</tr>
+<tr>
+<td>검증 기간에서 기법을 골랐고 사전 등록이 약했다</td>
+<td>둘 다</td>
+<td>규칙을 채점 전에 파일로 고정. 기준은 세 구현 공통 M1, 판정은 네 가지뿐. 사후 분석임을 밝힘</td>
+</tr>
+<tr>
+<td>사전 기준을 통과하지 못한 기법을 권고했다</td>
+<td>지난주</td>
+<td>규칙을 통과한 변경만 채택</td>
+</tr>
+<tr>
+<td>운영 설정이 구현마다 달랐다 (k, 학습 연수, 누적 학습)</td>
+<td>현재</td>
+<td>세 구현의 운영 산출을 같은 채점기로 직접 비교해 하나로 정함(6절). 누적 학습은 어느 운영 명령에도 없어 Gemini의 실험 C 경로로 따로 계산</td>
+</tr>
+<tr>
+<td>확률 예보의 신뢰도가 선정에 없었다</td>
+<td>현재</td>
+<td>신뢰도 기울기와 80% 구간 포함률을 리드별로 보고하고, 평년과의 혼합을 판정(8절)</td>
+</tr>
+<tr>
+<td>강수 W03 이후에 기후값보다 나쁜 예측을 그대로 냈다</td>
+<td>현재 (지난주는 50:50 고정 혼합)</td>
+<td>과거 발행분으로 정한 가중으로 평년 확률과 혼합</td>
+</tr>
+<tr>
+<td>교차검증과 실시간의 계산식·앙상블 크기가 달랐다</td>
+<td>둘 다</td>
+<td>판정은 실예측 230회만으로 함. 과거재현은 M1의 편차 계산에만 씀</td>
+</tr>
+<tr>
+<td>관측 평년 연도 오류</td>
+<td>지난주 (정정됨)</td>
+<td>공통 채점기가 세 구현의 저장 평년 점수를 그대로 재현하는지 대조(차이 0)</td>
+</tr>
+</tbody>
+</table>
+<p>추세를 보존하는 회귀(지난주의 <code>regM</code> 방식)는 넣지 않았다. 세 구현 어디에도 없는 기법이고, 지난주 결과에서 M1 대비 우위(주별 +1.9%, 월별 +2.9%)가 멤버 표본 잡음 크기(1.4~1.8%)와 비슷했다. M1은 모형의 온난화를 그대로 유지하므로 추세 손실 문제가 없다.</p>
+<h2 id="3-방법">3. 방법</h2>
+<ul>
+<li><strong>예측</strong>: 각 구현의 운영 명령(<code>ocp-correct</code>)을 230회 발행분에 실행해 0.25° 격자의 보정 멤버를 얻었다. 구현 폴더는 바꾸지 않았다.</li>
+<li>기준 묶음: 세 구현 모두 M1, k=0, 학습 1993–2016.</li>
+<li>운영 묶음: 각 구현의 운영 설정. Claude는 강수 주별 k=1, Gemini는 30년 학습, GPT는 30년 학습(기온 월별만 24년). Gemini 설정에는 강수 주별 누적 학습이 켜져 있지만 운영 명령이 이 옵션을 읽지 않는다. 따라서 Gemini 운영 묶음은 고정 적합이다.</li>
+<li><strong>누적 학습</strong>: Gemini의 실험 C 경로(<code>runner.evaluate_exp_b</code>, <code>cumulative_equal</code>)로 같은 230회를 고정 적합과 누적 적합으로 각각 계산했다(<a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/01b_cumulative.py">src/01b_cumulative.py</a>). 누적 적합은 목표 종료 + 7일이 발행일보다 앞선 과거 발행분 중 같은 리드, 같은 달력 월의 사례를 연도별로 묶어 학습에 더한다. 학습 연수는 최종 설정과 같이 앞 218회 24년, 뒤 12회 30년이다. 30년 구간에서는 2022년 사례를 빼 이중 학습을 막는다. 이 경로의 고정 적합은 운영 명령의 산출과 발행분·리드별 CRPS 차이가 0.00001 mm 이하로 같다.</li>
+<li><strong>채점</strong>: 한 채점기(<a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/02_score.py">src/02_score.py</a>)가 모든 묶음을 같은 관측, 같은 기준값, 같은 점수식으로 채점한다.</li>
+<li><strong>기준 R0</strong>: 1991–2020 같은 달력 구간의 30개 값. 세 구현과 같은 정의이고 공정 CRPS로 채점한다.</li>
+<li><strong>기준 R1</strong> (기온): R0 표본에서 추세를 빼고 목표 시점의 추세값을 더한다. 추세는 육상 평균 월 편차의 연중 공통 선형 추세이고, 발행일 7일 전까지 끝난 달만 쓴다.</li>
+<li><strong>집계</strong>: 리드별로 달력 월 균형 평균(목표 시작월별 평균의 12개월 평균). 묶음은 W03–W06, M01–M03.</li>
+<li><strong>구간</strong>: 쌍대 순환 블록 부트스트랩(발행 8회 블록, 2,000회), 90% 구간. 재표집한 발행분은 같은 목표 기간끼리 먼저 평균한다. 그래서 한 목표 기간이 여러 번 뽑혀도 한 번만 반영되고, 구간이 통상의 부트스트랩보다 좁다. 뽑힌 횟수를 보존한 구간을 6절과 10절에 함께 적는다.</li>
+<li><strong>판정 규칙</strong>: 설정을 바꾸려면 핵심 묶음에서 기준보다 유의하게 좋고(구간 상한 &lt; 0), W03 또는 M01에서 나쁘지 않아야 한다(구간 상한 &lt; +2%).</li>
+</ul>
+<h2 id="4-세-구현의-일치">4. 세 구현의 일치</h2>
+<table>
+<thead>
+<tr>
+<th>상품</th>
+<th style="text-align: right;">기준 묶음: 구현 간 차이</th>
+<th style="text-align: right;">30년 학습 묶음: 구현 간 차이</th>
+<th style="text-align: right;">저장 CRPS 대 재채점</th>
+<th style="text-align: right;">Claude 저장 공정 CRPS 대 재채점</th>
+<th style="text-align: right;">저장 평년 CRPS 대 재채점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0.00005</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">0.0004</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>값은 발행분·리드별 영역 평균 CRPS 차이의 최댓값이다(기온 ℃, 강수 mm). 저장 점수는 소수 4~6자리로 반올림돼 있다.</li>
+<li>세 구현은 독립적으로 작성됐지만 같은 설정에서는 같은 보정장을 낸다. 따라서 어느 구현을 써도 된다.</li>
+<li>전체 표: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/agreement.csv">results/agreement.csv</a></li>
+</ul>
+<h2 id="5-최종-설정의-리드별-숙련도">5. 최종 설정의 리드별 숙련도</h2>
+<p><img alt="리드별 숙련도" src="../final_synthesis/charts/lead_skill.png" /></p>
+<h3 id="기온-주별-m1-학습-30년">기온 주별 (M1, 학습 30년)</h3>
+<table>
+<thead>
+<tr>
+<th>리드</th>
+<th style="text-align: right;">CRPS (℃)</th>
+<th style="text-align: right;">CRPSS: 고정 기후값 R0</th>
+<th style="text-align: right;">CRPSS: 추세 기후값 R1</th>
+<th style="text-align: right;">RPSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W03</strong></td>
+<td style="text-align: right;">1.126</td>
+<td style="text-align: right;">+0.194 [+0.139, +0.246]</td>
+<td style="text-align: right;">+0.089 [+0.046, +0.132]</td>
+<td style="text-align: right;">+0.269 [+0.197, +0.341]</td>
+</tr>
+<tr>
+<td>W03-W06</td>
+<td style="text-align: right;">1.189</td>
+<td style="text-align: right;">+0.150 [+0.099, +0.200]</td>
+<td style="text-align: right;">+0.038 [+0.001, +0.078]</td>
+<td style="text-align: right;">+0.226 [+0.155, +0.297]</td>
+</tr>
+<tr>
+<td>W01</td>
+<td style="text-align: right;">0.506</td>
+<td style="text-align: right;">+0.637 [+0.606, +0.666]</td>
+<td style="text-align: right;">+0.590 [+0.555, +0.621]</td>
+<td style="text-align: right;">+0.677 [+0.642, +0.711]</td>
+</tr>
+<tr>
+<td>W02</td>
+<td style="text-align: right;">0.906</td>
+<td style="text-align: right;">+0.351 [+0.307, +0.392]</td>
+<td style="text-align: right;">+0.266 [+0.224, +0.304]</td>
+<td style="text-align: right;">+0.409 [+0.356, +0.457]</td>
+</tr>
+<tr>
+<td>W04</td>
+<td style="text-align: right;">1.215</td>
+<td style="text-align: right;">+0.131 [+0.071, +0.189]</td>
+<td style="text-align: right;">+0.017 [-0.030, +0.066]</td>
+<td style="text-align: right;">+0.210 [+0.125, +0.295]</td>
+</tr>
+<tr>
+<td>W05</td>
+<td style="text-align: right;">1.222</td>
+<td style="text-align: right;">+0.129 [+0.072, +0.186]</td>
+<td style="text-align: right;">+0.013 [-0.028, +0.058]</td>
+<td style="text-align: right;">+0.203 [+0.125, +0.281]</td>
+</tr>
+<tr>
+<td>W06</td>
+<td style="text-align: right;">1.194</td>
+<td style="text-align: right;">+0.148 [+0.093, +0.201]</td>
+<td style="text-align: right;">+0.034 [-0.006, +0.076]</td>
+<td style="text-align: right;">+0.222 [+0.144, +0.295]</td>
+</tr>
+<tr>
+<td>W07</td>
+<td style="text-align: right;">1.191</td>
+<td style="text-align: right;">+0.147 [+0.094, +0.200]</td>
+<td style="text-align: right;">+0.036 [-0.001, +0.076]</td>
+<td style="text-align: right;">+0.221 [+0.145, +0.300]</td>
+</tr>
+<tr>
+<td>W08</td>
+<td style="text-align: right;">1.205</td>
+<td style="text-align: right;">+0.133 [+0.076, +0.190]</td>
+<td style="text-align: right;">+0.022 [-0.019, +0.063]</td>
+<td style="text-align: right;">+0.201 [+0.124, +0.280]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="기온-월별-m1-학습-24년">기온 월별 (M1, 학습 24년)</h3>
+<table>
+<thead>
+<tr>
+<th>리드</th>
+<th style="text-align: right;">CRPS (℃)</th>
+<th style="text-align: right;">CRPSS: 고정 기후값 R0</th>
+<th style="text-align: right;">CRPSS: 추세 기후값 R1</th>
+<th style="text-align: right;">RPSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M01</strong></td>
+<td style="text-align: right;">0.673</td>
+<td style="text-align: right;">+0.336 [+0.253, +0.418]</td>
+<td style="text-align: right;">+0.120 [+0.045, +0.203]</td>
+<td style="text-align: right;">+0.453 [+0.357, +0.552]</td>
+</tr>
+<tr>
+<td>M01-M03</td>
+<td style="text-align: right;">0.693</td>
+<td style="text-align: right;">+0.310 [+0.249, +0.375]</td>
+<td style="text-align: right;">+0.083 [+0.026, +0.146]</td>
+<td style="text-align: right;">+0.448 [+0.374, +0.532]</td>
+</tr>
+<tr>
+<td>M02</td>
+<td style="text-align: right;">0.699</td>
+<td style="text-align: right;">+0.300 [+0.224, +0.377]</td>
+<td style="text-align: right;">+0.070 [-0.003, +0.144]</td>
+<td style="text-align: right;">+0.449 [+0.357, +0.544]</td>
+</tr>
+<tr>
+<td>M03</td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">+0.293 [+0.216, +0.369]</td>
+<td style="text-align: right;">+0.057 [-0.019, +0.127]</td>
+<td style="text-align: right;">+0.442 [+0.348, +0.543]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="강수-주별-m1기후값-혼합-학습-30년">강수 주별 (M1+기후값 혼합, 학습 30년)</h3>
+<table>
+<thead>
+<tr>
+<th>리드</th>
+<th style="text-align: right;">CRPS (mm)</th>
+<th style="text-align: right;">CRPSS: 기후값 R0</th>
+<th style="text-align: right;">RPSS</th>
+<th style="text-align: right;">M1만 썼을 때 CRPSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W03</strong></td>
+<td style="text-align: right;">12.44</td>
+<td style="text-align: right;">+0.000 [-0.012, +0.011]</td>
+<td style="text-align: right;">+0.012 [+0.002, +0.021]</td>
+<td style="text-align: right;">-0.012 [-0.041, +0.015]</td>
+</tr>
+<tr>
+<td>W03-W06</td>
+<td style="text-align: right;">12.41</td>
+<td style="text-align: right;">-0.002 [-0.007, +0.002]</td>
+<td style="text-align: right;">+0.005 [+0.002, +0.008]</td>
+<td style="text-align: right;">-0.018 [-0.032, -0.005]</td>
+</tr>
+<tr>
+<td>W01</td>
+<td style="text-align: right;">9.04</td>
+<td style="text-align: right;">+0.278 [+0.244, +0.311]</td>
+<td style="text-align: right;">+0.339 [+0.305, +0.372]</td>
+<td style="text-align: right;">+0.286 [+0.251, +0.319]</td>
+</tr>
+<tr>
+<td>W02</td>
+<td style="text-align: right;">11.40</td>
+<td style="text-align: right;">+0.088 [+0.058, +0.118]</td>
+<td style="text-align: right;">+0.119 [+0.092, +0.146]</td>
+<td style="text-align: right;">+0.090 [+0.052, +0.126]</td>
+</tr>
+<tr>
+<td>W04</td>
+<td style="text-align: right;">12.42</td>
+<td style="text-align: right;">-0.006 [-0.013, +0.000]</td>
+<td style="text-align: right;">-0.000 [-0.004, +0.003]</td>
+<td style="text-align: right;">-0.023 [-0.045, -0.002]</td>
+</tr>
+<tr>
+<td>W05</td>
+<td style="text-align: right;">12.38</td>
+<td style="text-align: right;">-0.001 [-0.004, +0.002]</td>
+<td style="text-align: right;">+0.004 [-0.000, +0.008]</td>
+<td style="text-align: right;">-0.019 [-0.036, -0.002]</td>
+</tr>
+<tr>
+<td>W06</td>
+<td style="text-align: right;">12.42</td>
+<td style="text-align: right;">-0.002 [-0.007, +0.002]</td>
+<td style="text-align: right;">+0.004 [-0.000, +0.008]</td>
+<td style="text-align: right;">-0.019 [-0.037, -0.001]</td>
+</tr>
+<tr>
+<td>W07</td>
+<td style="text-align: right;">12.44</td>
+<td style="text-align: right;">-0.005 [-0.009, -0.001]</td>
+<td style="text-align: right;">-0.001 [-0.005, +0.002]</td>
+<td style="text-align: right;">-0.031 [-0.050, -0.012]</td>
+</tr>
+<tr>
+<td>W08</td>
+<td style="text-align: right;">12.39</td>
+<td style="text-align: right;">-0.004 [-0.008, +0.001]</td>
+<td style="text-align: right;">-0.001 [-0.005, +0.003]</td>
+<td style="text-align: right;">-0.025 [-0.046, -0.002]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="강수-월별-m1-학습-24년">강수 월별 (M1, 학습 24년)</h3>
+<table>
+<thead>
+<tr>
+<th>리드</th>
+<th style="text-align: right;">CRPS (mm)</th>
+<th style="text-align: right;">CRPSS: 기후값 R0</th>
+<th style="text-align: right;">RPSS</th>
+<th style="text-align: right;">M1만 썼을 때 CRPSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M01</strong></td>
+<td style="text-align: right;">28.94</td>
+<td style="text-align: right;">-0.007 [-0.032, +0.023]</td>
+<td style="text-align: right;">+0.007 [-0.025, +0.045]</td>
+<td style="text-align: right;">-0.007 [-0.032, +0.023]</td>
+</tr>
+<tr>
+<td>M01-M03</td>
+<td style="text-align: right;">28.44</td>
+<td style="text-align: right;">+0.005 [-0.013, +0.023]</td>
+<td style="text-align: right;">+0.017 [-0.005, +0.043]</td>
+<td style="text-align: right;">+0.005 [-0.013, +0.023]</td>
+</tr>
+<tr>
+<td>M02</td>
+<td style="text-align: right;">28.37</td>
+<td style="text-align: right;">+0.013 [-0.013, +0.036]</td>
+<td style="text-align: right;">+0.030 [-0.003, +0.064]</td>
+<td style="text-align: right;">+0.013 [-0.013, +0.036]</td>
+</tr>
+<tr>
+<td>M03</td>
+<td style="text-align: right;">28.02</td>
+<td style="text-align: right;">+0.007 [-0.019, +0.030]</td>
+<td style="text-align: right;">+0.013 [-0.022, +0.049]</td>
+<td style="text-align: right;">+0.007 [-0.019, +0.030]</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="기온 주별의 기준별 숙련도" src="../final_synthesis/charts/t15m_week_reference.png" /></p>
+<p><img alt="강수 주별의 M1과 최종 예측" src="../final_synthesis/charts/prcp_week_mix.png" /></p>
+<ul>
+<li>기온의 RPSS는 고정 기후값의 삼분위 확률 대비다.</li>
+<li>추세 기후값 R1은 고정 기후값 R0보다 CRPS가 주별 12%, 월별 26% 낮다. 기온 숙련도의 큰 부분이 온난화 수준 차이에서 나온다는 뜻이다.</li>
+<li>전체 표: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/lead_skill.csv">results/lead_skill.csv</a>, 발행분별 점수: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/final_cases.csv.gz">results/final_cases.csv.gz</a></li>
+</ul>
+<h3 id="원시-예측raw-대비">원시 예측(RAW) 대비</h3>
+<p>원시 예측은 GloSea6 실예측 멤버를 403격자로 쌍선형 보간만 한 것이다(Gemini P0 산출, <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/02b_raw.py">src/02b_raw.py</a>). 같은 채점기로 채점했고 집계와 구간은 위와 같다(<a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/03b_raw.py">src/03b_raw.py</a>). 변화율은 최종 설정의 CRPS를 원시 예측과 비교한 값이고 음수가 개선이다.</p>
+<table>
+<thead>
+<tr>
+<th>상품·리드</th>
+<th style="text-align: right;">CRPSS 원시</th>
+<th style="text-align: right;">CRPSS 보정</th>
+<th style="text-align: right;">RPSS 원시</th>
+<th style="text-align: right;">RPSS 보정</th>
+<th style="text-align: right;">CRPS 변화율</th>
+<th style="text-align: right;">평균 오차 원시 → 보정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별 W03</td>
+<td style="text-align: right;">-0.013 [-0.067, +0.041]</td>
+<td style="text-align: right;">+0.194 [+0.139, +0.246]</td>
+<td style="text-align: right;">+0.030 [-0.035, +0.098]</td>
+<td style="text-align: right;">+0.269 [+0.197, +0.341]</td>
+<td style="text-align: right;">-20.4% [-24.6, -16.0]</td>
+<td style="text-align: right;">-0.86 → -0.04</td>
+</tr>
+<tr>
+<td>기온 주별 W03–W06</td>
+<td style="text-align: right;">-0.073 [-0.123, -0.019]</td>
+<td style="text-align: right;">+0.150 [+0.099, +0.200]</td>
+<td style="text-align: right;">-0.028 [-0.089, +0.039]</td>
+<td style="text-align: right;">+0.226 [+0.155, +0.297]</td>
+<td style="text-align: right;">-20.8% [-24.9, -16.2]</td>
+<td style="text-align: right;">-0.91 → -0.04</td>
+</tr>
+<tr>
+<td>기온 월별 M01</td>
+<td style="text-align: right;">-0.164 [-0.261, -0.064]</td>
+<td style="text-align: right;">+0.336 [+0.253, +0.418]</td>
+<td style="text-align: right;">-0.092 [-0.178, +0.004]</td>
+<td style="text-align: right;">+0.453 [+0.357, +0.552]</td>
+<td style="text-align: right;">-42.9% [-50.0, -36.3]</td>
+<td style="text-align: right;">-0.86 → -0.00</td>
+</tr>
+<tr>
+<td>기온 월별 M01–M03</td>
+<td style="text-align: right;">-0.195 [-0.277, -0.112]</td>
+<td style="text-align: right;">+0.310 [+0.249, +0.375]</td>
+<td style="text-align: right;">-0.102 [-0.173, -0.022]</td>
+<td style="text-align: right;">+0.448 [+0.374, +0.532]</td>
+<td style="text-align: right;">-42.3% [-47.3, -37.5]</td>
+<td style="text-align: right;">-0.79 → +0.01</td>
+</tr>
+<tr>
+<td>강수 주별 W03</td>
+<td style="text-align: right;">-0.033 [-0.059, -0.008]</td>
+<td style="text-align: right;">+0.000 [-0.012, +0.011]</td>
+<td style="text-align: right;">-0.030 [-0.061, +0.002]</td>
+<td style="text-align: right;">+0.012 [+0.002, +0.021]</td>
+<td style="text-align: right;">-3.3% [-5.1, -1.3]</td>
+<td style="text-align: right;">+0.65 → +0.36</td>
+</tr>
+<tr>
+<td>강수 주별 W03–W06</td>
+<td style="text-align: right;">-0.044 [-0.064, -0.024]</td>
+<td style="text-align: right;">-0.002 [-0.007, +0.002]</td>
+<td style="text-align: right;">-0.044 [-0.067, -0.020]</td>
+<td style="text-align: right;">+0.005 [+0.002, +0.008]</td>
+<td style="text-align: right;">-4.0% [-5.8, -2.1]</td>
+<td style="text-align: right;">+0.05 → +0.18</td>
+</tr>
+<tr>
+<td>강수 월별 M01</td>
+<td style="text-align: right;">-0.148 [-0.195, -0.098]</td>
+<td style="text-align: right;">-0.007 [-0.032, +0.023]</td>
+<td style="text-align: right;">-0.113 [-0.160, -0.061]</td>
+<td style="text-align: right;">+0.007 [-0.025, +0.045]</td>
+<td style="text-align: right;">-12.3% [-14.6, -9.9]</td>
+<td style="text-align: right;">-1.25 → -0.67</td>
+</tr>
+<tr>
+<td>강수 월별 M01–M03</td>
+<td style="text-align: right;">-0.161 [-0.201, -0.122]</td>
+<td style="text-align: right;">+0.005 [-0.013, +0.023]</td>
+<td style="text-align: right;">-0.121 [-0.158, -0.081]</td>
+<td style="text-align: right;">+0.017 [-0.005, +0.043]</td>
+<td style="text-align: right;">-14.3% [-16.3, -12.3]</td>
+<td style="text-align: right;">-5.28 → -3.42</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>원시 예측은 네 상품 모두 고정 기후값보다 나쁘다. 원시 기온은 W03 이후 리드와 월별 리드에서 영역 평균 0.75–0.94 ℃ 차갑다. 퍼짐/오차 비는 기온 0.55–0.77로 과소산포, 강수 1.06–1.19로 과대산포다.</li>
+<li>보정은 모든 리드와 묶음에서 CRPS를 유의하게 줄인다. 전체 표: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/raw_vs_final.csv">results/raw_vs_final.csv</a>, 영역·구간·월별 오차: <code>results/raw_regions.csv</code>, <code>raw_regimes.csv</code>, <code>raw_bias_month.csv</code>, <code>raw_diagnostics.csv</code></li>
+</ul>
+<h2 id="6-설정-판정">6. 설정 판정</h2>
+<table>
+<thead>
+<tr>
+<th>변경</th>
+<th>최우선 리드</th>
+<th>핵심 묶음</th>
+<th>핵심 묶음, 뽑힌 횟수 보존</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">Holm p</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>강수 주별 k=1 (Claude 운영)</td>
+<td>W03 -0.3% [-1.3, +0.7]</td>
+<td>W03-W06 -0.6% [-1.3, +0.1]</td>
+<td>[-1.4, +0.3]</td>
+<td style="text-align: right;">0.182</td>
+<td style="text-align: right;">1.000</td>
+<td>미채택 (핵심 리드에서 유의하지 않음)</td>
+</tr>
+<tr>
+<td>강수 주별 누적 학습 (Gemini 실험 C 경로)</td>
+<td>W03 -0.26% [-0.45, -0.06]</td>
+<td>W03-W06 -0.22% [-0.41, -0.05]</td>
+<td>[-0.45, -0.02]</td>
+<td style="text-align: right;">0.033</td>
+<td style="text-align: right;">0.231</td>
+<td>조건 통과, 보류 (효과가 작고 혼합 뒤 차이가 불확실)</td>
+</tr>
+<tr>
+<td>기온 주별 30년 학습</td>
+<td>W03 +3.8% [-1.4, +8.1]</td>
+<td>W03-W06 +1.0% [-0.7, +2.8]</td>
+<td>[-0.9, +3.2]</td>
+<td style="text-align: right;">0.632</td>
+<td style="text-align: right;">1.000</td>
+<td>30년 (차이가 유의하지 않음)</td>
+</tr>
+<tr>
+<td>기온 월별 30년 학습</td>
+<td>M01 +2.1% [+0.1, +7.3]</td>
+<td>M01-M03 +3.8% [+3.1, +5.7]</td>
+<td>[+3.1, +5.7]</td>
+<td style="text-align: right;">&lt;0.001</td>
+<td style="text-align: right;">0.005</td>
+<td>24년 (30년이 유의하게 나쁨)</td>
+</tr>
+<tr>
+<td>강수 주별 30년 학습</td>
+<td>W03 +0.4% [-1.5, +2.0]</td>
+<td>W03-W06 +0.8% [-0.5, +1.5]</td>
+<td>[-0.7, +1.5]</td>
+<td style="text-align: right;">0.361</td>
+<td style="text-align: right;">1.000</td>
+<td>30년 (차이가 유의하지 않음)</td>
+</tr>
+<tr>
+<td>강수 월별 30년 학습</td>
+<td>M01 +0.6% [-0.3, +1.3]</td>
+<td>M01-M03 +1.9% [+1.6, +2.3]</td>
+<td>[+1.6, +2.3]</td>
+<td style="text-align: right;">&lt;0.001</td>
+<td style="text-align: right;">0.005</td>
+<td>24년 (30년이 유의하게 나쁨)</td>
+</tr>
+<tr>
+<td>기온 주별 기후값 혼합</td>
+<td>W03 +0.1% [-1.0, +1.4]</td>
+<td>W03-W06 +0.4% [-1.4, +2.5]</td>
+<td>[-1.6, +2.9]</td>
+<td style="text-align: right;">0.664</td>
+<td style="text-align: right;">1.000</td>
+<td>미채택</td>
+</tr>
+<tr>
+<td>기온 월별 기후값 혼합</td>
+<td>M01 +3.8% [-1.1, +9.7]</td>
+<td>M01-M03 +2.1% [-1.0, +5.8]</td>
+<td>[-2.0, +7.0]</td>
+<td style="text-align: right;">0.250</td>
+<td style="text-align: right;">1.000</td>
+<td>미채택</td>
+</tr>
+<tr>
+<td>강수 주별 기후값 혼합</td>
+<td>W03 -1.2% [-2.8, +0.4]</td>
+<td>W03-W06 -1.6% [-2.6, -0.6]</td>
+<td>[-2.7, -0.4]</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.112</td>
+<td>채택</td>
+</tr>
+<tr>
+<td>강수 월별 기후값 혼합</td>
+<td>M01 -1.3% [-2.9, +0.7]</td>
+<td>M01-M03 -0.1% [-1.2, +1.0]</td>
+<td>[-1.6, +1.3]</td>
+<td style="text-align: right;">0.880</td>
+<td style="text-align: right;">1.000</td>
+<td>미채택</td>
+</tr>
+</tbody>
+</table>
+<p>값은 기준 대비 공정 CRPS의 변화율이고 음수가 개선이다. 넷째 열은 재표집에서 뽑힌 횟수를 보존했을 때의 90% 구간이다. 이 구간으로 바꿔도 열 가지 판정의 결론은 같다.</p>
+<ul>
+<li><strong>k=1</strong>: W01–W02에서는 유의하게 좋다(-1.7% [-2.4, -0.9]). 핵심 리드에서는 본 구간(186회) +0.0% [-0.8, +0.9]로 효과가 없고, 30년 구간(12회) -3.7% [-4.6, -3.3]에서만 좋다. W01–W02는 참고 리드이므로 규칙대로 k=0을 유지한다. W01–W02를 중시한다면 k=1을 써도 핵심 리드에 손해는 없다.</li>
+<li><strong>누적 학습</strong>: 이전 판은 Gemini 운영 산출과 GPT 운영 산출이 같다는 이유로 ‘산출이 같음’이라고 적었다. 이는 누적 학습의 효과가 아니었다. Gemini 운영 명령이 <code>use_cumulative</code>를 읽지 않아 두 산출이 모두 고정 적합이었기 때문이다. 실험 C 경로로 다시 계산한 결과는 다음과 같다.</li>
+<li>누적 적합의 CRPS는 고정 적합보다 낮다. 차이는 W03 -0.26% [-0.45, -0.06], W03–W06 -0.22% [-0.41, -0.05], W01–W02 -0.41% [-0.65, -0.20]이다. 구간별 W03–W06은 3멤버 구간 +0.01% [+0.00, +0.03], 본 구간 -0.26% [-0.54, +0.01], 30년 구간 -0.87% [-1.14, -0.76]이다. 규칙의 두 조건(핵심 묶음 상한 &lt; 0, W03 상한 &lt; +2%)을 통과하고, 뽑힌 횟수를 보존한 구간 [-0.45, -0.02]도 0보다 아래다.</li>
+<li>그래도 설정에는 넣지 않았다. 규칙에서 벗어난 결정이므로 사유를 적는다. 첫째, 효과가 CRPS의 0.2%이고 Holm 보정 p가 0.231이다. 둘째, 평년 혼합을 얹은 최종 상품끼리 비교하면 W03–W06의 차이가 -0.007% [-0.028, +0.014]로 0을 포함한다(W03은 -0.064% [-0.120, -0.011]). 누적 적합에서는 혼합 가중이 조금 낮아질 뿐이다(마지막 발행분 W03 0.65 → 0.60). 셋째, 세 구현 어느 운영 명령도 누적 학습을 지원하지 않는다. 넣으면 4절의 ‘어느 구현으로 실행해도 같다’는 확인을 쓸 수 없다.</li>
+<li>누적 적합 위에 평년 혼합을 얹어도 혼합은 조건을 통과한다(-1.34% [-2.47, -0.22]). 누적 학습은 2026-08 이후 발행분으로 다시 판정한다.</li>
+<li><strong>30년 학습</strong>: 근거가 30년 과거재현이 있는 12회(2026-05-11 ~ 07-27 발행)뿐이다. 핵심 리드 평균이 30년 학습에서 더 나쁜 발행분은 기온 주별 6/12, 기온 월별 11/12, 강수 주별 8/12, 강수 월별 12/12회다. 월별 두 상품은 유의하게 나빠서 24년을 유지하고, 주별 두 상품은 유의하지 않아 계획서 기본값(30년)을 따른다. 다만 기온 주별 W03은 30년 학습이 점 추정으로 더 나쁘다(+3.8% [-1.4, +8.1]). 구간이 0을 포함해 규칙상 30년이지만, 네 판정 중 근거가 가장 약하다.</li>
+<li><strong>기후값 혼합</strong>: 네 상품 중 강수 주별만 규칙을 통과한다. 다중 비교를 보정하면 p = 0.11이므로 확정적인 결과는 아니다. 기온은 CRPS가 나아지지 않아 채택하지 않았다.</li>
+<li>전체 표: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/decisions.csv">results/decisions.csv</a>, 혼합 가중: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/mix_weights.csv">results/mix_weights.csv</a></li>
+</ul>
+<h2 id="7-세-구현의-다른-기법">7. 세 구현의 다른 기법</h2>
+<p>세 구현이 실험 B에서 저장한 기법별 점수를 M1과 같은 조건으로 다시 비교했다.</p>
+<ul>
+<li>GPT와 Gemini의 멤버형(M2~M6)은 같은 구현의 M1과 멤버 그대로 채점한 값끼리 비교했다.</li>
+<li>GPT와 Gemini의 분포형(M7, M8, M10)은 분위수에 멤버를 놓아 표본 잡음이 없으므로 M1의 공정 CRPS와 비교했다.</li>
+<li>Claude는 저장 점수가 이미 잡음을 뺀 값이다. 멤버형(M1 창, M2~M5)은 공정 CRPS, 분포형(M6, M7, M8, M10)은 연속 CRPS다. 둘 다 Claude M1의 저장 공정 CRPS와 비교했다. Claude의 M6(분위수 델타 사상)은 분포형이다. 이전 판은 M6 계열 12건을 멤버형으로 잘못 적었다. 비교한 수치는 그대로다.</li>
+<li>유형별 설정 수: Claude 멤버형 12종·분포형 9종, GPT 5·6, Gemini 5·3.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>상품</th>
+<th>리드</th>
+<th style="text-align: right;">비교 수</th>
+<th style="text-align: right;">M1보다 유의하게 좋음</th>
+<th style="text-align: right;">유의하게 나쁨</th>
+<th>가장 좋은 설정 (M1 대비 CRPS 변화율)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별</td>
+<td>W03</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td>Claude <code>M1_k2</code> +0.4% [-1.0, +1.7]</td>
+</tr>
+<tr>
+<td>기온 주별</td>
+<td>W03-W06</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">29</td>
+<td>Claude <code>M1_k2</code> -0.6% [-1.8, +0.5]</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">23</td>
+<td>Claude <code>M1_k1</code> -0.0% [-1.4, +1.4]</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01-M03</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25</td>
+<td>Claude <code>M1_k1</code> +0.3% [-0.4, +1.2]</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">22</td>
+<td>Claude <code>M1_k1</code> -0.3% [-1.3, +0.7]</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03-W06</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">22</td>
+<td>Claude <code>M1_k1</code> -0.6% [-1.3, +0.1]</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td>Gemini <code>M8</code> -1.4% [-2.8, +0.3]</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01-M03</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25</td>
+<td>Gemini <code>M8</code> -0.4% [-1.5, +0.7]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>이전 문서에서 강수 주별 W03–W08에 권고했던 M7 회귀는 같은 조건에서 M1과 차이가 없다.</li>
+<li>전체 표: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/candidates.csv">results/candidates.csv</a></li>
+</ul>
+<h2 id="8-확률-예보의-신뢰도">8. 확률 예보의 신뢰도</h2>
+<p><img alt="신뢰도" src="../final_synthesis/charts/reliability.png" /></p>
+<table>
+<thead>
+<tr>
+<th>상품</th>
+<th>리드</th>
+<th>예측</th>
+<th style="text-align: right;">기울기: 낮음</th>
+<th style="text-align: right;">기울기: 높음</th>
+<th style="text-align: right;">80% 구간 포함률</th>
+<th style="text-align: right;">퍼짐/오차</th>
+<th style="text-align: right;">평균 오차</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별</td>
+<td>W03</td>
+<td>M1 (최종)</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">-0.04</td>
+</tr>
+<tr>
+<td>기온 주별</td>
+<td>W03</td>
+<td>M1+기후값 혼합</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-0.04</td>
+</tr>
+<tr>
+<td>기온 주별</td>
+<td>W03-W06</td>
+<td>M1 (최종)</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">-0.05</td>
+</tr>
+<tr>
+<td>기온 주별</td>
+<td>W03-W06</td>
+<td>M1+기후값 혼합</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-0.05</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01</td>
+<td>M1 (최종)</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">-0.01</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01</td>
+<td>M1+기후값 혼합</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-0.01</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01-M03</td>
+<td>M1 (최종)</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">+0.00</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01-M03</td>
+<td>M1+기후값 혼합</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">+0.00</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03</td>
+<td>M1</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">+0.53</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03</td>
+<td>M1+기후값 혼합 (최종)</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">+0.53</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03-W06</td>
+<td>M1</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">+0.33</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03-W06</td>
+<td>M1+기후값 혼합 (최종)</td>
+<td style="text-align: right;">1.10</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">+0.33</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01</td>
+<td>M1 (최종)</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">-0.74</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01</td>
+<td>M1+기후값 혼합</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">1.54</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-0.74</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01-M03</td>
+<td>M1 (최종)</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">-3.38</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01-M03</td>
+<td>M1+기후값 혼합</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">1.61</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-3.38</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>신뢰도 기울기는 1이 이상적이고 1보다 작으면 확률이 과신이다. 80% 구간 포함률은 0.80이 이상적이다. 평균 오차의 단위는 기온 ℃, 강수 mm다.</li>
+<li><strong>M1의 삼분위 확률은 과신이다.</strong> 기울기가 기온 0.6~0.8, 강수 0.4~0.8이다. 기온 주별은 퍼짐이 작고(퍼짐/오차 0.91), 강수는 퍼짐이 크다(1.25~1.41).</li>
+<li>기온 주별은 평년을 섞으면 기울기가 1에 가까워지지만 CRPS는 나아지지 않았다. 기온 월별은 기울기 개선도 일정하지 않다. 확률 신뢰도를 우선한다면 선택할 수 있는 설정이다.</li>
+<li>강수 주별 W04 이후는 혼합 가중이 1에 가까워 확률이 거의 평년값이다. 이때 기울기 값은 의미가 없다.</li>
+<li>전체 표: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/diagnostics.csv">results/diagnostics.csv</a></li>
+</ul>
+<h2 id="9-구간별-숙련도-m1">9. 구간별 숙련도 (M1)</h2>
+<table>
+<thead>
+<tr>
+<th>상품</th>
+<th>리드</th>
+<th>기준</th>
+<th style="text-align: right;">3멤버 과거재현 (32회)</th>
+<th style="text-align: right;">본 구간 (186회)</th>
+<th style="text-align: right;">30년 과거재현 (12회)</th>
+<th style="text-align: right;">남한</th>
+<th style="text-align: right;">북한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별</td>
+<td>W03</td>
+<td>R1</td>
+<td style="text-align: right;">+0.002 [-0.111, +0.108]</td>
+<td style="text-align: right;">+0.110 [+0.062, +0.154]</td>
+<td style="text-align: right;">+0.108 [+0.054, +0.183]</td>
+<td style="text-align: right;">+0.092 [+0.046, +0.136]</td>
+<td style="text-align: right;">+0.086 [+0.041, +0.132]</td>
+</tr>
+<tr>
+<td>기온 주별</td>
+<td>W03-W06</td>
+<td>R1</td>
+<td style="text-align: right;">-0.094 [-0.167, -0.026]</td>
+<td style="text-align: right;">+0.070 [+0.033, +0.103]</td>
+<td style="text-align: right;">+0.067 [+0.035, +0.092]</td>
+<td style="text-align: right;">+0.041 [-0.000, +0.084]</td>
+<td style="text-align: right;">+0.036 [-0.001, +0.075]</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01</td>
+<td>R1</td>
+<td style="text-align: right;">-0.355 [-0.488, -0.202]</td>
+<td style="text-align: right;">+0.187 [+0.128, +0.252]</td>
+<td style="text-align: right;">+0.159 [+0.064, +0.255]</td>
+<td style="text-align: right;">+0.136 [+0.054, +0.227]</td>
+<td style="text-align: right;">+0.109 [+0.030, +0.193]</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01-M03</td>
+<td>R1</td>
+<td style="text-align: right;">-0.234 [-0.482, -0.125]</td>
+<td style="text-align: right;">+0.158 [+0.113, +0.207]</td>
+<td style="text-align: right;">-0.051 [-0.099, +0.069]</td>
+<td style="text-align: right;">+0.097 [+0.037, +0.162]</td>
+<td style="text-align: right;">+0.072 [+0.013, +0.136]</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03</td>
+<td>R0</td>
+<td style="text-align: right;">-0.056 [-0.179, +0.043]</td>
+<td style="text-align: right;">+0.006 [-0.015, +0.027]</td>
+<td style="text-align: right;">-0.035 [-0.083, +0.011]</td>
+<td style="text-align: right;">-0.018 [-0.054, +0.015]</td>
+<td style="text-align: right;">-0.005 [-0.038, +0.024]</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03-W06</td>
+<td>R0</td>
+<td style="text-align: right;">-0.061 [-0.124, -0.026]</td>
+<td style="text-align: right;">-0.006 [-0.019, +0.007]</td>
+<td style="text-align: right;">-0.053 [-0.070, -0.030]</td>
+<td style="text-align: right;">-0.024 [-0.045, -0.006]</td>
+<td style="text-align: right;">-0.012 [-0.028, +0.002]</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01</td>
+<td>R0</td>
+<td style="text-align: right;">-0.060 [-0.148, -0.012]</td>
+<td style="text-align: right;">+0.006 [-0.022, +0.039]</td>
+<td style="text-align: right;">-0.097 [-0.106, -0.076]</td>
+<td style="text-align: right;">+0.009 [-0.025, +0.047]</td>
+<td style="text-align: right;">-0.022 [-0.054, +0.012]</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01-M03</td>
+<td>R0</td>
+<td style="text-align: right;">-0.045 [-0.089, -0.012]</td>
+<td style="text-align: right;">+0.012 [-0.005, +0.030]</td>
+<td style="text-align: right;">+0.039 [+0.030, +0.089]</td>
+<td style="text-align: right;">+0.010 [-0.011, +0.032]</td>
+<td style="text-align: right;">-0.001 [-0.020, +0.018]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>3멤버 과거재현 구간(2022-03 ~ 2022-10 발행, 실시간 멤버 28·42개)에서는 기온 숙련도가 없거나 음수다. 지금 운영 체계(7멤버 과거재현)의 값은 본 구간 열이다.</li>
+<li>전체 표: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/regimes.csv">results/regimes.csv</a></li>
+</ul>
+<h2 id="10-민감도">10. 민감도</h2>
+<table>
+<thead>
+<tr>
+<th>상품</th>
+<th>리드</th>
+<th>기준</th>
+<th style="text-align: right;">달력 월 균형, 블록 8 (기본)</th>
+<th style="text-align: right;">단순 평균, 블록 8</th>
+<th style="text-align: right;">블록 4</th>
+<th style="text-align: right;">블록 13</th>
+<th style="text-align: right;">블록 8, 뽑힌 횟수 보존</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별</td>
+<td>W03</td>
+<td>R1</td>
+<td style="text-align: right;">+0.089 [+0.046, +0.132]</td>
+<td style="text-align: right;">+0.093 [+0.047, +0.141]</td>
+<td style="text-align: right;">+0.089 [+0.047, +0.128]</td>
+<td style="text-align: right;">+0.089 [+0.042, +0.134]</td>
+<td style="text-align: right;">+0.089 [+0.040, +0.137]</td>
+</tr>
+<tr>
+<td>기온 주별</td>
+<td>W03-W06</td>
+<td>R1</td>
+<td style="text-align: right;">+0.038 [+0.001, +0.078]</td>
+<td style="text-align: right;">+0.042 [-0.001, +0.090]</td>
+<td style="text-align: right;">+0.038 [+0.006, +0.069]</td>
+<td style="text-align: right;">+0.038 [-0.005, +0.081]</td>
+<td style="text-align: right;">+0.038 [-0.006, +0.083]</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01</td>
+<td>R1</td>
+<td style="text-align: right;">+0.120 [+0.045, +0.203]</td>
+<td style="text-align: right;">+0.124 [+0.020, +0.229]</td>
+<td style="text-align: right;">+0.120 [+0.067, +0.183]</td>
+<td style="text-align: right;">+0.120 [+0.030, +0.210]</td>
+<td style="text-align: right;">+0.120 [+0.012, +0.215]</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01-M03</td>
+<td>R1</td>
+<td style="text-align: right;">+0.083 [+0.026, +0.146]</td>
+<td style="text-align: right;">+0.091 [+0.006, +0.174]</td>
+<td style="text-align: right;">+0.083 [+0.043, +0.126]</td>
+<td style="text-align: right;">+0.083 [+0.010, +0.159]</td>
+<td style="text-align: right;">+0.083 [-0.001, +0.159]</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03</td>
+<td>R0</td>
+<td style="text-align: right;">-0.012 [-0.041, +0.015]</td>
+<td style="text-align: right;">-0.013 [-0.040, +0.013]</td>
+<td style="text-align: right;">-0.012 [-0.037, +0.013]</td>
+<td style="text-align: right;">-0.012 [-0.038, +0.013]</td>
+<td style="text-align: right;">-0.012 [-0.044, +0.017]</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03-W06</td>
+<td>R0</td>
+<td style="text-align: right;">-0.018 [-0.032, -0.005]</td>
+<td style="text-align: right;">-0.019 [-0.033, -0.004]</td>
+<td style="text-align: right;">-0.018 [-0.029, -0.007]</td>
+<td style="text-align: right;">-0.018 [-0.033, -0.004]</td>
+<td style="text-align: right;">-0.018 [-0.033, -0.003]</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01</td>
+<td>R0</td>
+<td style="text-align: right;">-0.007 [-0.032, +0.023]</td>
+<td style="text-align: right;">-0.006 [-0.038, +0.027]</td>
+<td style="text-align: right;">-0.007 [-0.028, +0.016]</td>
+<td style="text-align: right;">-0.007 [-0.037, +0.024]</td>
+<td style="text-align: right;">-0.007 [-0.039, +0.026]</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01-M03</td>
+<td>R0</td>
+<td style="text-align: right;">+0.005 [-0.013, +0.023]</td>
+<td style="text-align: right;">+0.005 [-0.017, +0.027]</td>
+<td style="text-align: right;">+0.005 [-0.008, +0.018]</td>
+<td style="text-align: right;">+0.005 [-0.016, +0.025]</td>
+<td style="text-align: right;">+0.005 [-0.019, +0.027]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>W03과 M01의 기온 결론은 집계 방식, 블록 길이, 재표집 방식에 따라 바뀌지 않는다. 기온 W03–W06은 구간 하한이 0 근처라서 설정에 따라 0을 포함한다.</li>
+<li><strong>재표집 방식</strong>: 기본 방식은 재표집한 발행분을 목표 기간별로 먼저 평균한다. 주별은 목표 기간마다 발행분이 하나라서 여러 번 뽑혀도 한 번만 반영된다. 마지막 열은 뽑힌 횟수를 가중으로 살린 것이고 점 추정값은 같다. 이 방식에서는 구간이 넓어진다. 기온 W03 [+0.040, +0.137]과 M01 [+0.012, +0.215]은 0보다 위다. W03–W06 [-0.006, +0.083]과 M01–M03 [-0.001, +0.159]은 0을 포함한다. 본문의 구간은 기본 방식이므로 실제 불확실성보다 좁을 수 있다.</li>
+</ul>
+<h2 id="11-최근-발행분-예시-20260727">11. 최근 발행분 예시 (20260727)</h2>
+<p>최종 설정으로 만든 산출물이 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/tree/main/final_synthesis/output/20260727">output/20260727/</a>에 있다. 형식은 계획서 8.3절을 따른다. 아래는 전체 육상 영역의 값이다.</p>
+<table>
+<thead>
+<tr>
+<th>상품</th>
+<th>리드</th>
+<th>대상 기간</th>
+<th style="text-align: right;">멤버</th>
+<th style="text-align: right;">영역 평균</th>
+<th style="text-align: right;">평년 편차</th>
+<th style="text-align: right;">평년비</th>
+<th>영역 확률 (낮음 / 비슷 / 높음)</th>
+<th>격자 확률의 평균</th>
+<th style="text-align: right;">평년 가중</th>
+<th style="text-align: right;">세 구현 간 최대 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별</td>
+<td>W03</td>
+<td>20260810–20260816</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">25.46</td>
+<td style="text-align: right;">+1.56</td>
+<td style="text-align: right;">–</td>
+<td>0.06 / 0.24 / 0.70</td>
+<td>0.06 / 0.23 / 0.70</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.000002</td>
+</tr>
+<tr>
+<td>기온 주별</td>
+<td>W04</td>
+<td>20260817–20260823</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">24.25</td>
+<td style="text-align: right;">+1.39</td>
+<td style="text-align: right;">–</td>
+<td>0.06 / 0.11 / 0.83</td>
+<td>0.06 / 0.17 / 0.77</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.000002</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M01</td>
+<td>20260801–20260831</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">24.71</td>
+<td style="text-align: right;">+1.48</td>
+<td style="text-align: right;">–</td>
+<td>0.01 / 0.13 / 0.86</td>
+<td>0.02 / 0.11 / 0.86</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.000001</td>
+</tr>
+<tr>
+<td>기온 월별</td>
+<td>M02</td>
+<td>20260901–20260930</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">19.45</td>
+<td style="text-align: right;">+1.01</td>
+<td style="text-align: right;">–</td>
+<td>0.05 / 0.05 / 0.90</td>
+<td>0.06 / 0.11 / 0.83</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.000001</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W03</td>
+<td>20260810–20260816</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">34.30</td>
+<td style="text-align: right;">-14.92</td>
+<td style="text-align: right;">69.7%</td>
+<td>0.42 / 0.33 / 0.25</td>
+<td>0.38 / 0.34 / 0.28</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.000048</td>
+</tr>
+<tr>
+<td>강수 주별</td>
+<td>W04</td>
+<td>20260817–20260823</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">42.82</td>
+<td style="text-align: right;">-6.80</td>
+<td style="text-align: right;">86.3%</td>
+<td>0.34 / 0.33 / 0.33</td>
+<td>0.34 / 0.33 / 0.33</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">0.000048</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M01</td>
+<td>20260801–20260831</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">182.05</td>
+<td style="text-align: right;">-44.04</td>
+<td style="text-align: right;">80.5%</td>
+<td>0.54 / 0.24 / 0.23</td>
+<td>0.52 / 0.24 / 0.24</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.000069</td>
+</tr>
+<tr>
+<td>강수 월별</td>
+<td>M02</td>
+<td>20260901–20260930</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">95.26</td>
+<td style="text-align: right;">-31.20</td>
+<td style="text-align: right;">75.3%</td>
+<td>0.40 / 0.51 / 0.08</td>
+<td>0.47 / 0.32 / 0.21</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.000069</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>기온은 ℃(기간 평균), 강수는 mm(기간 합계)다. 평년 편차는 영역 평균에서 평년을 뺀 값이고, 평년비는 100 × 영역 평균 / 평년이다(평년과 같으면 100%).</li>
+<li><strong>영역 확률</strong>은 멤버마다 영역평균을 먼저 구한 뒤, 1991–2020년 각 해의 영역평균으로 정한 삼분위 경계와 비교해 센 비율이다(계획서 3.5절, 8.3절). 강수 주별은 여기에 같은 평년 가중을 적용한다. <strong>격자 확률의 평균</strong>은 격자마다 구한 확률을 면적 가중으로 평균한 값이다. 격자 지도를 요약하는 값이고 영역 강수량의 확률이 아니다. 이전 판은 격자 확률의 평균을 영역의 확률처럼 적었다.</li>
+<li>두 값은 가장 큰 범주가 다를 수 있다. 이 발행분에서는 영역·리드 66개 중 2개가 그렇다(강수 월별 M02 전체, 강수 월별 M02 남한). 강수 월별 M02의 전체 영역은 격자 확률의 평균으로는 ‘낮음’ 0.47이 가장 크지만, 영역 확률로는 ‘비슷’ 0.51이 가장 크다(멤버 84개 중 43개). 이 리드의 영역 평균 95.26 mm는 평년 126.47 mm의 75.3%이고 편차는 -31.20 mm다.</li>
+<li><strong>퍼짐 경고</strong>: 영역평균 앙상블의 표준편차가 평년 표준편차의 1.2배를 넘는 곳은 강수 월별 M03 전체(1.240배), 강수 월별 M03 북한(1.516배)이다. 계획서 8.3절대로 경고만 남기고 발행은 막지 않는다. 이 리드는 예측 분산을 확인한 뒤 쓴다.</li>
+<li>파일에는 원 멤버 번호의 보정 멤버, 앙상블 평균, 편차(<code>departure</code>), 계획서 정의의 <code>anomaly</code>(기온 ℃, 강수 평년비 %), 분위수(P10·P33·P50·P66·P90), 최종 확률과 혼합 전 멤버 확률, 평년값과 삼분위 경계, 대체·품질 플래그, 전체·남한·북한 마스크가 들어 있다. <code>area_summary.csv</code>는 전체·남한·북한의 66줄이고, <code>run_manifest.json</code>은 입력·설정·코드의 해시와 검사 결과를 담는다.</li>
+<li><strong>발행 전 검사</strong>: 혼합 가중이 리드마다 한 줄씩 0~1 범위로 있는지 계산 전에 확인한다. 파일을 쓴 뒤에는 다시 읽어 계획서 8.3절의 불변조건을 검산한다. 하나라도 실패하면 발행 폴더를 바꾸지 않고 종료 코드 1로 끝난다(<a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/product.py">src/product.py</a>, 시험은 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/tree/main/final_synthesis/tests">tests/</a>). 이 발행분은 검사를 통과했고 경고는 2건이다.</li>
+<li>연구 산출물이다. 운영 인수 전이다(12절).</li>
+</ul>
+<h2 id="12-한계와-남은-검증">12. 한계와 남은 검증</h2>
+<ul>
+<li><strong>사후 분석이다.</strong> 규칙은 통합 채점 전에 고정했지만, 같은 230회가 세 구현과 지난주 버전에서 이미 여러 번 비교됐다. 2026-08 이후 발행분으로 판정 네 가지와 누적 학습을 다시 확인해야 한다.</li>
+<li><strong>독립 검증이 아직 없다.</strong> 보유 자료에 2026-08 이후 발행분이 없다. 운영 인수는 독립 검증 뒤로 미룬다. 새 발행분에는 이 설정과 평가 규칙을 바꾸지 않고 그대로 적용한다.</li>
+<li><strong>30년 학습 판정은 12회 근거다.</strong> 모두 2026년 5~7월 발행분이라 한 계절의 결과다. 월별 목표는 리드마다 석 달뿐이다.</li>
+<li><strong>기후값 혼합은 다중 비교 보정 후 유의하지 않다.</strong> 가중은 발행분이 쌓일 때마다 다시 계산해야 한다.</li>
+<li><strong>누적 학습은 보류 상태다.</strong> 규칙의 조건은 통과했다(6절). 채택하려면 운영 명령에 누적 학습을 구현하고 세 구현의 일치를 다시 확인해야 한다.</li>
+<li><strong>본문의 구간은 실제보다 좁을 수 있다.</strong> 재표집에서 같은 목표 기간이 한 번만 반영된다. 뽑힌 횟수를 보존한 구간은 6절과 10절에 있다.</li>
+<li><strong>세 구현의 개별 운영 명령은 최종 설정과 다르다.</strong> Claude는 강수 주별 k=1, Gemini는 월별도 30년, GPT는 강수 월별 30년이다. 구현의 설정 파일은 바꾸지 않았다. 최종 산출물은 13절의 절차로 만든다.</li>
+<li><strong>새 발행분의 혼합 가중이 없다.</strong> <code>results/mix_weights.csv</code>에는 채점이 끝난 230회의 가중만 있다. 새 발행분을 내려면 그 발행일의 가중을 같은 규칙으로 계산해 넣어야 한다. 없으면 05번이 발행을 멈춘다.</li>
+<li><strong>검증 기준은 ERA5다.</strong> 북한은 관측소 검증이 없다. 모형 기간은 UTC, 관측은 KST 기준이라 최대 9시간 어긋난다.</li>
+<li><strong>R1은 선형 추세다.</strong> 최근 온난화가 선형보다 빠르면 기온의 추세 대비 숙련도가 실제보다 크게 나온다.</li>
+<li><strong>원격자 해상도는 약 0.56° × 0.83°다.</strong> 0.25° 격자의 세부 구조는 ERA5 평년에서 온다.</li>
+</ul>
+<h2 id="13-파일과-재현-방법">13. 파일과 재현 방법</h2>
+<table>
+<thead>
+<tr>
+<th>경로</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/config/evaluation_rule.yaml">config/evaluation_rule.yaml</a></td>
+<td>채점 전에 고정한 평가 규칙</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/config/final_method.yaml">config/final_method.yaml</a></td>
+<td>최종 설정과 구현별 설정 방법. 03·05·06·07번이 이 파일에서 학습 연수와 평년 혼합 여부를 읽는다</td>
+</tr>
+<tr>
+<td><code>config/models/</code></td>
+<td>세 구현에 넘긴 설정 사본 (운영 설정 <code>_op</code>, 공통 기준 <code>_m1</code>, 30년 학습 <code>claude_30</code>, <code>claude_k1_30</code>)</td>
+</tr>
+<tr>
+<td><code>src/01_run_models.py</code> ~ <code>07_dashboard.py</code></td>
+<td>모델 실행, 공통 채점, 집계·판정, 그림, 최종 산출물, 보고서, 대시보드</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/01b_cumulative.py">src/01b_cumulative.py</a></td>
+<td>강수 주별 누적 학습 (Gemini 실험 C 경로). Gemini 가상환경으로 실행한다</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/02b_raw.py">src/02b_raw.py</a>, <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/03b_raw.py">src/03b_raw.py</a></td>
+<td>원시 예측(RAW)의 채점과 보정 예측과의 비교. Gemini P0의 보간 큐브를 읽는다</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/product.py">src/product.py</a></td>
+<td>최종 산출물의 구성, 영역 요약, 발행 전 검사</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/tree/main/final_synthesis/tests">tests/</a></td>
+<td>혼합 가중 검증, 결측 발행 차단, 발행 전 검사, 재표집 방식, 설정 읽기의 회귀 시험</td>
+</tr>
+<tr>
+<td><code>results/cases/</code></td>
+<td>묶음·상품별 발행분 점수 성분 (영역 all, south, north). <code>expc_prcp_week.csv.gz</code>는 실험 C 경로의 고정·누적 적합</td>
+</tr>
+<tr>
+<td><code>results/*.csv</code></td>
+<td>일치표, 판정, 리드별 숙련도, 신뢰도, 구간별, 민감도, 다른 기법, 혼합 가중</td>
+</tr>
+<tr>
+<td><code>charts/</code></td>
+<td>리드별 숙련도, 신뢰도 그림. 막대 그림 두 개는 ztd-charts로 그렸고 사양은 <code>charts/specs/</code>에 있다</td>
+</tr>
+<tr>
+<td><code>output/20260727/</code></td>
+<td>최종 설정의 산출물 예시 (NetCDF 4개, <code>area_summary.csv</code>, <code>run_manifest.json</code>)</td>
+</tr>
+<tr>
+<td><a href="../dashboard/index.html">dashboard/index.html</a></td>
+<td>대시보드 (한 파일, 브라우저로 연다). 구간 그림, 신뢰도 곡선, PIT, 격자 지도, 최근 발행분의 확률 지도</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sh"># 프로젝트 루트에서 실행한다. pandas, pyarrow, xarray, netCDF4, matplotlib, pyyaml이 있는 파이썬이면 된다.
+# 01b번과 시험은 Gemini 구현을 불러오므로 아래는 모두 Gemini 가상환경을 쓴다.
+PY=gemini/.venv/bin/python
+mkdir -p final_synthesis/work/archive
+tar xzf Glosea6/GLOSEA6_KOREA_GRID_t15m_prcp_20220307-20260727_8week_3mon.tar.gz -C final_synthesis/work/archive
+$PY final_synthesis/src/01_run_models.py      # 세 구현의 ocp-correct 실행 (약 10분, 6.5 GB). 실패한 작업이 있으면 종료 코드 1
+$PY final_synthesis/src/01b_cumulative.py     # 강수 주별 누적 학습 (약 4분). gemini/data/interim의 준비된 자료를 읽는다
+$PY final_synthesis/src/02_score.py           # 공통 채점 (약 2분)
+$PY final_synthesis/src/02b_raw.py            # 원시 예측 채점 (약 10초). gemini/data/interim/cubes를 읽는다
+$PY final_synthesis/src/03_analyze.py         # 집계와 판정 (약 10분). 설정 파일과 판정이 어긋나면 멈춘다
+$PY final_synthesis/src/03b_raw.py            # 원시 대 보정 비교 (약 15초)
+$PY final_synthesis/src/04_figures.py
+$PY final_synthesis/src/05_final_product.py   # 최종 산출물. 가중이나 검사에 문제가 있으면 종료 코드 1
+$PY final_synthesis/src/06_report.py
+$PY final_synthesis/src/07_dashboard.py       # 대시보드 (work/cells와 gemini/data/geo의 해안선을 읽는다)
+$PY -m pytest final_synthesis/tests -q        # 회귀 시험
+</code></pre>
+<p><code>work/archive</code>와 <code>work/members</code>(보정 멤버 원본)는 용량 때문에 20260727 발행분만 남겼다(약 40 MB). 05번과 회귀 시험이 이 발행분을 읽는다. 전체는 위 명령으로 다시 만들 수 있다. 한 발행분만 만들려면 <code>tar xzf &lt;파일&gt; -C final_synthesis/work/archive '*/NATIVE/20260727/*'</code>로 그 발행분만 풀고 <code>01_run_models.py --init 20260727</code>을 실행한다. 02~04번은 <code>results/cases</code>와 <code>work/cells</code>가 있으면 01번 없이 다시 실행할 수 있다.</p>
+<h2 id="14-완결성-점검-반영-내역">14. 완결성 점검 반영 내역</h2>
+<p><a href="completion_audit.html">완결성 점검</a>의 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/completion_audit/checklist.csv">조치표</a> 가운데 조치가 필요한 13개 항목을 아래처럼 처리했다. 점검 폴더는 점검 당시의 기록이므로 바꾸지 않았다. 그 폴더의 해시 대조(<code>verify_files.py</code>)는 이번에 고친 종합판 파일을 변경된 파일로 표시한다.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>점검 항목</th>
+<th>조치</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>강수 누적 학습</td>
+<td>실험 C 경로로 실제 누적 적합을 계산해 다시 판정했다(<code>01b_cumulative.py</code>, <code>03_analyze.py</code>). 1·3·6·12절, 설정 파일, 대시보드를 고쳤다. 구간, Holm p, 혼합 뒤 비교를 함께 적었다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>영역 강수 확률</td>
+<td>영역 확률을 멤버별 영역평균과 연도별 영역 경계로 계산한다. 격자 확률의 평균은 이름을 달리해 함께 적었다(11절, <code>area_summary.csv</code>, 대시보드)</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>Claude M6 유형</td>
+<td><code>03_analyze.py</code>의 분류와 채점 설명, <code>06_report.py</code>의 7절 문구를 고치고 <code>candidates.csv</code>와 대시보드를 다시 만들었다. 비교 수치는 그대로다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>강수 예측력 해석</td>
+<td>1절과 대시보드에 지표(CRPSS, RPSS)와 리드를 밝혔다. W03의 RPSS와 W07의 예외를 함께 적었다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>기온 묶음 구간</td>
+<td>뽑힌 횟수를 보존한 구간을 1·6·10절과 <code>sensitivity.csv</code>, <code>decisions.csv</code>에 넣었다. 최우선 리드와 묶음을 나눠 적었다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>O01</td>
+<td>결측 발행 차단</td>
+<td>혼합 가중을 계산 전에 검증하고, 발행 전 검사에 실패하면 발행 폴더를 바꾸지 않은 채 종료 코드 1로 끝난다. 누락·중복·범위 초과 회귀 시험을 넣었다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>O02</td>
+<td>운영 출력 명세</td>
+<td>원 멤버 번호, 원 리드와 전망 리드, 분위수, 대체·품질 플래그, 남북 마스크, 실행 기록을 넣었다. 파일을 다시 읽어 검산한다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>O03</td>
+<td>영역표와 단위</td>
+<td>전체·남한·북한 66줄을 낸다. 편차(mm), 평년비(%), 상대 편차(%)를 나누고 혼합 전후 확률을 따로 적었다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>O04</td>
+<td>최종 설정 실행</td>
+<td>03·05·06·07번이 <code>final_method.yaml</code>을 읽는다. 판정과 설정이 사유 없이 다르면 03번이 멈춘다. 예시를 새 형식으로 다시 만들어 검산했다. 구현별 운영 설정은 바꾸지 않았고 새 발행분의 가중 계산은 남았다(12절)</td>
+<td>일부 반영</td>
+</tr>
+<tr>
+<td>O05</td>
+<td>재시작·실패 처리</td>
+<td>01번은 설정·관측·입력 해시가 같고 파일 내부 검사를 통과한 산출만 다시 쓴다. 실패한 작업이 있으면 종료 코드 1로 끝난다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>O06</td>
+<td>강수 분산 경고</td>
+<td>영역·리드별 퍼짐 비와 경고를 <code>area_summary.csv</code>, 실행 기록, 11절에 남긴다. 발행을 막는 기준으로는 쓰지 않는다</td>
+<td>반영</td>
+</tr>
+<tr>
+<td>V01</td>
+<td>독립 검증</td>
+<td>2026-08 이후 발행분이 없어 할 수 없다. 설정과 평가 규칙을 고정해 두었다(12절)</td>
+<td>미완료</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>좁은 화면 조작</td>
+<td>헤드리스 Chrome에서 화면 폭 390px과 360px(휴대전화 에뮬레이션), 1280px로 열어 확인했다. 스크립트 오류와 가로 넘침이 없고, 판정·기법·신뢰도·지도·영역 전환 59회가 모두 반영됐다. 범례는 줄을 바꿔 겹치지 않는다. 좁은 화면에서는 전환 버튼을 키우고(높이 38px), 표는 첫 열을 고정해 옆으로 밀어 보게 했으며, 혼합 가중 그림도 옆으로 밀어 보게 했다. 실제 기기에서는 확인하지 않았다</td>
+<td>반영 (에뮬레이션)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>통과로 분류된 8개 항목(P01~P08)은 조치가 없다. 다만 P06(발행 예시)과 P07(대시보드 수치)의 대상 파일은 이번에 형식이 바뀌어 다시 만들었다.</li>
+<li>점검 폴더의 <code>checks/check_issue.py</code>는 22줄 영역표를 전제로 한다. 그래서 66줄로 바뀐 발행 예시에서는 줄 수 검사에서 멈춘다. 전체 영역 22줄만 남긴 사본에서는 날짜, 가중, 육상 확률 검사를 모두 통과한다. 66줄 기준의 같은 검사는 <code>src/product.py</code>의 <code>check_folder</code>가 한다.</li>
+<li>이번 수정으로 5절, 8절, 9절의 수치와 6절의 기존 구간·p값은 바뀌지 않았다. 바뀐 수치는 누적 학습 판정(6절)과 그에 따른 Holm p 한 건, 11절의 영역 확률이다.</li>
+</ul><footer>원본: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/README.md">final_synthesis/README.md</a> · 이 페이지는 <code>final_synthesis/src/09_site.py</code>가 만들었다.</footer></main></div><script>
+const links=[...document.querySelectorAll('nav.toc a')],heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+addEventListener('scroll',()=>{let c=null;for(const h of heads){if(h.getBoundingClientRect().top<90)c=h}links.forEach(a=>a.classList.toggle('cur',c&&decodeURIComponent(a.hash.slice(1))===c.id))},{passive:true});
+</script></body></html>

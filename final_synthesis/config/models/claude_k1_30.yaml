@@ -1,0 +1,11 @@
+# Operational settings for ocp-correct (§8.3), from the Stage 2 judgement (reports/stage2.md, results/selection.yaml).
+# Candidates not adopted fall back to M1 (§7). Selection rule: configs/selection_rule.yaml.
+seed: 20261212            # shared tie-break order (§5.1)
+hcst_years: all
+methods:
+  t15m:
+    week: "M1"            # candidate M2_infl not adopted (superiority failed)
+    mon:  "M1"            # candidate M2_infl not adopted (superiority failed)
+  prcp:
+    week: "M1 k=1"        # candidate M1_k1 adopted
+    mon:  "M1"            # candidate M4_dq not adopted

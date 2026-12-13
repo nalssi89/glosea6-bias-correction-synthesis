@@ -1,0 +1,100 @@
+{
+  "type": "bar",
+  "data": [
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M0 RAW",
+      "crpss": -0.059
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M1 평균편차",
+      "crpss": 0.1583
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "M5 DQM/QM",
+      "crpss": 0.0223
+    },
+    {
+      "target": "기온·주별(W03–06)",
+      "method": "주 후보",
+      "crpss": 0.1269
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M0 RAW",
+      "crpss": -0.1775
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M1 평균편차",
+      "crpss": 0.3161
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "M5 DQM/QM",
+      "crpss": 0.2581
+    },
+    {
+      "target": "기온·월별(M01–03)",
+      "method": "주 후보",
+      "crpss": 0.2691
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M0 RAW",
+      "crpss": -0.034
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M1 평균편차",
+      "crpss": -0.0085
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "M5 DQM/QM",
+      "crpss": -0.075
+    },
+    {
+      "target": "강수·주별(W03–06)",
+      "method": "주 후보",
+      "crpss": -0.0533
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M0 RAW",
+      "crpss": -0.14
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M1 평균편차",
+      "crpss": 0.0201
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "M5 DQM/QM",
+      "crpss": -0.0461
+    },
+    {
+      "target": "강수·월별(M01–03)",
+      "method": "주 후보",
+      "crpss": -0.018
+    }
+  ],
+  "encoding": {
+    "x": "target",
+    "y": "crpss",
+    "series": "method"
+  },
+  "options": {
+    "layout": "grouped"
+  },
+  "card": {
+    "number": "03",
+    "title": "실험 B(230회 독립검증) 변수×상품별 403격자 CRPSS 비교",
+    "subtitle": "공통 1993–2016 고정 적합 · 1991–2020 고정 평년 대비",
+    "takeaway": "사전 등록 게이트 검증 결과 4개 대상 모두 M1 평균편차 보정이 주 후보보다 우수해 M1 채택",
+    "legend": "auto"
+  }
+}

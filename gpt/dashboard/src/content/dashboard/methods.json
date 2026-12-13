@@ -1,0 +1,15 @@
+{
+  "M0": {"name": "Raw Forecast", "fullName": "Raw Forecast", "color": "#78869a", "description": "모형을 ERA5 403격자에 보간한 원시 예측입니다."},
+  "M1": {"name": "Mean Bias Correction", "fullName": "Mean Bias Correction", "color": "#2f6bd1", "description": "기온에는 평균 차를 더하고 강수에는 평균 비율을 곱합니다. 네 상품의 운영 기법입니다."},
+  "M2": {"name": "Mean–Variance Scaling", "fullName": "Mean–Variance Scaling", "color": "#6b5eba", "description": "평균과 표준편차를 관측에 맞춥니다. 강수에는 제곱근 변환을 적용합니다."},
+  "M3": {"name": "Empirical QM", "fullName": "Empirical Quantile Mapping", "color": "#9e5eac", "description": "과거 모형에서 예측값의 백분위를 찾아 관측의 같은 분위값으로 바꿉니다."},
+  "M4": {"name": "Parametric QM", "fullName": "Parametric Quantile Mapping", "color": "#ad4875", "description": "기온은 정규분포를 적용하며 Mean–Variance Scaling과 결과가 같습니다. 강수는 무강수 확률과 감마분포를 이용합니다."},
+  "M5": {"name": "DQM / Empirical QM", "fullName": "Detrended Quantile Mapping / Empirical Quantile Mapping", "color": "#816345", "description": "기온은 추세를 제거하고 보정 후 관측 추세를 복원합니다. 강수에는 Empirical QM을 적용합니다."},
+  "M6": {"name": "QDM", "fullName": "Quantile Delta Mapping", "color": "#cf671e", "description": "당회 앙상블의 순위를 기준으로 기온의 변화량과 강수의 변화율을 보존합니다. 모형 강수 분위값이 0.1 mm 이하면 차이를 더합니다."},
+  "M7": {"name": "Ensemble Mean Regression", "fullName": "Ensemble Mean Regression", "color": "#38748c", "description": "모형 앙상블 평균과 관측의 상관으로 예측 평균을 정하고 잔차로 산포를 추정합니다."},
+  "M7_area": {"name": "Area-Pooled Regression", "fullName": "Area-Pooled Ensemble Mean Regression", "color": "#648342", "description": "전체 격자의 상관계수를 평균해 앙상블 평균 회귀에 공통 적용합니다."},
+  "M7_history": {"name": "Rolling Regression", "fullName": "Rolling Ensemble Mean Regression", "color": "#008b78", "description": "직전 최대 52회 발행분의 격자별 상관을 평균해 앙상블 평균 회귀에 적용합니다."},
+  "M8": {"name": "EMOS", "fullName": "Ensemble Model Output Statistics", "color": "#555b9f", "description": "앙상블 분산으로 산포를 조정하는 비음수 회귀 근사입니다. 강수는 제곱근 공간에서 보정합니다."},
+  "M8_history": {"name": "Rolling EMOS", "fullName": "Rolling Ensemble Model Output Statistics", "color": "#9b45bc", "description": "EMOS의 평균 회귀에 직전 최대 52회 발행분의 상관계수를 이용합니다."},
+  "M10": {"name": "Quantile Blending", "fullName": "Quantile Blending", "color": "#b83856", "description": "학습 연도를 세 블록으로 나눠 내부 교차검증으로 가중치를 정하고 Mean Bias Correction과 Ensemble Mean Regression의 분위값을 결합합니다."}
+}

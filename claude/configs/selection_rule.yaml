@@ -1,0 +1,203 @@
+comment: Fixed from experiment A (Stage 1b) before the Stage 2 judgement (§7). Do
+  not edit.
+primary_metric: CRPSS, 403 cells, §6 aggregation
+secondary_metric: RPSS, same aggregation
+bootstrap:
+  n: 2000
+  level: 0.9
+  seed: 0
+  difference: candidate loss - M1 loss
+  blocks:
+    week: issue
+    mon: target month
+delta_rule: 5 % of the M1 mean loss of experiment A, per metric, region and lead group
+simplicity_order:
+- M0
+- M1
+- M2
+- M4
+- M3
+- M5
+- M6
+- M7
+- M8
+- M10
+- M9
+candidates:
+  t15m_week:
+    primary: M2_infl
+    primary_spec: M2 match=infl
+    backup: M3_infl
+    backup_spec: M3 match=infl
+    stage1b_best: M2_infl
+    paired_se_rel_vs_m1: 0.0023823436212221535
+  t15m_mon:
+    primary: M2_infl
+    primary_spec: M2 match=infl
+    backup: M3_infl
+    backup_spec: M3 match=infl
+    stage1b_best: M2_infl
+    paired_se_rel_vs_m1: 0.005647075985076121
+  prcp_week:
+    primary: M1_k1
+    primary_spec: M1 k=1
+    backup: M4_dq
+    backup_spec: M4 dq=1
+    stage1b_best: M4_dq
+    paired_se_rel_vs_m1: 0.0028841492365738685
+  prcp_mon:
+    primary: M4_dq
+    primary_spec: M4 dq=1
+    backup: M8_sn
+    backup_spec: M8 space=sn
+    stage1b_best: M4_dq
+    paired_se_rel_vs_m1: 0.009025923760532394
+delta:
+  t15m_week:
+    all|crps|W01-02:
+      m1_loss: 0.7676470921474359
+      delta: 0.0383823546073718
+    all|crps|W03-06:
+      m1_loss: 1.144021103165064
+      delta: 0.0572010551582532
+    all|crps|W07-08:
+      m1_loss: 1.170417697514436
+      delta: 0.0585208848757218
+    all|rps|W01-02:
+      m1_loss: 0.2798991564011116
+      delta: 0.013994957820055581
+    all|rps|W03-06:
+      m1_loss: 0.4393076259854401
+      delta: 0.021965381299272006
+    all|rps|W07-08:
+      m1_loss: 0.4502272490829772
+      delta: 0.02251136245414886
+    south|crps|W01-02:
+      m1_loss: 0.6892268773259438
+      delta: 0.03446134386629719
+    south|crps|W03-06:
+      m1_loss: 1.045251991458238
+      delta: 0.052262599572911905
+    south|crps|W07-08:
+      m1_loss: 1.0729869085377874
+      delta: 0.05364934542688937
+    south|rps|W01-02:
+      m1_loss: 0.2746729861103861
+      delta: 0.013733649305519305
+    south|rps|W03-06:
+      m1_loss: 0.43417749326782146
+      delta: 0.021708874663391074
+    south|rps|W07-08:
+      m1_loss: 0.4459639921713535
+      delta: 0.022298199608567677
+    north|crps|W01-02:
+      m1_loss: 0.8331314585953398
+      delta: 0.04165657292976699
+    north|crps|W03-06:
+      m1_loss: 1.226497757874504
+      delta: 0.0613248878937252
+    north|crps|W07-08:
+      m1_loss: 1.2517767651925618
+      delta: 0.06258883825962809
+    north|rps|W01-02:
+      m1_loss: 0.284263249845502
+      delta: 0.0142131624922751
+    north|rps|W03-06:
+      m1_loss: 0.4435915287675893
+      delta: 0.022179576438379464
+    north|rps|W07-08:
+      m1_loss: 0.4537872716558875
+      delta: 0.022689363582794376
+  t15m_mon:
+    all|crps|M01-03:
+      m1_loss: 0.7174141297888261
+      delta: 0.03587070648944131
+    all|rps|M01-03:
+      m1_loss: 0.4353887625768998
+      delta: 0.021769438128844992
+    south|crps|M01-03:
+      m1_loss: 0.6591113151789955
+      delta: 0.03295556575894978
+    south|rps|M01-03:
+      m1_loss: 0.4199786239018048
+      delta: 0.02099893119509024
+    north|crps|M01-03:
+      m1_loss: 0.7660996358310864
+      delta: 0.038304981791554324
+    north|rps|M01-03:
+      m1_loss: 0.448256910594174
+      delta: 0.0224128455297087
+  prcp_week:
+    all|crps|W01-02:
+      m1_loss: 10.105828974767563
+      delta: 0.5052914487383782
+    all|crps|W03-06:
+      m1_loss: 11.835708801379825
+      delta: 0.5917854400689913
+    all|crps|W07-08:
+      m1_loss: 11.837702758480233
+      delta: 0.5918851379240117
+    all|rps|W01-02:
+      m1_loss: 0.38160489205501036
+      delta: 0.01908024460275052
+    all|rps|W03-06:
+      m1_loss: 0.46105272036130823
+      delta: 0.02305263601806541
+    all|rps|W07-08:
+      m1_loss: 0.4615534223907458
+      delta: 0.02307767111953729
+    south|crps|W01-02:
+      m1_loss: 11.196634191300365
+      delta: 0.5598317095650183
+    south|crps|W03-06:
+      m1_loss: 13.251613715017044
+      delta: 0.6625806857508523
+    south|crps|W07-08:
+      m1_loss: 13.397242004934881
+      delta: 0.6698621002467441
+    south|rps|W01-02:
+      m1_loss: 0.37127026642059036
+      delta: 0.01856351332102952
+    south|rps|W03-06:
+      m1_loss: 0.4568923638108163
+      delta: 0.022844618190540816
+    south|rps|W07-08:
+      m1_loss: 0.45973163184396626
+      delta: 0.022986581592198314
+    north|crps|W01-02:
+      m1_loss: 9.194956747875967
+      delta: 0.4597478373937984
+    north|crps|W03-06:
+      m1_loss: 10.653364678714516
+      delta: 0.5326682339357258
+    north|crps|W07-08:
+      m1_loss: 10.535417493513432
+      delta: 0.5267708746756716
+    north|rps|W01-02:
+      m1_loss: 0.39023476830749204
+      delta: 0.019511738415374603
+    north|rps|W03-06:
+      m1_loss: 0.46452680587431955
+      delta: 0.02322634029371598
+    north|rps|W07-08:
+      m1_loss: 0.46307468379031846
+      delta: 0.023153734189515926
+  prcp_mon:
+    all|crps|M01-03:
+      m1_loss: 29.84730252415505
+      delta: 1.4923651262077526
+    all|rps|M01-03:
+      m1_loss: 0.49054789142352634
+      delta: 0.02452739457117632
+    south|crps|M01-03:
+      m1_loss: 33.187858365480004
+      delta: 1.6593929182740004
+    south|rps|M01-03:
+      m1_loss: 0.47660785742346695
+      delta: 0.023830392871173348
+    north|crps|M01-03:
+      m1_loss: 27.05778638339862
+      delta: 1.3528893191699312
+    north|rps|M01-03:
+      m1_loss: 0.5021884501813484
+      delta: 0.02510942250906742

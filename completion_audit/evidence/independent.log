@@ -1,0 +1,6 @@
+Recomputed 150 metrics, largest discrepancy 4.9640982560106295e-06 recomputed 20 decisions, largest discrepancy 4.937397970916635e-06
+  product  cases  distinct_targets    first     last  unique_targets_latest12  w_mismatch  largest_absCRPSdiff  largest_absRPSdiff
+t15m_week   1840               237 20220307 20260920                       19           0             0.000005        4.476770e-06
+ t15m_mon    690                55 20220401 20261031                        5           0             0.000005        4.728144e-06
+prcp_week   1840               237 20220307 20260920                       19           0             0.000050        2.281369e-06
+ prcp_mon    690                55 20220401 20261031                        5           0             0.000050        4.995016e-07

@@ -1,0 +1,255 @@
+status: locked_pre_exp_b
+version: v4.6+consensus
+operational_grid_path: G1
+metrics:
+  primary: crpss
+  primary_loss: crps
+  secondary: rpss
+  secondary_loss: rps
+  area_weight: cos_lat
+  calendar_aggregation: equal_12_months
+  lead_aggregation:
+    week:
+    - W03
+    - W04
+    - W05
+    - W06
+    mon:
+    - M01
+    - M02
+    - M03
+  scoring_by_construction:
+    exp_a:
+      distributional: continuous_crps_and_prob_rps
+      sample_member: fair_crps_and_fair_rps
+      same_member_sensitivity: empirical_crps_and_rps
+      reference_clim: fair_crps_and_fair_rps
+    exp_b_c:
+      all_methods: empirical_crps_and_rps
+      reference_clim: empirical_crps_and_rps
+bootstrap:
+  n_resamples: 2000
+  ci_level: 0.9
+  seed: 20261212
+  exp_a_block: source_year
+  exp_b_week_block_length: 4
+  exp_b_mon_block_length: 2
+  missing_month_policy: average_present_months_equally
+stage1b_selection:
+  simplicity_order:
+  - M1
+  - M2
+  - M4
+  - M3
+  - M5
+  - M6
+  - M7
+  - M8
+  - M10
+  - M9
+  intra_method_option_order:
+    trend:
+    - none
+    - linear_detrend_restore
+    window_k:
+    - 0
+    - 1
+    - 2
+    spatial_pooling:
+    - regional_all
+    - regional_sn
+    - gridwise
+    coeff_window:
+    - none
+    - seasonal_6w
+    - trailing_52w
+    dequantize:
+    - false
+    - true
+    member_matching:
+    - none
+    - hcst_spread_restore
+    - fcst_group_average
+    - residual_spread
+stage2_adoption:
+  fallback_method: M1
+  delta_fraction: 0.05
+  gates:
+    superiority_primary: ci_upper < 0
+    non_inferiority_south: ci_upper <= delta
+    non_inferiority_north: ci_upper <= delta
+    non_inferiority_rps: ci_upper <= delta
+    non_inferiority_week_short_w01_02_crps: ci_upper <= delta
+    non_inferiority_week_ext_w07_08_crps: ci_upper <= delta
+  exploratory_multiple_testing: holm
+locked_candidates:
+  t15m_week:
+    primary_name: M8_emos_52w_reg
+    primary_spec:
+      name: M8_emos_52w_reg
+      method_code: M8
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: regional_all
+      coeff_window: trailing_52w
+      dequantize: false
+      member_matching: default
+      path: G1
+      extra_kwargs: null
+    backup_name: M7_reg_52w_grid
+    backup_spec:
+      name: M7_reg_52w_grid
+      method_code: M7
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: gridwise
+      coeff_window: trailing_52w
+      dequantize: false
+      member_matching: default
+      path: G1
+      extra_kwargs:
+        variant: reg_residual
+    best_by_crps: M8_emos_52w_reg
+    tie_set:
+    - M8_emos_52w_reg
+    trend_decision: none
+    exp_a_primary_vs_m1:
+      mean_diff: -0.01868227702191864
+      se: 0.00674684879885389
+      ci_lo: -0.02938449109867019
+      ci_hi: -0.007264133789979058
+      p_value: 0.006
+      n_blocks: 24
+      m1_mean_crps: 1.144021101317653
+      se_pct_of_m1: 0.59
+  t15m_mon:
+    primary_name: M7_reg_52w_sn
+    primary_spec:
+      name: M7_reg_52w_sn
+      method_code: M7
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: regional_sn
+      coeff_window: trailing_52w
+      dequantize: false
+      member_matching: default
+      path: G1
+      extra_kwargs:
+        variant: reg_residual
+    backup_name: M8_emos_52w_sn
+    backup_spec:
+      name: M8_emos_52w_sn
+      method_code: M8
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: regional_sn
+      coeff_window: trailing_52w
+      dequantize: false
+      member_matching: default
+      path: G1
+      extra_kwargs: null
+    best_by_crps: M8_emos_52w_sn
+    tie_set:
+    - M7_reg_52w_sn
+    - M7_reg_52w_grid
+    - M8_emos_52w_sn
+    trend_decision: none
+    exp_a_primary_vs_m1:
+      mean_diff: -0.02674623563393887
+      se: 0.007262435486091171
+      ci_lo: -0.03909755716519411
+      ci_hi: -0.01515545580600884
+      p_value: 0.0
+      n_blocks: 24
+      m1_mean_crps: 0.7174141318635731
+      se_pct_of_m1: 1.01
+  prcp_week:
+    primary_name: M4_gam_k2_reg_deq
+    primary_spec:
+      name: M4_gam_k2_reg_deq
+      method_code: M4
+      trend: none
+      window_k: 2
+      symmetric_window: false
+      spatial_pooling: regional_all
+      coeff_window: none
+      dequantize: true
+      member_matching: default
+      path: G1
+      extra_kwargs: null
+    backup_name: M3_eqm_k2_reg
+    backup_spec:
+      name: M3_eqm_k2_reg
+      method_code: M3
+      trend: none
+      window_k: 2
+      symmetric_window: false
+      spatial_pooling: regional_all
+      coeff_window: none
+      dequantize: false
+      member_matching: default
+      path: G1
+      extra_kwargs: null
+    best_by_crps: M4_gam_k2_reg_deq
+    tie_set:
+    - M4_gam_k2_reg_deq
+    - M3_eqm_k2_reg
+    trend_decision: none
+    exp_a_primary_vs_m1:
+      mean_diff: -0.37652770595594826
+      se: 0.050203256955535285
+      ci_lo: -0.45681282537427703
+      ci_hi: -0.293619994487116
+      p_value: 0.0
+      n_blocks: 24
+      m1_mean_crps: 11.835708892057417
+      se_pct_of_m1: 0.42
+  prcp_mon:
+    primary_name: M2_sqrt_k0_grid
+    primary_spec:
+      name: M2_sqrt_k0_grid
+      method_code: M2
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: gridwise
+      coeff_window: none
+      dequantize: false
+      member_matching: default
+      path: G1
+      extra_kwargs:
+        prcp_transform: sqrt
+    backup_name: M8_csgd_reg
+    backup_spec:
+      name: M8_csgd_reg
+      method_code: M8
+      trend: none
+      window_k: 0
+      symmetric_window: false
+      spatial_pooling: regional_all
+      coeff_window: none
+      dequantize: false
+      member_matching: default
+      path: G1
+      extra_kwargs:
+        prcp_family: csgd
+    best_by_crps: M8_csgd_reg
+    tie_set:
+    - M2_sqrt_k0_grid
+    - M4_gam_k2_reg_deq
+    - M3_eqm_k0_grid_deq
+    - M8_csgd_reg
+    trend_decision: none
+    exp_a_primary_vs_m1:
+      mean_diff: -1.2326872697736608
+      se: 0.2867168804744866
+      ci_lo: -1.682742944635083
+      ci_hi: -0.7317788597050592
+      p_value: 0.0
+      n_blocks: 24
+      m1_mean_crps: 29.847301554528354
+      se_pct_of_m1: 0.96

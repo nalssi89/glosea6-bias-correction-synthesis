@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GloSea6 편의보정 한페이지 종합 결과표</title>
+<style>
+  @page { size: A4 landscape; margin: 6mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "NanumGothic", "Malgun Gothic", sans-serif; background: #eef2f7; color: #162231; font-size: 10.6px; line-height: 1.32; }
+  .page { max-width: 1420px; margin: 10px auto; background: #fff; border: 1px solid #d5dfe9; border-radius: 10px; padding: 13px 16px 12px; box-shadow: 0 3px 16px rgba(15,30,50,0.08); }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: linear-gradient(135deg, #0d253f 0%, #1b4f72 60%, #136f7a 100%); color: #fff; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px; }
+  .hdr h1 { margin: 0 0 2px; font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+  .hdr .sub { font-size: 10.2px; opacity: 0.92; }
+  .hdr-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .btn { padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.16); color: #fff; font-size: 10.5px; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: rgba(255,255,255,0.28); }
+  .sec-title { font-size: 11.8px; font-weight: 800; color: #0f3554; margin: 7px 0 4px; display: flex; justify-content: space-between; align-items: baseline; border-left: 4px solid #1b4f72; padding-left: 7px; }
+  .sec-title span.note { font-size: 9.6px; color: #5b6b7d; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; font-size: 10px; }
+  th, td { padding: 4px 5.5px; border: 1px solid #dde4ed; text-align: right; vertical-align: middle; }
+  th { background: #f1f5fa; color: #24364a; font-weight: 800; text-align: center; font-size: 9.7px; }
+  td.left, th.left { text-align: left; }
+  .row-m1 td { background: #e8f3fc !important; font-weight: 700; }
+  .row-m6 td { background: #fdf0ee !important; }
+  .badge-adopt { display: inline-block; background: #1b4f72; color: #fff; font-weight: 800; font-size: 9.5px; padding: 1.5px 6px; border-radius: 4px; }
+  .chip { display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 9px; font-weight: 700; }
+  .chip.fail { background: #fadbd8; color: #922b21; }
+  .pos { color: #196f3d; font-weight: 700; }
+  .qdm-txt { color: #b03a2e; font-weight: 700; font-size: 9.5px; }
+  .muted-sm { color: #5b6b7d; font-size: 9.1px; }
+  .sub-a { color: #526273; font-size: 8.8px; font-weight: 500; }
+  .grid-bottom { display: grid; grid-template-columns: 1.18fr 1fr; gap: 11px; margin-top: 8px; }
+  .sub-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .mon-strip { background: #f6f9fc; border: 1px solid #dde4ed; border-radius: 5px; padding: 4px 7px; margin-top: 4px; font-size: 9.3px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .footer-box { margin-top: 8px; background: #f7f9fc; border: 1px solid #d7e1ec; border-left: 4px solid #148f77; border-radius: 6px; padding: 6px 10px; font-size: 9.8px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .footer-box b { color: #0f3554; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; border: none; box-shadow: none; padding: 0; max-width: none; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hdr">
+    <div>
+      <h1>GloSea6 기온·강수 편의보정 전체 결과 한페이지 종합 요약표 (ERA5 0.25° 한반도 403격자)</h1>
+      <div class="sub">
+        설계: v4.6+Neon/GPT 합의 · 경로 G1 고정(남한 178 · 북한 225) · 실험 A 157회×24년(1993–2016) · 실험 B 230회(2022–2026) · 잠금 SHA-256: <code>b183823e9687…</code>
+      </div>
+    </div>
+    <div class="hdr-actions no-print">
+      <a class="btn" href="dashboard.html">6탭 대시보드 열기</a>
+      <button class="btn" onclick="window.print()">인쇄 / PDF 저장 (A4 가로)</button>
+    </div>
+  </div>
+
+  <!-- TABLE 1: Master 4-Target Summary -->
+  <div class="sec-title">
+    <span>① 변수 × 상품별 최종 채택 · 다지표 · 교차프레임워크 종합 결과표 (실험 B 230회 핵심 리드 기준)</span>
+    <span class="note">★ 사전 등록 Stage 2 게이트 최종 현업 채택: 4개 대상 전체 M1 평균편차 (30년 체제 기본 유지)</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="left" style="width:98px;">대상 (핵심리드)</th>
+        <th class="left" style="width:128px;">최종 채택 /<br/>Stage 1b 주후보</th>
+        <th>실험 A (1993–16)<br/>RAW→M1 / 최고</th>
+        <th>실험 B CRPSS<br/>RAW→M1 (개선Δ)</th>
+        <th>탈추세 CRPSS /<br/>RPSS / 영역CRPSS</th>
+        <th>BSS<br/>BN / AN</th>
+        <th>Bias · MAE<br/>RMSE · 산포비</th>
+        <th>MSSS /<br/>ACC</th>
+        <th>공간 · 독립 검증<br/>남/북 · ASOS66 · KMA62</th>
+        <th>트랙 R<br/>Pre_Task<br/>(23–26)</th>
+        <th>Stage 2 게이트<br/>&amp; 실험 C</th>
+        <th>탐색 B 최고 /<br/>M6 QDM</th>
+      </tr>
+    </thead>
+    <tbody><tr>
+          <td class="left"><strong>기온 · 주별 (W03–W06)</strong></td>
+          <td class="left"><span class="badge-adopt">M1 평균편차</span><br/><span class="muted-sm">주후보: M8_emos_52w_reg</span></td>
+          <td>-0.335 → <b>-0.008</b><br/><span class="muted-sm">최고 +0.008</span></td>
+          <td style="background:rgba(30,132,73,0.27);">-0.059 → <b>+0.1583</b><br/><span class="pos">(+0.217)</span></td>
+          <td><b>+0.122</b> / +0.226<br/><span class="muted-sm">영역 +0.185</span></td>
+          <td>+0.191 / +0.245</td>
+          <td>-0.04°C · 1.63<br/><span class="muted-sm">RMSE 2.19 · 산포 0.94</span></td>
+          <td><b>+0.228</b> / +0.215</td>
+          <td>남 +0.167 / 북 +0.152<br/><span class="muted-sm">ASOS66 +0.100 · KMA62 +0.196</span></td>
+          <td>+0.159</td>
+          <td><span class="chip fail">주후보 FAIL</span> → M1<br/><span class="muted-sm">30y:유지 · 누적:고정</span></td>
+          <td><b>M1 평균편차</b> (+0.1583)<br/><span class="qdm-txt">QDM +0.1459</span></td>
+        </tr><tr>
+          <td class="left"><strong>기온 · 월별 (M01–M03)</strong></td>
+          <td class="left"><span class="badge-adopt">M1 평균편차</span><br/><span class="muted-sm">주후보: M7_reg_52w_sn</span></td>
+          <td>-0.932 → <b>-0.019</b><br/><span class="muted-sm">최고 +0.019</span></td>
+          <td style="background:rgba(30,132,73,0.46);">-0.177 → <b>+0.3161</b><br/><span class="pos">(+0.494)</span></td>
+          <td><b>+0.140</b> / +0.448<br/><span class="muted-sm">영역 +0.363</span></td>
+          <td>+0.420 / +0.459</td>
+          <td>+0.00°C · 0.94<br/><span class="muted-sm">RMSE 1.27 · 산포 1.03</span></td>
+          <td><b>+0.460</b> / +0.262</td>
+          <td>남 +0.340 / 북 +0.298<br/><span class="muted-sm">ASOS66 +0.201 · KMA62 +0.393</span></td>
+          <td>+0.284</td>
+          <td><span class="chip fail">주후보 FAIL</span> → M1<br/><span class="muted-sm">30y:유지 · 누적:고정</span></td>
+          <td><b>M1 평균편차</b> (+0.3161)<br/><span class="qdm-txt">QDM +0.3096</span></td>
+        </tr><tr>
+          <td class="left"><strong>강수 · 주별 (W03–W06)</strong></td>
+          <td class="left"><span class="badge-adopt">M1 평균편차</span><br/><span class="muted-sm">주후보: M4_gam_k2_reg_deq</span></td>
+          <td>-0.058 → <b>-0.027</b><br/><span class="muted-sm">최고 -0.008</span></td>
+          <td style="background:rgba(192,57,43,0.08);">-0.034 → <b>-0.0085</b><br/><span class="pos">(+0.026)</span></td>
+          <td><b>+0.075</b> / -0.013<br/><span class="muted-sm">영역 +0.014</span></td>
+          <td>-0.029 / +0.003</td>
+          <td>+0.35mm · 19.43<br/><span class="muted-sm">RMSE 31.08 · 산포 1.10</span></td>
+          <td><b>-0.048</b> / +0.144</td>
+          <td>남 -0.014 / 북 -0.003<br/><span class="muted-sm">ASOS66 -0.006 · KMA62 -0.009</span></td>
+          <td>-0.028</td>
+          <td><span class="chip fail">주후보 FAIL</span> → M1<br/><span class="muted-sm">30y:유지 · 누적:채택</span></td>
+          <td><b>M7 회귀</b> (+0.0143)<br/><span class="qdm-txt">QDM -0.0293</span></td>
+        </tr><tr>
+          <td class="left"><strong>강수 · 월별 (M01–M03)</strong></td>
+          <td class="left"><span class="badge-adopt">M1 평균편차</span><br/><span class="muted-sm">주후보: M2_sqrt_k0_grid</span></td>
+          <td>-0.212 → <b>-0.073</b><br/><span class="muted-sm">최고 -0.028</span></td>
+          <td style="background:rgba(30,132,73,0.10);">-0.140 → <b>+0.0201</b><br/><span class="pos">(+0.160)</span></td>
+          <td><b>+0.089</b> / +0.017<br/><span class="muted-sm">영역 +0.077</span></td>
+          <td>-0.003 / +0.034</td>
+          <td>-3.38mm · 40.91<br/><span class="muted-sm">RMSE 60.78 · 산포 1.10</span></td>
+          <td><b>+0.067</b> / +0.338</td>
+          <td>남 +0.025 / 북 +0.015<br/><span class="muted-sm">ASOS66 +0.021 · KMA62 +0.056</span></td>
+          <td>-0.029</td>
+          <td><span class="chip fail">주후보 FAIL</span> → M1<br/><span class="muted-sm">30y:유지 · 누적:고정</span></td>
+          <td><b>M8 CSGD</b> (+0.0399)<br/><span class="qdm-txt">QDM +0.0170</span></td>
+        </tr></tbody>
+  </table>
+
+  <div class="grid-bottom">
+    <!-- LEFT: Table 2 (All Methods M0-M10) -->
+    <div>
+      <div class="sec-title">
+        <span>② 전 기법(M0–M10, 11종·12세부) 실험 B (괄호: 실험 A) CRPSS 성적표</span>
+        <span class="note">★: 대상별 탐색 B 1위 · ▶: M6 QDM</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="left" style="width:122px;">기법 (정의 계열)</th>
+            <th>기온·주별 (W03–06)</th>
+            <th>기온·월별 (M01–03)</th>
+            <th>강수·주별 (W03–06)</th>
+            <th>강수·월별 (M01–03)</th>
+          </tr>
+        </thead>
+        <tbody><tr class=""><td class="left"><strong>M0 RAW (원시)</strong></td><td style="background:rgba(192,57,43,0.16);text-align:center;"><b>-0.0590</b><span class="sub-a"> (A -0.335)</span></td><td style="background:rgba(192,57,43,0.34);text-align:center;"><b>-0.1775</b><span class="sub-a"> (A -0.932)</span></td><td style="background:rgba(192,57,43,0.12);text-align:center;"><b>-0.0340</b><span class="sub-a"> (A -0.058)</span></td><td style="background:rgba(192,57,43,0.28);text-align:center;"><b>-0.1400</b><span class="sub-a"> (A -0.212)</span></td></tr><tr class="row-m1"><td class="left"><strong>M1 평균편차 ★채택</strong></td><td style="background:rgba(30,132,73,0.27);text-align:center;"><b>+0.1583</b>★<span class="sub-a"> (A -0.008)</span></td><td style="background:rgba(30,132,73,0.46);text-align:center;"><b>+0.3161</b>★<span class="sub-a"> (A -0.019)</span></td><td style="background:rgba(192,57,43,0.08);text-align:center;"><b>-0.0085</b><span class="sub-a"> (A -0.027)</span></td><td style="background:rgba(30,132,73,0.10);text-align:center;"><b>+0.0201</b><span class="sub-a"> (A -0.073)</span></td></tr><tr class=""><td class="left"><strong>M2 MVA</strong></td><td style="background:rgba(30,132,73,0.26);text-align:center;"><b>+0.1491</b><span class="sub-a"> (A -0.010)</span></td><td style="background:rgba(30,132,73,0.45);text-align:center;"><b>+0.3120</b><span class="sub-a"> (A -0.027)</span></td><td style="background:rgba(192,57,43,0.16);text-align:center;"><b>-0.0564</b><span class="sub-a"> (A -0.012)</span></td><td style="background:rgba(192,57,43,0.10);text-align:center;"><b>-0.0180</b><span class="sub-a"> (A -0.028)</span></td></tr><tr class=""><td class="left"><strong>M3 EQM</strong></td><td style="background:rgba(30,132,73,0.26);text-align:center;"><b>+0.1501</b><span class="sub-a"> (A -0.011)</span></td><td style="background:rgba(30,132,73,0.44);text-align:center;"><b>+0.2983</b><span class="sub-a"> (A -0.041)</span></td><td style="background:rgba(192,57,43,0.15);text-align:center;"><b>-0.0549</b><span class="sub-a"> (A -0.010)</span></td><td style="background:rgba(192,57,43,0.13);text-align:center;"><b>-0.0402</b><span class="sub-a"> (A -0.029)</span></td></tr><tr class=""><td class="left"><strong>M4 모수QM</strong></td><td style="background:rgba(30,132,73,0.26);text-align:center;"><b>+0.1491</b><span class="sub-a"> (A -0.010)</span></td><td style="background:rgba(30,132,73,0.45);text-align:center;"><b>+0.3120</b><span class="sub-a"> (A -0.027)</span></td><td style="background:rgba(192,57,43,0.15);text-align:center;"><b>-0.0533</b><span class="sub-a"> (A -0.008)</span></td><td style="background:rgba(192,57,43,0.12);text-align:center;"><b>-0.0321</b><span class="sub-a"> (A -0.017)</span></td></tr><tr class=""><td class="left"><strong>M5 DQM/QM</strong></td><td style="background:rgba(30,132,73,0.11);text-align:center;"><b>+0.0223</b><span class="sub-a"> (A -0.041)</span></td><td style="background:rgba(30,132,73,0.39);text-align:center;"><b>+0.2581</b><span class="sub-a"> (A -0.055)</span></td><td style="background:rgba(192,57,43,0.18);text-align:center;"><b>-0.0750</b><span class="sub-a"> (A -0.044)</span></td><td style="background:rgba(192,57,43,0.14);text-align:center;"><b>-0.0461</b><span class="sub-a"> (A -0.044)</span></td></tr><tr class="row-m6"><td class="left"><strong>M6 QDM ▶</strong></td><td style="background:rgba(30,132,73,0.26);text-align:center;"><b>+0.1459</b><span class="sub-a"> (A -0.072)</span></td><td style="background:rgba(30,132,73,0.45);text-align:center;"><b>+0.3096</b><span class="sub-a"> (A -0.033)</span></td><td style="background:rgba(192,57,43,0.11);text-align:center;"><b>-0.0293</b><span class="sub-a"> (A -0.118)</span></td><td style="background:rgba(30,132,73,0.10);text-align:center;"><b>+0.0170</b><span class="sub-a"> (A -0.081)</span></td></tr><tr class=""><td class="left"><strong>M7 회귀</strong></td><td style="background:rgba(30,132,73,0.24);text-align:center;"><b>+0.1323</b><span class="sub-a"> (A +0.007)</span></td><td style="background:rgba(30,132,73,0.40);text-align:center;"><b>+0.2691</b><span class="sub-a"> (A +0.018)</span></td><td style="background:rgba(30,132,73,0.10);text-align:center;"><b>+0.0143</b>★<span class="sub-a"> (A -0.173)</span></td><td style="background:rgba(30,132,73,0.12);text-align:center;"><b>+0.0309</b><span class="sub-a"> (A -1.226)</span></td></tr><tr class=""><td class="left"><strong>M8 EMOS / CSGD</strong></td><td style="background:rgba(30,132,73,0.23);text-align:center;"><b>+0.1269</b><span class="sub-a"> (A +0.008)</span></td><td style="background:rgba(30,132,73,0.41);text-align:center;"><b>+0.2710</b><span class="sub-a"> (A +0.020)</span></td><td style="background:rgba(30,132,73,0.10);text-align:center;"><b>+0.0125</b><span class="sub-a"> (A -0.024)</span></td><td style="background:rgba(30,132,73,0.13);text-align:center;"><b>+0.0399</b>★<span class="sub-a"> (A -0.013)</span></td></tr><tr class=""><td class="left"><strong>M8 검열EMOS</strong></td><td class="muted-sm" style="text-align:center;">—</td><td class="muted-sm" style="text-align:center;">—</td><td style="background:rgba(30,132,73,0.09);text-align:center;"><b>+0.0076</b><span class="sub-a"> (A -0.024)</span></td><td style="background:rgba(30,132,73,0.12);text-align:center;"><b>+0.0305</b><span class="sub-a"> (A +0.002)</span></td></tr><tr class=""><td class="left"><strong>M9 LightGBM</strong></td><td style="background:rgba(30,132,73,0.10);text-align:center;"><b>+0.0164</b><span class="sub-a"> (A -0.093)</span></td><td style="background:rgba(30,132,73,0.21);text-align:center;"><b>+0.1081</b><span class="sub-a"> (A -0.112)</span></td><td style="background:rgba(192,57,43,0.13);text-align:center;"><b>-0.0365</b><span class="sub-a"> (A -0.056)</span></td><td style="background:rgba(192,57,43,0.10);text-align:center;"><b>-0.0170</b><span class="sub-a"> (A -0.029)</span></td></tr><tr class=""><td class="left"><strong>M10 결합</strong></td><td style="background:rgba(30,132,73,0.25);text-align:center;"><b>+0.1399</b><span class="sub-a"> (A -0.007)</span></td><td style="background:rgba(30,132,73,0.43);text-align:center;"><b>+0.2892</b><span class="sub-a"> (A +0.004)</span></td><td style="background:rgba(30,132,73,0.10);text-align:center;"><b>+0.0140</b><span class="sub-a"> (A -0.029)</span></td><td style="background:rgba(30,132,73,0.11);text-align:center;"><b>+0.0291</b><span class="sub-a"> (A -0.527)</span></td></tr></tbody>
+      </table>
+    </div>
+
+    <!-- RIGHT: Table 3A (Lead), 3B (Season), 3C (Year) -->
+    <div>
+      <div class="sec-title">
+        <span>③-A 리드 타임별 CRPSS (실험 B, W01–W08 및 M01–M03)</span>
+        <span class="note">핵심리드: W03–W06 / M01–M03</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th class="left">대상 (기법)</th><th>W01</th><th>W02</th><th>W03</th><th>W04</th><th>W05</th><th>W06</th><th>W07</th><th>W08</th></tr>
+        </thead>
+        <tbody><tr><td class="left"><b>기온·주 (M1)</b></td><td style="background:rgba(30,132,73,0.50);text-align:center;">+0.641</td><td style="background:rgba(30,132,73,0.50);text-align:center;">+0.357</td><td style="background:rgba(30,132,73,0.32);text-align:center;">+0.202</td><td style="background:rgba(30,132,73,0.25);text-align:center;">+0.139</td><td style="background:rgba(30,132,73,0.24);text-align:center;">+0.137</td><td style="background:rgba(30,132,73,0.27);text-align:center;">+0.155</td><td style="background:rgba(30,132,73,0.26);text-align:center;">+0.154</td><td style="background:rgba(30,132,73,0.25);text-align:center;">+0.141</td></tr><tr><td class="left"><b>강수·주 (M1)</b></td><td style="background:rgba(30,132,73,0.43);text-align:center;">+0.292</td><td style="background:rgba(30,132,73,0.20);text-align:center;">+0.098</td><td style="background:rgba(192,57,43,0.07);text-align:center;">-0.002</td><td style="background:rgba(192,57,43,0.09);text-align:center;">-0.014</td><td style="background:rgba(192,57,43,0.08);text-align:center;">-0.009</td><td style="background:rgba(192,57,43,0.08);text-align:center;">-0.009</td><td style="background:rgba(192,57,43,0.10);text-align:center;">-0.022</td><td style="background:rgba(192,57,43,0.09);text-align:center;">-0.016</td></tr><tr><td class="left"><b>강수·주 (M7탐색)</b></td><td style="background:rgba(30,132,73,0.42);text-align:center;">+0.280</td><td style="background:rgba(30,132,73,0.19);text-align:center;">+0.095</td><td style="background:rgba(30,132,73,0.10);text-align:center;">+0.018</td><td style="background:rgba(30,132,73,0.09);text-align:center;">+0.012</td><td style="background:rgba(30,132,73,0.10);text-align:center;">+0.013</td><td style="background:rgba(30,132,73,0.10);text-align:center;">+0.013</td><td style="background:rgba(30,132,73,0.09);text-align:center;">+0.010</td><td style="background:rgba(30,132,73,0.09);text-align:center;">+0.012</td></tr></tbody>
+      </table>
+      <div class="mon-strip"><span><b>기온·월(M1)</b>: M01 <b>+0.342</b> / M02 <b>+0.306</b> / M03 <b>+0.299</b></span><span><b>강수·월(M1)</b>: M01 <b>+0.009</b> / M02 <b>+0.029</b> / M03 <b>+0.023</b></span><span><b>강수·월(M8 CSGD)</b>: M01 <b>+0.039</b> / M02 <b>+0.042</b> / M03 <b>+0.040</b></span></div>
+
+      <div class="sub-grid-2">
+        <div>
+          <div class="sec-title"><span>③-B 계절별 CRPSS (실험 B)</span><span class="note">강수: M1/탐색</span></div>
+          <table>
+            <thead><tr><th class="left">대상</th><th>봄</th><th>여름</th><th>가을</th><th>겨울</th></tr></thead>
+            <tbody><tr><td class="left"><b>기온·주 (M1)</b></td><td style="background:rgba(30,132,73,0.31);text-align:center;"><b>+0.194</b></td><td style="background:rgba(30,132,73,0.46);text-align:center;"><b>+0.316</b></td><td style="background:rgba(30,132,73,0.31);text-align:center;"><b>+0.188</b></td><td style="background:rgba(30,132,73,0.08);text-align:center;"><b>+0.004</b></td></tr><tr><td class="left"><b>기온·월 (M1)</b></td><td style="background:rgba(30,132,73,0.50);text-align:center;"><b>+0.356</b></td><td style="background:rgba(30,132,73,0.50);text-align:center;"><b>+0.495</b></td><td style="background:rgba(30,132,73,0.50);text-align:center;"><b>+0.381</b></td><td style="background:rgba(30,132,73,0.12);text-align:center;"><b>+0.034</b></td></tr><tr><td class="left"><b>강수·주 (M1 / M7)</b></td><td style="background:rgba(30,132,73,0.11);text-align:center;">+0.005<span class="sub-a">/+0.021</span></td><td style="background:rgba(30,132,73,0.09);text-align:center;">-0.016<span class="sub-a">/+0.012</span></td><td style="background:rgba(30,132,73,0.10);text-align:center;">+0.002<span class="sub-a">/+0.016</span></td><td style="background:rgba(30,132,73,0.09);text-align:center;">-0.022<span class="sub-a">/+0.007</span></td></tr><tr><td class="left"><b>강수·월 (M1 / M8)</b></td><td style="background:rgba(30,132,73,0.08);text-align:center;">-0.033<span class="sub-a">/+0.003</span></td><td style="background:rgba(30,132,73,0.12);text-align:center;">+0.015<span class="sub-a">/+0.034</span></td><td style="background:rgba(30,132,73,0.17);text-align:center;">+0.056<span class="sub-a">/+0.074</span></td><td style="background:rgba(30,132,73,0.11);text-align:center;">+0.018<span class="sub-a">/+0.025</span></td></tr></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="sec-title"><span>③-C 연도별 CRPSS (2022–26)</span><span class="note">강수: M1/탐색</span></div>
+          <table>
+            <thead><tr><th class="left">대상</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th></tr></thead>
+            <tbody><tr><td class="left"><b>기온·주 (M1)</b></td><td style="background:rgba(192,57,43,0.11);text-align:center;"><b>-0.026</b></td><td style="background:rgba(30,132,73,0.30);text-align:center;"><b>+0.179</b></td><td style="background:rgba(30,132,73,0.43);text-align:center;"><b>+0.289</b></td><td style="background:rgba(30,132,73,0.26);text-align:center;"><b>+0.147</b></td><td style="background:rgba(30,132,73,0.30);text-align:center;"><b>+0.180</b></td></tr><tr><td class="left"><b>기온·월 (M1)</b></td><td style="background:rgba(192,57,43,0.24);text-align:center;"><b>-0.111</b></td><td style="background:rgba(30,132,73,0.49);text-align:center;"><b>+0.345</b></td><td style="background:rgba(30,132,73,0.50);text-align:center;"><b>+0.493</b></td><td style="background:rgba(30,132,73,0.45);text-align:center;"><b>+0.311</b></td><td style="background:rgba(30,132,73,0.50);text-align:center;"><b>+0.373</b></td></tr><tr><td class="left"><b>강수·주 (M1 / M7)</b></td><td style="background:rgba(192,57,43,0.08);text-align:center;">-0.059<span class="sub-a">/-0.006</span></td><td style="background:rgba(30,132,73,0.09);text-align:center;">-0.006<span class="sub-a">/+0.005</span></td><td style="background:rgba(30,132,73,0.12);text-align:center;">-0.011<span class="sub-a">/+0.034</span></td><td style="background:rgba(30,132,73,0.11);text-align:center;">+0.032<span class="sub-a">/+0.022</span></td><td style="background:rgba(30,132,73,0.10);text-align:center;">-0.009<span class="sub-a">/+0.013</span></td></tr><tr><td class="left"><b>강수·월 (M1 / M8)</b></td><td style="background:rgba(30,132,73,0.09);text-align:center;">-0.031<span class="sub-a">/+0.007</span></td><td style="background:rgba(30,132,73,0.14);text-align:center;">+0.017<span class="sub-a">/+0.046</span></td><td style="background:rgba(30,132,73,0.11);text-align:center;">+0.017<span class="sub-a">/+0.026</span></td><td style="background:rgba(30,132,73,0.16);text-align:center;">+0.078<span class="sub-a">/+0.068</span></td><td style="background:rgba(30,132,73,0.14);text-align:center;">+0.004<span class="sub-a">/+0.054</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-box">
+    <div><b>1. 최종 현업 채택 (M1 평균편차):</b> 2022–2026 독립검증에서 기온은 승온 신호를 보존한 M1이 전 리드·남북한·ASOS66·KMA62에서 최고 성능(월별 CRPSS +0.316, Bias +0.002°C). Stage 1b 회귀/EMOS(M7/M8)는 1993–2016 평년 수축으로 음의 편향(-0.28~-0.54°C) 발생.</div>
+    <div><b>2. M6 QDM 적용 결과:</b> 실험 A·B 모두 인과 경험분포로 적용·검증. 기온에서 M1과 대등한 Bias·MAE(월별 +0.310, 영역 CRPSS +0.367 1위)로 승온 델타를 우수하게 보존했고, 강수에서도 기존 QM(M5)을 일관되게 상회.</div>
+    <div><b>3. 강수 차기 재검증 권고:</b> 강수 핵심 리드(W03–W06, M01–M03)에서는 분포 수축형인 <b>M8 CSGD</b>(월별 +0.040, 5개년 연속 양수)와 <b>M7 회귀</b>(주별 +0.014, 4계절 양수)가 탐색 1위 → 2026-08 이후 신규 표본에서 사전 등록 재검증 권장.</div>
+  </div>
+</div>
+</body>
+</html>

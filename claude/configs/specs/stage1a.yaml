@@ -1,0 +1,35 @@
+# Stage 1a combinations (§7): 2–3 options per method, fixed before the run.
+# Keys: label -> "CODE option=value ..." (ocp.methods.spec). Sections apply per variable.
+common:
+  M0: "M0"
+  M1: "M1"
+  M1_k1: "M1 k=1"
+  M1_k2: "M1 k=2"
+  M1_k1s: "M1 k=1 sym=1"          # symmetric window, reference only (§4.5)
+  M2: "M2"
+  M3: "M3"
+  M5: "M5"
+  M6: "M6"
+  M7: "M7"
+  M7w: "M7 pool=w52"
+  M7w_sn: "M7 pool=w52 space=sn"
+  M7_k1: "M7 k=1"
+  M8: "M8"
+  M8w: "M8 pool=w52"
+  M8_sn: "M8 space=sn"
+  M8w_sn: "M8 pool=w52 space=sn"
+  M10: "M10 comp=M1,M7"
+t15m:
+  M1_tr: "M1 trend=lin"
+  M2_tr: "M2 trend=lin"
+  M2_infl: "M2 match=infl"
+  M3_infl: "M3 match=infl"
+  M5_infl: "M5 match=infl"
+  M7w_tr: "M7 pool=w52 trend=lin"
+  M8w_tr: "M8 pool=w52 trend=lin"
+prcp:
+  M3_dq: "M3 dq=1"
+  M4: "M4"
+  M4_dq: "M4 dq=1"
+  M5_dq: "M5 dq=1"
+  M6_dq: "M6 dq=1"

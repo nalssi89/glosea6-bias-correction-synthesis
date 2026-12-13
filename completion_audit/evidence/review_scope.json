@@ -1,0 +1,1807 @@
+{
+ "version": 1,
+ "artifact": {
+  "identity": "final_synthesis",
+  "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+  "view": "README, dashboard, operational example, tables"
+ },
+ "categories": [
+  {
+   "id": "task",
+   "label": "의사결정에 필요한 답",
+   "applicable": true,
+   "assessment": "설정, 기온, 강수, 누적 효과, 영역 확률, 한계 중 누적과 영역 확률을 보완해야 한다."
+  },
+  {
+   "id": "clear",
+   "label": "설명의 명확성",
+   "applicable": true,
+   "assessment": "대시보드 9개 절 중 설정 판정, 다른 기법, 최근 발행분에서 실행 경로나 계산 정의가 불명확하다."
+  },
+  {
+   "id": "view",
+   "label": "화면과 조작",
+   "applicable": true,
+   "assessment": "데스크톱의 요약, 판정 전환, 발행분 지도를 표본 확인했다. 좁은 화면은 확인하지 않았다."
+  },
+  {
+   "id": "source",
+   "label": "비교 근거",
+   "applicable": true,
+   "assessment": "k=1, 누적, 학습 연수, 혼합 중 누적 옵션만 실제 실험 경로와 달랐다."
+  },
+  {
+   "id": "values",
+   "label": "수치 정확성",
+   "applicable": true,
+   "assessment": "본문 5절의 개별 리드 22행과 묶음 4행이 재계산 및 표기 정밀도와 일치했다."
+  },
+  {
+   "id": "chart",
+   "label": "그림 안의 값과 표기",
+   "applicable": true,
+   "assessment": "요약 카드 4개, 핵심 묶음 판정도, 강수 M02 지도에서 표시값과 원표를 대조했다."
+  },
+  {
+   "id": "detail",
+   "label": "출처와 실행 이력",
+   "applicable": true,
+   "assessment": "최종 예시 4종 모두 원 멤버 번호와 실행 기록이 없어 운영 명세를 충족하지 못한다."
+  },
+  {
+   "id": "cross",
+   "label": "산출물 간 일관성",
+   "applicable": true,
+   "assessment": "6개 대조 중 누적 옵션, Claude M6 분류, 영역 확률의 정의가 어긋났다."
+  },
+  {
+   "id": "qc",
+   "label": "데이터 품질 통제",
+   "applicable": true,
+   "assessment": "입력 일치, 관측 범위, 혼합 가중의 날짜, 격자 유효성, 결측 시 중단 중 마지막 통제가 실패했다."
+  },
+  {
+   "id": "claims",
+   "label": "결론의 근거",
+   "applicable": true,
+   "assessment": "핵심 결론 7개 중 누적 효과 불변 주장은 실제 실험 C와 충돌한다. 강수 결론에는 점수 종류를 명시해야 한다."
+  }
+ ],
+ "units": [
+  {
+   "id": "task-0",
+   "label": "선택 설정",
+   "kind": "question",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "task": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "decisions.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "task-1",
+   "label": "기온 성능",
+   "kind": "question",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "task": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "task-2",
+   "label": "강수 성능",
+   "kind": "question",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "task": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "task-3",
+   "label": "누적 실험",
+   "kind": "question",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "task": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "cumulative.json, cumulative_review.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "task-3",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "task-4",
+   "label": "영역 확률",
+   "kind": "question",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "task": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "area_comparison.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "task-4",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "task-5",
+   "label": "한계",
+   "kind": "question",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "task": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "README §12"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "clear-0",
+   "label": "결론",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "clear-1",
+   "label": "리드별 숙련도",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "clear-2",
+   "label": "설정 판정",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "cumulative.json, cumulative_review.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "clear-2",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "clear-3",
+   "label": "다른 기법",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "candidate_checks.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "clear-3",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "clear-4",
+   "label": "확률 신뢰도",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "clear-5",
+   "label": "공간·계절·구간",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "clear-6",
+   "label": "평년 혼합",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "decisions.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "clear-7",
+   "label": "최근 발행분",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "area_comparison.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "clear-7",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "clear-8",
+   "label": "한계",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "clear": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard/template.html §limits"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "view-0",
+   "label": "요약",
+   "kind": "control",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "view": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "Chrome 4 cards, 0.089/0.120/0.000/-0.007"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "view-1",
+   "label": "판정 전환",
+   "kind": "control",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "view": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "Chrome 핵심 Holm p 0.112 → 최우선 p 0.227"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "view-2",
+   "label": "지도 전환",
+   "kind": "control",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "view": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "Chrome t15m W03 → prcp M01/M02, 95.3 mm"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "view-3",
+   "label": "좁은 화면",
+   "kind": "control",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "view": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "unverified",
+       "evidence": [],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "source-0",
+   "label": "k=1",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "source": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "decisions.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "source-1",
+   "label": "누적",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "source": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "cumulative.json, cumulative_review.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "source-1",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "source-2",
+   "label": "학습 연수",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "source": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "decisions.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "source-3",
+   "label": "혼합",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "source": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "decisions.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W03",
+   "label": "t15m_week-W03",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W03, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W03-W06",
+   "label": "t15m_week-W03-W06",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W03-W06, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W01",
+   "label": "t15m_week-W01",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W01, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W02",
+   "label": "t15m_week-W02",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W02, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W04",
+   "label": "t15m_week-W04",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W04, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W05",
+   "label": "t15m_week-W05",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W05, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W06",
+   "label": "t15m_week-W06",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W06, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W07",
+   "label": "t15m_week-W07",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W07, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_week-W08",
+   "label": "t15m_week-W08",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_week-W08, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_mon-M01",
+   "label": "t15m_mon-M01",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_mon-M01, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_mon-M01-M03",
+   "label": "t15m_mon-M01-M03",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_mon-M01-M03, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_mon-M02",
+   "label": "t15m_mon-M02",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_mon-M02, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-t15m_mon-M03",
+   "label": "t15m_mon-M03",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv t15m_mon-M03, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W03",
+   "label": "prcp_week-W03",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W03, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W03-W06",
+   "label": "prcp_week-W03-W06",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W03-W06, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W01",
+   "label": "prcp_week-W01",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W01, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W02",
+   "label": "prcp_week-W02",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W02, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W04",
+   "label": "prcp_week-W04",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W04, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W05",
+   "label": "prcp_week-W05",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W05, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W06",
+   "label": "prcp_week-W06",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W06, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W07",
+   "label": "prcp_week-W07",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W07, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_week-W08",
+   "label": "prcp_week-W08",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_week-W08, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_mon-M01",
+   "label": "prcp_mon-M01",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_mon-M01, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_mon-M01-M03",
+   "label": "prcp_mon-M01-M03",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_mon-M01-M03, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_mon-M02",
+   "label": "prcp_mon-M02",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_mon-M02, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "values-prcp_mon-M03",
+   "label": "prcp_mon-M03",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "values": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv prcp_mon-M03, skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "chart-0",
+   "label": "기온 주",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "chart": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv x Chrome desktop"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "chart-1",
+   "label": "기온 월",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "chart": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv x Chrome desktop"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "chart-2",
+   "label": "강수 주",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "chart": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv x Chrome desktop"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "chart-3",
+   "label": "강수 월",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "chart": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv x Chrome desktop"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "chart-4",
+   "label": "설정 핵심",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "chart": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv x Chrome desktop"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "chart-5",
+   "label": "강수 M02",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "chart": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv x Chrome desktop"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "detail-0",
+   "label": "t15m_week",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "detail": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "product_contract.csv t15m_week"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "detail-0",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "detail-1",
+   "label": "t15m_mon",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "detail": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "product_contract.csv t15m_mon"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "detail-1",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "detail-2",
+   "label": "prcp_week",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "detail": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "product_contract.csv prcp_week"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "detail-2",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "detail-3",
+   "label": "prcp_mon",
+   "kind": "component",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "detail": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "product_contract.csv prcp_mon"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "detail-3",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cross-0",
+   "label": "README 5절–표",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "cross": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "published_leads.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "cross-1",
+   "label": "HTML–CSV",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "cross": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "cross-2",
+   "label": "지도–NetCDF",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "cross": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "dashboard_bindings.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "cross-3",
+   "label": "누적 설정–코드",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "cross": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "cumulative.json, cumulative_review.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "cross-3",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cross-4",
+   "label": "M6 유형–코드",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "cross": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "candidate_checks.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "cross-4",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cross-5",
+   "label": "운영영역 명세–CSV",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "cross": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "area_comparison.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "cross-5",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "qc-0",
+   "label": "입력",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "qc": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "input_archive.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "qc-1",
+   "label": "관측",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "qc": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "raw_check.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "qc-2",
+   "label": "가중",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "qc": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "summary.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "qc-3",
+   "label": "격자",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "qc": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "product_checks.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "qc-4",
+   "label": "결측 중단",
+   "kind": "comparison",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "qc": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "example_probes.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "qc-4",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "claims-0",
+   "label": "구현 간 근접",
+   "kind": "claim",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "claims": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "member_comparison.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "claims-1",
+   "label": "기온 우선 리드",
+   "kind": "claim",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "claims": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "claims-2",
+   "label": "강수 주별 CRPSS",
+   "kind": "claim",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "claims": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "claims-3",
+   "label": "강수 월별 CRPSS",
+   "kind": "claim",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "claims": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "skills.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "claims-4",
+   "label": "M1보다 유의한 후보기법 없음",
+   "kind": "claim",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "claims": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "candidate_checks.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "claims-5",
+   "label": "사후 분석",
+   "kind": "claim",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "claims": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "passed",
+       "evidence": [
+        "README §12"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": []
+    }
+   }
+  },
+  {
+   "id": "claims-6",
+   "label": "누적과 고정 동일",
+   "kind": "claim",
+   "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e",
+   "categories": {
+    "claims": {
+     "checks": [
+      {
+       "id": "check",
+       "state": "failed",
+       "evidence": [
+        "cumulative.json, cumulative_review.csv"
+       ],
+       "revision": "bfbf24de775156d0fcb8d22e8da0dea7fecea3ca7b23ef068c8d8e8b1b2fb34e"
+      }
+     ],
+     "findings": [
+      {
+       "id": "claims-6",
+       "status": "open",
+       "checkIds": [
+        "check"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
