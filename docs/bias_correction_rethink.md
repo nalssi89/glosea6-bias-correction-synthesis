@@ -26,7 +26,8 @@
 | GloSea6 과거재현과 실예측은 초기장이 다르다(대기 ERA5 대 기상청 4D-Var, 해양 GS-OSIA 대 FOAM). 과거재현에는 대기 초기 섭동이 없다 | C3S GloSea6-GC5.1 설명표 | 원문 | 과거재현 퍼짐이 2–6배 작은 이유를 설명한다(퍼짐 차이와의 연결은 추론) |
 | 기상청 실예측은 2026-03-31부터 KIM 분석장으로 초기화한다. 과거재현은 바뀌지 않는다 | ECMWF S2S KMA 모델 기록 | 원문 | 검증 기간 안에 편차 계단이 생길 수 있다 → 4절에서 자료로 확인 |
 | GloSea7은 없다. 2026-03 변경은 GloSea6 안의 GC5.1(SSP2-4.5 강제력)이고 과거재현 기간·멤버 수는 그대로다 | Met Office 공지 | 원문 | 시스템 교체에 대비할 필요는 아직 없다 |
-| 편차 제거 이상의 보정은 "가치가 미미하다". 단, 과거재현이 길수록 재보정 이득이 커진다 | Manzanas et al. 2019 Clim Dyn(C3S), Hemri et al. 2020 Clim Dyn | 원문 | 우리 결과(M1 > 27종)와 같다 |
+| 선행 1개월 계절평균(21년, 12멤버)에서 편차 제거(MVA 등) 이상의 재보정(CCR·RPC·LR·NGR)은 고기술 지역·계절 일부를 빼면 이득이 미미하고, 이득도 주로 신뢰도에서 나온다. 교차검증 아래 RPSS·ROCSS는 오히려 나빠진다. 멤버를 12→51로 늘려도 차이가 없고, 과거재현을 늘리면 재보정의 RPSS·신뢰도가 좋아진다 | Manzanas et al. 2019 Clim Dyn(C3S) | 원문(저자 수락본) | 우리 결과(M1 > 27종, 기온 재보정 악화)와 같다 |
+| 같은 C3S 자료로 만든 다중모델에서는 단일모델 CCR(재보정)을 권한다. 덧셈 보정만으로는 열대 퍼짐 부족이 남기 때문이다. 다만 SEAS5의 CRPS는 덧셈 보정과 CCR이 거의 같고, MVA가 대체로 약간 낫다. 가치가 작은 것은 복잡한 결합(EMOS, 22년 자료)이다 | Hemri et al. 2020 Clim Dyn | 원문 | "편차 제거면 충분하다"의 근거가 아니라 "복잡한 방법은 짧은 과거재현에서 이득이 없다"의 근거다 |
 | 24년 안팎의 과거재현으로 추정한 RPC·신호대잡음 역설은 표본 오차와 구별되지 않는다. 그것을 없애는 보정은 과적합이다 | Shi et al. 2015, Roberts & Vitart 2024 | 원문 | RPC 기반 신호 증폭은 하지 않는다 |
 | AI Weather Quest 2025–26 선두는 후처리형(MicroDuet = PBC)이다. 순수 AI 모델의 기온 이득은 "제한적"이고, 3–4주에 기후값을 넘기도 어렵다 | ECMWF 과학 블로그 2026, Newsletter 187 | 원문 | 지금 단계에서 AI 모델 교체는 근거가 없다 |
 | PBC·ABC의 큰 이득(+26–90%)은 낮은 기준선(RPSS 0.02–0.10) 위의 비율이고, 고정 평년 대비 비중심 상관이라 추세를 잡기만 해도 점수가 오른다 | Mouatadid et al. 2023 Nat Commun, arXiv 2604.16238 | 원문 | 우리 M1이 이미 온난화를 잡는다. 같은 이득을 기대할 수 없다 |
@@ -173,7 +174,7 @@
 - **근거**:
   - S2S 11개 모델 중 ECMWF가 최고이고, 기온 상관 0.5 이상이 약 4펜타드 유지된다(원문).
   - CPC 3–4주 전망은 다중모델을 동일 가중 또는 성적 가중으로 통합하고, 2015–2025 기온 HSS는 +37이다(원문).
-  - 반면 Hemri et al. 2020(원문): C3S 계절 삼분위 확률은 다중모델로 "거의 개선되지 않는다". 주된 효과는 음의 기술 제거다.
+  - 반면 Hemri et al. 2020(원문): C3S 계절 기온의 앙상블 CRPS는 다중모델로 좋아지지만(서아프리카에서 특히), 삼분위 확률은 거의 개선되지 않는다. 결합된 앙상블에서 확률을 다시 계산하는 것보다 모델별 삼분위 확률을 평균하는 편이 낫고, 그 이득은 기술이 낮은 중위도에서 나타난다. 성적 가중이나 EMOS는 22년 자료로는 동일 가중을 넘지 못한다.
   - 동아시아 여름 7모델 결합의 RMSE −4~−14%(초록).
 - **우리 자료**: GloSea6 외 자료가 없어 시험할 수 없다.
 - **판정**: **중장기 최대 후보.** 1개월 W03–W06에서 기대 이득이 가장 크다. 대신 자료 확보, 지연, 이용 조건이라는 운영 비용이 따른다. 먼저 ECMWF S2S 데이터베이스(연구용, 지연 공개)로 2022–26 같은 사례를 재채점해 이득을 확인한다.
@@ -247,7 +248,7 @@ r5는 최종 설정의 보정 멤버(`final_synthesis/work/members/`, 기온·�
 - ECMWF Newsletter 173(48r1 확장예측 구성), UEF 2026 Stockdale(SEAS6)
 - CPC 도구·3–4주 전망: cpc.ncep.noaa.gov/products/predictions/90day/tools.php, weather.gov/media/climateservices/S2S-CDPW49th-W34-20260429-Gottschalck.pdf
 - JMA CPS4·확률예보: ds.data.jma.go.jp/wmc/products/model/outline/cps_description.html, …/probfcst/doc/document.html
-- Manzanas et al. 2019 Clim Dyn doi:10.1007/s00382-019-04640-4; Hemri et al. 2020 Clim Dyn
+- Manzanas et al. 2019 Clim Dyn 53:1287–1305, doi:10.1007/s00382-019-04640-4 (저자 수락본: UPC 저장소 hdl.handle.net/2117/166592); Hemri et al. 2020 Clim Dyn 55:1141–1157, doi:10.1007/s00382-020-05314-2 (공개 접근)
 - Eade et al. 2014 GRL (PMC4373130); Shi et al. 2015 (PMC4459196); Roberts & Vitart 2024 arXiv 2411.17694; Roberts & Leutbecher 2024 arXiv 2410.06162; Roberts 2026 arXiv 2602.15830v2
 - Mouatadid et al. 2023 Nat Commun doi:10.1038/s41467-023-38874-y (ABC); PBC arXiv 2604.16238; AIFS-SUBS arXiv 2607.05100; FuXi-S2S arXiv 2312.09926
 - ECMWF AI Weather Quest 과학 블로그 2026, Newsletter 187; S2S AI Challenge (s2s-ai-challenge.github.io), Landry 2022 워크숍 발표
