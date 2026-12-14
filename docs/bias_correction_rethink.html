@@ -1,0 +1,604 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GloSea6 편의보정 재검토: 10가지 방법과 통합안</title><style>
+:root{--bg:#F3F5F8;--card:#fff;--ink:#14171B;--ink2:#5D6570;--line:rgba(20,23,27,.09);--grid:#E6E9ED;--accent:#0B8FD8;--raw:#8E5BB5}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top b{font-size:15px;margin-right:6px}.top a{font-size:13.5px;color:var(--ink);text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.top a.on{background:var(--ink);color:#fff;border-color:var(--ink)}.top a.gh{margin-left:auto}
+.top details{position:relative}.top summary{list-style:none;cursor:pointer;font-size:13.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.top summary::-webkit-details-marker{display:none}.top details[open] .menu{display:flex}
+.menu{display:none;position:absolute;top:36px;left:0;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);min-width:200px}
+.menu a{border:0;border-radius:8px}.menu a:hover{background:var(--bg)}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+nav.toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:13px}
+nav.toc ul{list-style:none;margin:0;padding-left:10px}nav.toc>div>ul{padding-left:0}nav.toc a{color:var(--ink2);text-decoration:none;display:block;padding:2px 4px;border-radius:6px}
+nav.toc a:hover,nav.toc a.cur{color:var(--ink);background:var(--bg)}nav.toc .t{font-weight:700;margin:0 4px 6px;color:var(--ink)}
+main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 38px;min-width:0}
+main h1{font-size:28px;line-height:1.3;margin:0 0 12px}main h2{font-size:22px;margin:38px 0 10px;padding-top:12px;border-top:1px solid var(--grid)}
+main h3{font-size:17px;margin:26px 0 8px}main h4{font-size:15px}
+main a{color:#0A6FB0}main img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+main table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;display:block;overflow-x:auto;max-width:100%;margin:10px 0 16px}
+main th,main td{border-bottom:1px solid var(--grid);padding:6px 10px;vertical-align:top}main th{background:#F7F9FB;text-align:left;white-space:nowrap}
+main{overflow-wrap:anywhere}main code{overflow-wrap:anywhere;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+main pre{background:#0F1720;color:#E6EDF3;padding:14px 16px;border-radius:10px;overflow:auto;font-size:12.5px;line-height:1.55}main pre code{background:none;color:inherit;padding:0;overflow-wrap:normal}
+main blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--accent);background:#F4F9FD;border-radius:6px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:6px 0 22px}
+.hero a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(180deg,#fff,#F7FAFD)}
+.hero a b{display:block;font-size:15px;margin-bottom:3px}.hero a span{font-size:12.5px;color:var(--ink2)}.hero a:hover{border-color:var(--accent)}
+footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}main{padding:20px 16px}.top a.gh{margin-left:0}}
+</style></head><body><div class="top"><div class="in"><b>GloSea6 편의보정</b><a href="../index.html" class="">종합 문서</a><a href="../dashboard/index.html">검증 대시보드</a><a href="../dashboard/index.html#raw">원시 대 보정</a><details><summary>세부 문서 ▾</summary><div class="menu"><a href="m1_report.html">M1 방법·검증 보고서</a><a href="bias_correction_rethink.html">편의보정 재검토</a><a href="final_synthesis.html">종합 검증 보고서</a><a href="implementation_plan.html">구현계획서 v4.6</a><a href="claude_report.html">Claude 구현 보고서</a><a href="gemini_report.html">Gemini 구현 보고서</a><a href="gpt_report.html">GPT 구현 보고서</a><a href="completion_audit.html">완결성 점검</a><a href="era5_asos.html">관측 자료 설명</a></div></details><a class="gh" href="https://github.com/nalssi89/glosea6-bias-correction-synthesis">GitHub 저장소</a></div></div><div class="wrap"><nav class="toc"><div class="t">편의보정 재검토</div><div class="toc">
+<ul>
+<li><a href="#0-이-문서가-답하는-것">0. 이 문서가 답하는 것</a></li>
+<li><a href="#1-먼저-바뀐-사실-검증된-것만">1. 먼저 바뀐 사실 (검증된 것만)</a></li>
+<li><a href="#2-우리-자료로-확인한-것">2. 우리 자료로 확인한 것</a><ul>
+<li><a href="#21-시차-결합의-멤버-수준-채점">2.1 시차 결합의 멤버 수준 채점</a></li>
+</ul>
+</li>
+<li><a href="#3-무난한-방법부터-과감한-방법까지-10가지">3. 무난한 방법부터 과감한 방법까지 10가지</a><ul>
+<li><a href="#방법-1-m1-리드별-과거재현-초기일-선택-무난">방법 1. M1 + 리드별 과거재현 초기일 선택 (무난)</a></li>
+<li><a href="#방법-2-평년-기준을-최근으로-옮기기-무난">방법 2. 평년 기준을 최근으로 옮기기 (무난)</a></li>
+<li><a href="#방법-3-실예측-기록으로-편차-갱신-무난중간">방법 3. 실예측 기록으로 편차 갱신 (무난~중간)</a></li>
+<li><a href="#방법-4-확률-재보정-pac-로지스틱-순서-프로빗-중간">방법 4. 확률 재보정: PAC, 로지스틱, 순서 프로빗 (중간)</a></li>
+<li><a href="#방법-5-퍼짐-보정과-신호-증폭-emos-rpc-분산-팽창-중간">방법 5. 퍼짐 보정과 신호 증폭: EMOS, RPC, 분산 팽창 (중간)</a></li>
+<li><a href="#방법-6-리드-가중-시차-결합-중간-약한-후보">방법 6. 리드 가중 시차 결합 (중간, 약한 후보)</a></li>
+<li><a href="#방법-7-관측-지속성-결합-중간">방법 7. 관측 지속성 결합 (중간)</a></li>
+<li><a href="#방법-8-원격상관mjo-조건부-보정-기회의-창-과감">방법 8. 원격상관·MJO 조건부 보정, "기회의 창" (과감)</a></li>
+<li><a href="#방법-9-다중모델-결합-ecmwf-확장예측-c3s-기상청-자체-모델-과감">방법 9. 다중모델 결합: ECMWF 확장예측, C3S, 기상청 자체 모델 (과감)</a></li>
+<li><a href="#방법-10-aiml-pbc형-적응-분위-보정-신경망-후처리-ai-모델-멤버-가장-과감">방법 10. AI·ML: PBC형 적응 분위 보정, 신경망 후처리, AI 모델 멤버 (가장 과감)</a></li>
+</ul>
+</li>
+<li><a href="#4-좋은-부분을-골라-합친-통합안">4. 좋은 부분을 골라 합친 통합안</a></li>
+<li><a href="#5-확인하지-못한-것">5. 확인하지 못한 것</a></li>
+<li><a href="#6-재현">6. 재현</a></li>
+<li><a href="#7-주요-출처-원문-확인">7. 주요 출처 (원문 확인)</a></li>
+</ul>
+</div>
+</nav><main><h1 id="glosea6-편의보정-재검토-10가지-방법과-통합안">GloSea6 편의보정 재검토: 10가지 방법과 통합안</h1>
+<p>작성 2026-12-15. 대상은 기상청 GloSea6 실예측의 한반도 기온·강수(주별 W01–W08, 월별 M01–M03)이고, 현재 운영안은 평균편차 보정 M1이다(<a href="../index.html">REPORT.md</a>).</p>
+<h2 id="0-이-문서가-답하는-것">0. 이 문서가 답하는 것</h2>
+<p>"세계 최고 전문가라면 지금 편의보정을 어떻게 하겠는가"를 다시 따졌다. 순서는 다음과 같다.</p>
+<ol>
+<li><strong>문헌을 넓게 읽었다.</strong> 현업 기관 관행, 통계 보정, AI·ML, 한반도·동아시아 예측성의 네 갈래로 1차 자료 약 100건(논문 원문, 기관 문서, 대회 결과)을 열어 보았다.</li>
+<li><strong>주장마다 확인 등급을 매겼다.</strong>
+   - <strong>원문</strong>: 1차 자료 본문에서 직접 확인
+   - <strong>초록</strong>: 초록이나 공식 소개만 확인
+   - <strong>미확인</strong>: 2차 자료에서만 봄</li>
+<li><strong>문헌에서 나온 주장 가운데 우리 자료로 시험할 수 있는 것은 직접 돌렸다.</strong> 실예측 230회(2022-03 ~ 2026-07)로 시험했고, 적합은 모두 인과적이다(발행 시점에 검증이 끝난 사례만 사용). 구간은 기존과 같은 발행 8회 블록 부트스트랩 2,000회의 90% 구간이다. 이 결과에는 <strong>자료</strong> 등급을 붙였다.</li>
+<li>무난한 방법부터 과감한 방법까지 10가지를 적고, 살아남은 부분만 합쳤다.</li>
+</ol>
+<blockquote>
+<p>2절의 시험은 앙상블 평균 MSE와 삼분위 RPS로 했다. 유일하게 이득이 보인 시차 결합만 멤버 수준(공정 CRPS, 분위수 점수, 10–90% 적중률)으로 다시 채점했다(2.1절). 모두 문헌을 읽은 뒤 고른 시험이라 사전 등록 판정이 아니다. 여기서 "후보"는 2026-08 이후 발행분으로 확인할 가설이라는 뜻이다.</p>
+</blockquote>
+<h2 id="1-먼저-바뀐-사실-검증된-것만">1. 먼저 바뀐 사실 (검증된 것만)</h2>
+<table>
+<thead>
+<tr>
+<th>사실</th>
+<th>근거</th>
+<th>등급</th>
+<th>함의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>영국 기상청은 GloSea6 확률을 재보정하지 않는다. 모델 과거재현 672개(7멤버 × 4초기일 × 24년)로 삼분위 경계를 만들고 실예측 멤버를 센다. 실예측은 최근 3주 멤버 42개를 묶은 시차 앙상블이다</td>
+<td>Met Office GPC 사용자 안내(calibration, GloSea6 페이지)</td>
+<td>원문</td>
+<td>현업 최상위 기관도 "평균·분포 기준 이동 + 멤버 계수"에 머문다. 확률 재보정이 표준이 아니다</td>
+</tr>
+<tr>
+<td>ECMWF·C3S·APCC 공식 확률도 재보정 없이 모델 기후 대비 멤버 비율이다. ECMWF는 계절 확률의 신뢰도가 "대부분 지역에서 다소 나쁘다"고 적는다</td>
+<td>ECMWF 사용자 안내, C3S 상품 설명, APCC CLIK</td>
+<td>원문</td>
+<td>우리 보정 후 신뢰도 기울기 0.7은 업계 평균보다 나쁘지 않다</td>
+</tr>
+<tr>
+<td>ECMWF 차기 계절 시스템(SEAS6)은 기온을 ERA5로 편차 보정한 뒤 1991–2020, 최근 20년, 최근 10년 중 고른 기준으로 표시한다</td>
+<td>ECMWF UEF 2026 발표(Stockdale)</td>
+<td>원문</td>
+<td>"평년 기준을 최근으로 옮긴다"가 새 흐름이다(3절 방법 2)</td>
+</tr>
+<tr>
+<td>GloSea6 과거재현과 실예측은 초기장이 다르다(대기 ERA5 대 기상청 4D-Var, 해양 GS-OSIA 대 FOAM). 과거재현에는 대기 초기 섭동이 없다</td>
+<td>C3S GloSea6-GC5.1 설명표</td>
+<td>원문</td>
+<td>과거재현 퍼짐이 2–6배 작은 이유를 설명한다(퍼짐 차이와의 연결은 추론)</td>
+</tr>
+<tr>
+<td>기상청 실예측은 2026-03-31부터 KIM 분석장으로 초기화한다. 과거재현은 바뀌지 않는다</td>
+<td>ECMWF S2S KMA 모델 기록</td>
+<td>원문</td>
+<td>검증 기간 안에 편차 계단이 생길 수 있다 → 4절에서 자료로 확인</td>
+</tr>
+<tr>
+<td>GloSea7은 없다. 2026-03 변경은 GloSea6 안의 GC5.1(SSP2-4.5 강제력)이고 과거재현 기간·멤버 수는 그대로다</td>
+<td>Met Office 공지</td>
+<td>원문</td>
+<td>시스템 교체에 대비할 필요는 아직 없다</td>
+</tr>
+<tr>
+<td>편차 제거 이상의 보정은 "가치가 미미하다". 단, 과거재현이 길수록 재보정 이득이 커진다</td>
+<td>Manzanas et al. 2019 Clim Dyn(C3S), Hemri et al. 2020 Clim Dyn</td>
+<td>원문</td>
+<td>우리 결과(M1 &gt; 27종)와 같다</td>
+</tr>
+<tr>
+<td>24년 안팎의 과거재현으로 추정한 RPC·신호대잡음 역설은 표본 오차와 구별되지 않는다. 그것을 없애는 보정은 과적합이다</td>
+<td>Shi et al. 2015, Roberts &amp; Vitart 2024</td>
+<td>원문</td>
+<td>RPC 기반 신호 증폭은 하지 않는다</td>
+</tr>
+<tr>
+<td>AI Weather Quest 2025–26 선두는 후처리형(MicroDuet = PBC)이다. 순수 AI 모델의 기온 이득은 "제한적"이고, 3–4주에 기후값을 넘기도 어렵다</td>
+<td>ECMWF 과학 블로그 2026, Newsletter 187</td>
+<td>원문</td>
+<td>지금 단계에서 AI 모델 교체는 근거가 없다</td>
+</tr>
+<tr>
+<td>PBC·ABC의 큰 이득(+26–90%)은 낮은 기준선(RPSS 0.02–0.10) 위의 비율이고, 고정 평년 대비 비중심 상관이라 추세를 잡기만 해도 점수가 오른다</td>
+<td>Mouatadid et al. 2023 Nat Commun, arXiv 2604.16238</td>
+<td>원문</td>
+<td>우리 M1이 이미 온난화를 잡는다. 같은 이득을 기대할 수 없다</td>
+</tr>
+<tr>
+<td>2021 S2S AI 대회 우승팀의 자체 분석에서 CNN 가중(0.048)과 EMOS+기후값 다중모델 평균(0.049)이 같았다</td>
+<td>Landry, ECMWF ML 워크숍 2022 13·16쪽</td>
+<td>원문</td>
+<td>딥러닝 후처리의 이득은 강한 통계 기준선 앞에서 사라진다</td>
+</tr>
+<tr>
+<td>멤버를 서로 엮는 후처리(공유 앙상블 평균을 쓰는 멤버별 보정 포함)는 적은 멤버로 평가하면 fair CRPS가 과대 낙관된다</td>
+<td>Roberts 2026 arXiv 2602.15830v2</td>
+<td>원문</td>
+<td>과거재현 3–7멤버로 적합하고 실예측 28–84멤버로 쓰는 우리 구조에 해당한다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-우리-자료로-확인한-것">2. 우리 자료로 확인한 것</h2>
+<p>시험 코드: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/tree/main/final_synthesis/src/rethink">src/rethink/</a>. 결과: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/tree/main/final_synthesis/results/rethink">results/rethink/</a>. 변화율은 음수가 개선이다.</p>
+<table>
+<thead>
+<tr>
+<th>시험</th>
+<th>상품·리드</th>
+<th style="text-align: right;">결과 [90%]</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시차 결합, 같은 목표의 이전 발행 동일 가중(2회)</td>
+<td>기온 주별 W03 MSE</td>
+<td style="text-align: right;"><strong>+5.3% [+2.3, +7.7]</strong></td>
+<td>악화. 한 주 전 발행의 W04는 이번 W03보다 나쁘다</td>
+</tr>
+<tr>
+<td>시차 결합, 인과 가중(평균 α = 0.20)</td>
+<td>기온 주별 W03 MSE</td>
+<td style="text-align: right;">−0.1% [−0.3, +0.1]</td>
+<td>중립</td>
+</tr>
+<tr>
+<td>〃</td>
+<td>기온 주별 W03–W06 MSE</td>
+<td style="text-align: right;"><strong>−2.3% [−3.6, −0.7]</strong></td>
+<td>개선</td>
+</tr>
+<tr>
+<td>〃</td>
+<td>기온 주별 W03–W06 RPS</td>
+<td style="text-align: right;"><strong>−1.5% [−2.4, −0.6]</strong></td>
+<td>개선</td>
+</tr>
+<tr>
+<td>〃</td>
+<td>기온 월별 M01 MSE</td>
+<td style="text-align: right;">+0.9% [+0.0, +2.1]</td>
+<td>이득 없음</td>
+</tr>
+<tr>
+<td>〃</td>
+<td>강수 주별 W03–W06 RPS (혼합 전)</td>
+<td style="text-align: right;">−0.9% [−1.4, −0.4]</td>
+<td>개선이지만 ↓</td>
+</tr>
+<tr>
+<td>시차 + 평년 혼합 대 평년 혼합</td>
+<td>강수 주별 W03–W06 RPS</td>
+<td style="text-align: right;">−0.1% [−0.3, +0.1]</td>
+<td>평년 혼합이 이미 흡수</td>
+</tr>
+<tr>
+<td>지난 1주 관측 편차 회귀(지속성)</td>
+<td>기온 주별 W03–W06 MSE</td>
+<td style="text-align: right;"><strong>+1.9% [+0.8, +3.0]</strong></td>
+<td>악화. 회귀 계수 중앙값 −0.04</td>
+</tr>
+<tr>
+<td>지난 4주 관측 편차 회귀</td>
+<td>기온 월별 M01 MSE</td>
+<td style="text-align: right;">+3.7% [−1.7, +10.0]</td>
+<td>이득 없음</td>
+</tr>
+<tr>
+<td>삼분위 확률 로지스틱 재보정</td>
+<td>기온 월별 M01 RPS</td>
+<td style="text-align: right;"><strong>+4.4% [+0.4, +9.3]</strong></td>
+<td>악화</td>
+</tr>
+<tr>
+<td>〃</td>
+<td>기온 주별 W03–W06 RPS</td>
+<td style="text-align: right;"><strong>+4.0% [+1.0, +7.5]</strong></td>
+<td>악화</td>
+</tr>
+<tr>
+<td>〃</td>
+<td>강수 주별 W03–W06 RPS</td>
+<td style="text-align: right;">−1.8% [−3.2, −0.2]</td>
+<td>개선이지만 평년 혼합과 같은 일</td>
+</tr>
+<tr>
+<td>실예측 잔차로 편차 갱신(격자별 52발행, 인과 λ)</td>
+<td>기온 주별 W03–W06 MSE</td>
+<td style="text-align: right;">+0.5% [−0.0, +1.0]</td>
+<td>이득 없음. 고른 λ는 0.06–0.14</td>
+</tr>
+<tr>
+<td>〃 (계절 한정)</td>
+<td>기온 월별 M01–M03 MSE</td>
+<td style="text-align: right;"><strong>+2.5% [+0.7, +4.2]</strong></td>
+<td>악화</td>
+</tr>
+<tr>
+<td>〃</td>
+<td>강수 월별 M01 MSE</td>
+<td style="text-align: right;"><strong>+2.3% [+0.7, +3.7]</strong></td>
+<td>악화</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-시차-결합의-멤버-수준-채점">2.1 시차 결합의 멤버 수준 채점</h3>
+<p><a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/rethink/r5_lag_members.py">r5_lag_members.py</a>는 예측 분포를 혼합분포로 만든다.</p>
+<ul>
+<li><strong>구성</strong>: (1−α)·[이번 발행 멤버] + α·[같은 목표 기간을 예측한 이전 발행 멤버].</li>
+<li>lag1은 직전 1회만 쓴다.</li>
+<li>lag3은 이전 최대 3회(35일 이내)를 같은 비중으로 쓴다.</li>
+<li><strong>α 선택</strong>: 리드별로 과거 검증 사례의 공정 혼합 CRPS가 최소인 값을 고른다. 0–0.8, 0.05 간격.</li>
+<li><strong>강수 주별</strong>: 최종 설정처럼 평년 혼합 가중 w도 함께 고른다.</li>
+<li><strong>점수</strong>: 6.6절 확장 실험과 같은 정의(ext/dist.score_all)로 매긴다.</li>
+<li><strong>스크립트 안의 대조</strong>:</li>
+<li>기준(α=0)의 공정 CRPS가 02_score.py 사례 점수와 같다.</li>
+<li>강수 주별 혼합 가중이 results/mix_weights.csv와 같다.</li>
+<li>마지막 40회의 점수를 바꿔도 그 이전 발행의 α·w가 같다(누설 없음).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>상품·묶음</th>
+<th>변형</th>
+<th style="text-align: right;">평균 α</th>
+<th style="text-align: right;">공정 CRPS 변화</th>
+<th style="text-align: right;">분포 CRPS 변화</th>
+<th style="text-align: right;">꼬리 지수</th>
+<th style="text-align: right;">10–90% 적중률</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별 W03</td>
+<td>lag3</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">+0.07% [−0.05, +0.19]</td>
+<td style="text-align: right;">−0.03% [−0.15, +0.09]</td>
+<td style="text-align: right;">−0.13% [−0.27, +0.00]</td>
+<td style="text-align: right;">0.718 → 0.722</td>
+</tr>
+<tr>
+<td>기온 주별 W03–W06</td>
+<td>lag3</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;"><strong>−0.76% [−1.42, −0.01]</strong></td>
+<td style="text-align: right;"><strong>−1.38% [−2.04, −0.66]</strong></td>
+<td style="text-align: right;"><strong>−2.27% [−3.01, −1.53]</strong></td>
+<td style="text-align: right;">0.734 → 0.745</td>
+</tr>
+<tr>
+<td>기온 주별 W03–W06</td>
+<td>lag1</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">−0.45% [−0.92, +0.06]</td>
+<td style="text-align: right;">−0.77% [−1.24, −0.28]</td>
+<td style="text-align: right;">−1.48% [−2.07, −0.87]</td>
+<td style="text-align: right;">0.734 → 0.738</td>
+</tr>
+<tr>
+<td>기온 월별 M01–M03</td>
+<td>lag3</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">−0.10% [−0.38, +0.16]</td>
+<td style="text-align: right;">−0.27% [−0.55, −0.01]</td>
+<td style="text-align: right;">−0.18% [−0.52, +0.17]</td>
+<td style="text-align: right;">0.792 → 0.794</td>
+</tr>
+<tr>
+<td>강수 주별 W03–W06 (혼합 포함)</td>
+<td>lag1</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">+0.02% [+0.01, +0.04]</td>
+<td style="text-align: right;">−0.01% [−0.02, +0.00]</td>
+<td style="text-align: right;">+0.00%</td>
+<td style="text-align: right;">0.779 → 0.780</td>
+</tr>
+<tr>
+<td>강수 주별 W03–W06 (혼합 포함)</td>
+<td>lag3</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.779</td>
+</tr>
+<tr>
+<td>강수 월별 M01–M03</td>
+<td>lag3</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">+0.23% [−0.01, +0.45]</td>
+<td style="text-align: right;">−0.05% [−0.27, +0.14]</td>
+<td style="text-align: right;">−0.08% [−0.31, +0.13]</td>
+<td style="text-align: right;">0.823 → 0.824</td>
+</tr>
+</tbody>
+</table>
+<p><strong>해석</strong></p>
+<ul>
+<li><strong>기온 주별 W03–W06에서만 개선이 남는다.</strong> 공정 CRPS는 −0.8%로 앙상블 평균 MSE(−2.3%)의 약 1/3이다. 분포 CRPS(−1.4%)가 더 커 보이는 이유는 합친 멤버 수가 늘어 유한 앙상블 벌점이 줄기 때문이다(Roberts 2026이 경고한 효과). 공정 CRPS가 정직한 값이다.</li>
+<li><strong>최우선 리드 W03에서는 효과가 없다.</strong> 과거 성적이 α를 거의 0으로 고른다. W03 적중률도 0.72 그대로다. W03 범위 적중률을 0.80에 맞추는 일은 여전히 PIT 재보정(6.6절)이 후보다.</li>
+<li><strong>사전 등록 규칙으로 판정하면 결과가 갈린다.</strong></li>
+<li>6.6절 확장 규칙(최우선 리드와 핵심 묶음 모두 꼬리 지수 상한 &lt; 0)으로는 W03 꼬리 지수 상한이 +0.004라 <strong>아슬아슬하게 통과하지 못한다</strong>.</li>
+<li>6.2절 설정 규칙(핵심 묶음 상한 &lt; 0, 최우선 리드 상한 &lt; +2%)으로는 통과한다.</li>
+<li><strong>월별 기온, 강수 주별, 강수 월별은 이득이 없다.</strong> 강수 주별은 평년 혼합이 시차 효과를 흡수해 α가 0으로 골라진다.</li>
+</ul>
+<p><strong>기준률 점검</strong> (<a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/rethink/r4_diagnostics.csv">r4_diagnostics.csv</a>). 2022–26년에 관측이 '높음'이었던 비율은 W03 0.59, M01 0.74이다. 이 비율이 1/3이 아니므로 "기준률이 바뀌어 과신이 생긴다"는 문헌 가설을 확인했다. 결과는 다음과 같다.</p>
+<ul>
+<li>M1 확률의 평균은 0.59와 0.70으로 관측 빈도와 맞는다. 추세 기후값 R1은 0.49와 0.57로 오히려 뒤처진다.</li>
+<li>따라서 <strong>기준률은 M1이 이미 맞추고 있고</strong>, 남은 과신(기울기 0.65–0.79)은 기준률 탓이 아니다.</li>
+<li>남은 과신의 원인은 개별 사례의 판별 잡음으로 보인다. 230회로 추정한 기울기의 불확실성도 크다.</li>
+</ul>
+<p><strong>KIM 초기장 교체(2026-03-31) 점검.</strong> 4–7월 발행분의 평균 오차를 해마다 비교했다.</p>
+<table>
+<thead>
+<tr>
+<th>리드</th>
+<th style="text-align: right;">2026년</th>
+<th style="text-align: right;">2025년</th>
+<th>나머지 해</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W01</td>
+<td style="text-align: right;">−0.00 ℃</td>
+<td style="text-align: right;">+0.27 ℃</td>
+<td>–</td>
+</tr>
+<tr>
+<td>W05</td>
+<td style="text-align: right;">−0.53 ℃</td>
+<td style="text-align: right;">−0.31 ℃</td>
+<td>−0.31 ~ +0.31 ℃</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>W01에 계단이 없고, 2026년의 늦은 리드 값은 해마다 바뀌는 범위 안에 있다. <strong>확인된 편차 계단은 없다.</strong> 다만 17회로는 0.3 ℃ 미만의 변화를 가를 수 없으니 감시한다.</li>
+</ul>
+<h2 id="3-무난한-방법부터-과감한-방법까지-10가지">3. 무난한 방법부터 과감한 방법까지 10가지</h2>
+<p>각 항목에 무엇인지, 문헌 근거, 우리 자료의 결과, 판정을 적었다.</p>
+<h3 id="방법-1-m1-리드별-과거재현-초기일-선택-무난">방법 1. M1 + 리드별 과거재현 초기일 선택 (무난)</h3>
+<ul>
+<li><strong>무엇</strong>: 편차를 구할 과거재현 초기일 수를 리드에 따라 바꾼다. 1개월은 가까운 1–2개, 3개월은 4개를 쓴다.</li>
+<li><strong>근거</strong>: Kim et al. 2022 <em>대기</em> 32(4) — 60일 예측은 초기일 2개, 6개월은 4개가 효율적. 초록 등급.</li>
+<li><strong>우리 자료</strong>: 이미 같은 축을 시험했다. 인접 발행 k=1과 인접 발행 가중(E4)은 기온에서 중립이었고 강수 주별에서 −0.6%였다(6.6절, 조건 통과 후 보류). 공급되는 과거재현 멤버가 이미 인접 초기일의 가중평균이라 우리 쪽에서 조절할 여지가 작다.</li>
+<li><strong>판정</strong>: 유지. 자료 공급 단계에서 "과거재현 멤버를 평균하지 말고 낱개로 달라"고 요청할 가치는 있다. Met Office와 ECMWF가 이렇게 모델 기후를 만든다.</li>
+</ul>
+<h3 id="방법-2-평년-기준을-최근으로-옮기기-무난">방법 2. 평년 기준을 최근으로 옮기기 (무난)</h3>
+<ul>
+<li><strong>무엇</strong>: 삼분위 경계와 기준 평균을 최근 10–20년 관측이나 관측 추세로 바꾼다. ECMWF SEAS6, CPC OCN, BoM BJP-ti가 이 방식이다.</li>
+<li><strong>근거</strong>: SEAS6(원문), OCN(원문). BJP-ti는 CRPSS 최대 +15%(원문)이지만, 저자 스스로 교차검증이 추세 성분을 독립적으로 다루지 못한다고 적었다.</li>
+<li><strong>우리 자료</strong>: M1에 추세 기후값을 섞는 E2는 M01을 +5.7% 악화시켰다. 위 기준률 점검에서도 M1 확률(0.70)이 R1(0.57)보다 관측(0.74)에 가깝다. 모델이 스스로 계산한 온난화가 관측 추세 외삽보다 낫다.</li>
+<li><strong>판정</strong>: <strong>보정 방법으로는 기각</strong>한다. 검증 기준값(R1)과 사용자용 "최근 기준" 표기로만 쓴다. 기상청 공식 평년은 1991–2020이므로 출력 경계는 그대로 둔다.</li>
+</ul>
+<h3 id="방법-3-실예측-기록으로-편차-갱신-무난중간">방법 3. 실예측 기록으로 편차 갱신 (무난~중간)</h3>
+<ul>
+<li><strong>무엇</strong>: 과거재현 편차에 최근 실예측 잔차를 더한다. ABC의 적응 창, Dynamical++가 이 방식이다.</li>
+<li><strong>근거</strong>: ABC는 원문 등급이지만 비교 기준이 원시 ECMWF다. 과거재현과 실예측의 초기장 차이(원문)가 이 방법의 논리적 근거다.</li>
+<li><strong>우리 자료</strong>: 인과 선택된 가중이 0.06–0.14에 그쳤고 결과는 중립이거나 악화(최대 +2.5%)였다. 실예측 잔차는 신호보다 잡음이 크다.</li>
+<li><strong>판정</strong>: 기각. 대신 <strong>감시 지표</strong>로 쓴다. 52발행 이동 잔차가 ±0.5 ℃를 넘으면 원인(초기장·시스템 변경)을 조사한다.</li>
+</ul>
+<h3 id="방법-4-확률-재보정-pac-로지스틱-순서-프로빗-중간">방법 4. 확률 재보정: PAC, 로지스틱, 순서 프로빗 (중간)</h3>
+<ul>
+<li><strong>무엇</strong>: 예측 확률을 관측 빈도에 회귀시킨다. CPC NMME는 PAC, JMA는 순서 프로빗을 쓴다.</li>
+<li><strong>근거</strong>: CPC 도구 설명, JMA 확률예보 문서(원문).</li>
+<li><strong>우리 자료</strong>: 기온에서는 RPS가 +4~6% <strong>악화</strong>했다. 2022–26의 따뜻한 추세 속에서 과거 사례로 맞춘 기울기가 신호를 깎는다. 강수 주별의 −1.8% 개선은 이미 채택한 평년 혼합이 하는 일이다.</li>
+<li><strong>판정</strong>: 기온은 기각. 강수 주별은 현행 평년 혼합 유지.</li>
+</ul>
+<h3 id="방법-5-퍼짐-보정과-신호-증폭-emos-rpc-분산-팽창-중간">방법 5. 퍼짐 보정과 신호 증폭: EMOS, RPC, 분산 팽창 (중간)</h3>
+<ul>
+<li><strong>무엇</strong>: 퍼짐/오차 비를 1에 맞추거나 RPC로 신호를 키운다.</li>
+<li><strong>근거</strong>: Eade et al. 2014(원문)는 NAO에서 MSSS 0.27→0.37을 보였지만 동아시아 결과는 없다. 반증으로 Shi 2015, Roberts &amp; Vitart 2024(원문)가 있다. 11개 S2S 모델 비교는 KMA·UKMO S2S가 과소산포라고 한다(원문). 그러나 우리 실예측은 지연 앙상블이라 퍼짐/오차가 이미 0.91–1.04다.</li>
+<li><strong>우리 자료</strong>: M2, M8, E1, E5, E13, IDR 중 M1을 유의하게 넘은 것은 없다(5·6.6절). E5·IDR은 기온에서 크게 나빠졌다.</li>
+<li><strong>판정</strong>: 기각. 단 Roberts &amp; Leutbecher 2024의 불편 추정식으로 퍼짐/오차 진단을 다시 계산한다(진단만).</li>
+</ul>
+<h3 id="방법-6-리드-가중-시차-결합-중간-약한-후보">방법 6. 리드 가중 시차 결합 (중간, <strong>약한 후보</strong>)</h3>
+<ul>
+<li><strong>무엇</strong>: 같은 목표 기간을 예측한 이전 발행분을 섞되, 가중을 리드별로 과거 성적에서 고른다.</li>
+<li><strong>근거</strong>:</li>
+<li>Met Office는 3주 시차 앙상블을 쓴다(원문).</li>
+<li>ECMWF Newsletter 173: 최적 시차는 리드와 함께 길어지고, 너무 오래된 예측은 성능을 떨어뜨린다(원문).</li>
+<li>JMA는 1개월에 LAF 2일, 3개월에 17일을 쓴다(원문).</li>
+<li>Tokuda &amp; Dirmeyer 2026 PNAS: 단순 시차 앙상블은 이득이 미미하지만, 선별·가중하면 3–5주에도 유의하다(원문. 다만 연도 무작위 분할이라 주의).</li>
+<li><strong>우리 자료</strong>:</li>
+<li>동일 가중은 W03을 <strong>+5.3% 악화</strong>시킨다.</li>
+<li>인과 가중(α ≈ 0.2)은 W03이 중립이고, <strong>기온 주별 W03–W06에서 MSE −2.3%, RPS −1.5%로 유의하게 개선</strong>한다.</li>
+<li>월별은 이득이 없고, 강수 주별은 평년 혼합이 흡수한다.</li>
+<li><strong>멤버 수준(2.1절)</strong>: 기온 주별 W03–W06 공정 CRPS −0.8% [−1.4, −0.0], 꼬리 지수 −2.3%, 적중률 0.734 → 0.745. 최우선 리드 W03은 α ≈ 0이라 효과가 없다.</li>
+<li><strong>판정</strong>: <strong>기온 주별 약한 후보.</strong> 문헌과 자료가 같은 방향("가중은 필요, 동일 가중은 해롭다")이지만, 이득이 1% 미만이고 W03에는 없다. 운영 비용은 작다(직전 3회 발행 멤버 보관). 그래서 2026-08 이후 발행분으로 사전 등록 판정을 하되, 통과해도 효과가 작다는 점을 함께 적는다.</li>
+</ul>
+<h3 id="방법-7-관측-지속성-결합-중간">방법 7. 관측 지속성 결합 (중간)</h3>
+<ul>
+<li><strong>무엇</strong>: 발행 직전 1–4주의 관측 편차를 예측자로 더한다. ABC의 Persistence++, PBC, CPC OCN이 이 계열이다.</li>
+<li><strong>근거</strong>: ABC와 PBC(원문)는 이득을 보고했지만, 기준선이 약하거나 추세를 잡는 효과와 섞여 있다. APCC 연구(초록)는 3개월 같은 범주가 자주 이어진다고 했다.</li>
+<li><strong>우리 자료</strong>: 회귀 계수가 −0.04 ~ −0.06으로 사실상 0이었고, 기온 주별 W03–W06 MSE가 +1.9% <strong>악화</strong>했다. GloSea6가 초기 상태의 기억을 이미 담고 있다.</li>
+<li><strong>판정</strong>: 기각.</li>
+</ul>
+<h3 id="방법-8-원격상관mjo-조건부-보정-기회의-창-과감">방법 8. 원격상관·MJO 조건부 보정, "기회의 창" (과감)</h3>
+<ul>
+<li><strong>무엇</strong>: 발행 시점의 MJO·BSISO 위상, ENSO, 겨울 원격상관 지수(WP, EA, EAWR, SCAND)에 따라 보정이나 신뢰도를 바꾼다. 예측력이 있는 상황에서만 기후값에서 벗어난다.</li>
+<li><strong>근거</strong>:</li>
+<li>동아시아 겨울 기온 ACC +0.25(MDPI 2023, 초록).</li>
+<li>Yoo et al. 2018은 3주 이후 통계 모형이 GloSea5보다 낫다고 했다(초록).</li>
+<li>MJO가 활발할 때 3–4 펜타드 기술이 높다(Clim Dyn 2019, 원문).</li>
+<li>CPC 3–4주 전망은 ENSO·MJO·추세 회귀 도구를 쓴다(원문).</li>
+<li><strong>우리 자료</strong>: 아직 시험하지 않았다. 우리 자료에는 대규모장이 없어 관측 지수(공개 RMM, Niño3.4)만 쓸 수 있다. 230회를 계절·위상으로 나누면 칸당 10–30회라 과적합 위험이 크다.</li>
+<li><strong>판정</strong>: 보류. 강수 주별에 한정해 "MJO 활발 시 평년 혼합 가중을 낮춘다"는 1모수 규칙만 사전 등록해 시험할 가치가 있다.</li>
+</ul>
+<h3 id="방법-9-다중모델-결합-ecmwf-확장예측-c3s-기상청-자체-모델-과감">방법 9. 다중모델 결합: ECMWF 확장예측, C3S, 기상청 자체 모델 (과감)</h3>
+<ul>
+<li><strong>무엇</strong>: GloSea6에 ECMWF 등 다른 모델을 각자 M1으로 보정한 뒤, 과거 성적으로 가중해 섞는다.</li>
+<li><strong>근거</strong>:</li>
+<li>S2S 11개 모델 중 ECMWF가 최고이고, 기온 상관 0.5 이상이 약 4펜타드 유지된다(원문).</li>
+<li>CPC 3–4주 전망은 다중모델을 동일 가중 또는 성적 가중으로 통합하고, 2015–2025 기온 HSS는 +37이다(원문).</li>
+<li>반면 Hemri et al. 2020(원문): C3S 계절 삼분위 확률은 다중모델로 "거의 개선되지 않는다". 주된 효과는 음의 기술 제거다.</li>
+<li>동아시아 여름 7모델 결합의 RMSE −4~−14%(초록).</li>
+<li><strong>우리 자료</strong>: GloSea6 외 자료가 없어 시험할 수 없다.</li>
+<li><strong>판정</strong>: <strong>중장기 최대 후보.</strong> 1개월 W03–W06에서 기대 이득이 가장 크다. 대신 자료 확보, 지연, 이용 조건이라는 운영 비용이 따른다. 먼저 ECMWF S2S 데이터베이스(연구용, 지연 공개)로 2022–26 같은 사례를 재채점해 이득을 확인한다.</li>
+</ul>
+<h3 id="방법-10-aiml-pbc형-적응-분위-보정-신경망-후처리-ai-모델-멤버-가장-과감">방법 10. AI·ML: PBC형 적응 분위 보정, 신경망 후처리, AI 모델 멤버 (가장 과감)</h3>
+<ul>
+<li><strong>무엇</strong>: 리드·격자별 분위 보정 + 등위 투영(PBC), 딥러닝 후처리, 또는 AIFS-SUBS·FuXi-S2S를 추가 멤버로 쓴다.</li>
+<li><strong>근거</strong>:</li>
+<li>AI Weather Quest 1위가 후처리형(원문).</li>
+<li>AIFS-SUBS는 3주 이후 IFS와 "중립"이고, 검증 5년이 학습 자료 사이에 끼어 있다(원문).</li>
+<li>FuXi-S2S는 51멤버 대 11멤버로 비교했다(원문).</li>
+<li>ACE2·GenCast는 계절 범위에서 GloSea·SEAS5를 넘지 못했다(원문).</li>
+<li>멤버 수 차이가 신경망 후처리 점수를 부풀린다(원문).</li>
+<li><strong>우리 자료</strong>: LightGBM 분위회귀(M9)와 IDR이 M1보다 나빴다.</li>
+<li><strong>판정</strong>: 신경망 후처리는 기각. AI 모델 멤버는 방법 9의 한 구성원으로만 검토한다(같은 재채점 절차).</li>
+</ul>
+<h2 id="4-좋은-부분을-골라-합친-통합안">4. 좋은 부분을 골라 합친 통합안</h2>
+<p><strong>원칙</strong> (문헌과 자료가 모두 지지한 것만)</p>
+<ul>
+<li><strong>(a) 기준 이동을 회귀로 하지 않는다.</strong> 평균 편차는 과거재현에서 기울기 1로 옮긴다(M1). 축소형 회귀·확률 회귀·퍼짐 보정은 2022–26 온난화에서 모두 졌다.</li>
+<li><strong>(b) 정보는 회귀 대신 앙상블을 늘려서 더한다.</strong> 시차 결합(방법 6)과 다른 모델(방법 9)은 모델의 온난화 신호를 깎지 않고 잡음만 줄인다.</li>
+<li><strong>(c) 예측력이 없는 곳에서는 기후값으로 물러선다.</strong> 강수 주별 평년 혼합은 PAC·로지스틱 재보정, 시차 결합의 이득을 모두 흡수했다.</li>
+<li><strong>(d) 가중은 전부 인과적으로 과거 성적에서 고른다.</strong></li>
+</ul>
+<p><strong>통합 구성</strong></p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기온 주별</th>
+<th>기온 월별</th>
+<th>강수 주별</th>
+<th>강수 월별</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 평균 편차</td>
+<td>M1, 30년</td>
+<td>M1, 24년</td>
+<td>M1 비율, 30년</td>
+<td>M1 비율, 24년</td>
+<td>운영 중</td>
+</tr>
+<tr>
+<td>2. 시차 결합</td>
+<td>이전 3회 발행 멤버를 리드별 인과 가중(W03 α ≈ 0, W04–W06 α ≈ 0.4)으로 합류</td>
+<td>하지 않음</td>
+<td>하지 않음(혼합이 흡수)</td>
+<td>하지 않음</td>
+<td><strong>약한 후보, 사전 등록</strong> (W03–W06 공정 CRPS −0.8%)</td>
+</tr>
+<tr>
+<td>3. 기후값 후퇴</td>
+<td>하지 않음</td>
+<td>하지 않음</td>
+<td>평년 혼합(발행 시점 성적)</td>
+<td>하지 않음</td>
+<td>운영 중</td>
+</tr>
+<tr>
+<td>4. 산출</td>
+<td>보정 멤버 경험분포 → 분위수, 임계 초과 확률, P5·P95</td>
+<td>〃</td>
+<td>〃(혼합분포)</td>
+<td>〃</td>
+<td>운영 중</td>
+</tr>
+<tr>
+<td>5. 감시</td>
+<td>52발행 이동 잔차, 퍼짐/오차(불편식), 신뢰도 기울기</td>
+<td>〃</td>
+<td>〃</td>
+<td>〃</td>
+<td>신설</td>
+</tr>
+<tr>
+<td>6. 확장</td>
+<td>ECMWF 확장예측 결합(방법 9) 재채점 → 이득 시 2단계에 모델 축 추가</td>
+<td>〃</td>
+<td>〃 + MJO 조건 혼합 가중(방법 8) 시험</td>
+<td>〃</td>
+<td>다음 단계</td>
+</tr>
+</tbody>
+</table>
+<p><strong>사전 등록할 판정</strong> (2026-08 ~ 2027-07 발행분 약 52회)</p>
+<ol>
+<li>기온 주별 리드 가중 시차 결합(lag3) 대 M1. 공정 혼합 CRPS, W03–W06. 기준은 6.2절 규칙과 같다(핵심 묶음 상한 &lt; 0, W03 상한 &lt; +2%). 꼬리 지수와 적중률 간격은 함께 보고한다. 2022–26 사후 추정치는 −0.8%다.</li>
+<li>강수 주별 MJO 활발 시 혼합 가중 조정 대 현행 혼합. CRPS, W03–W06.</li>
+<li>(자료 확보 시) GloSea6 M1 + ECMWF M1 성적 가중 결합 대 GloSea6 M1. W03–W06과 M01.</li>
+</ol>
+<p><strong>하지 않을 것</strong>: 평년 기준을 최근으로 옮기는 보정, 실예측 잔차 편차 갱신, 확률 로지스틱/PAC 재보정(기온), 퍼짐 팽창·RPC 증폭, 관측 지속성 회귀, 신경망 후처리. 모두 우리 자료나 원문 반증으로 기각했다.</p>
+<h2 id="5-확인하지-못한-것">5. 확인하지 못한 것</h2>
+<ul>
+<li>Dutton, James &amp; Ross 2013의 "기울기 1 + 퍼짐 배율 + 커널" 설명은 접근 가능한 원문에서 확인되지 않았다. 초록은 CCR에 가까운 방법을 기술한다.</li>
+<li>PAC 원 논문(van den Dool et al., WAF)은 열지 못했고 AMS 학회 초록만 봤다. Min et al. 2009 APCC 가우스 삼분위 적합은 미확인이다.</li>
+<li>한반도 3–4주에서 ECMWF와 GloSea를 직접 비교한 논문은 찾지 못했다. 방법 9의 이득 크기는 우리 재채점 전까지 미지수다.</li>
+<li>멤버 수준으로 다시 채점한 것은 시차 결합뿐이다. 지속성, 확률 재보정, 실예측 잔차 갱신은 앙상블 평균·삼분위 확률 수준에서 이미 이득이 없어 멤버 수준 채점을 생략했다.</li>
+<li>기상청 과거재현 1993–2022(ERA5 초기화) 전환 날짜는 기록에 2023과 2026이 섞여 있다. 우리 자료에서는 2026-05-11부터 30년 과거재현이 들어온다.</li>
+</ul>
+<h2 id="6-재현">6. 재현</h2>
+<pre><code class="language-sh">gemini/.venv/bin/python final_synthesis/src/rethink/r1_lag_pers_recal.py   # 시차·지속성·재보정
+gemini/.venv/bin/python final_synthesis/src/rethink/r2_weighted_lag.py     # 인과 가중 시차, 시차+혼합
+gemini/.venv/bin/python final_synthesis/src/rethink/r3_realtime_bias.py    # 실예측 잔차 편차 갱신
+gemini/.venv/bin/python final_synthesis/src/rethink/r4_diagnostics.py      # 기준률, KIM 전후 오차
+gemini/.venv/bin/python final_synthesis/src/rethink/r5_lag_members.py      # 시차 결합 멤버 수준 채점 (CRPS, 분위수, 적중률)
+</code></pre>
+<p>r5는 최종 설정의 보정 멤버(<code>final_synthesis/work/members/</code>, 기온·강수 주별은 <code>gpt/results/operational</code>)를 읽는다.</p>
+<p>입력은 <code>final_synthesis/work/cells/</code>의 앙상블 평균 편차(acc_final_<em>), 삼분위 확률(최종 설정의 기본 묶음), 기준값(ref_</em>)이다. 결과는 <code>final_synthesis/results/rethink/</code>에 쓴다.</p>
+<h2 id="7-주요-출처-원문-확인">7. 주요 출처 (원문 확인)</h2>
+<ul>
+<li>Met Office GloSea6 안내·보정: metoffice.gov.uk/research/climate/seasonal-to-decadal/gpc-outlooks/user-guide/ (global-seasonal-forecasting-system-glosea6, calibration), 공지(notice)</li>
+<li>C3S GloSea6-GC5.1 설명: confluence.ecmwf.int/display/CKB/Description+of+GloSea6-GC5.1-v20250924+C3S+contribution</li>
+<li>ECMWF S2S KMA 모델 기록: confluence.ecmwf.int/spaces/S2S/pages/47295855/KMA+Model</li>
+<li>ECMWF Newsletter 173(48r1 확장예측 구성), UEF 2026 Stockdale(SEAS6)</li>
+<li>CPC 도구·3–4주 전망: cpc.ncep.noaa.gov/products/predictions/90day/tools.php, weather.gov/media/climateservices/S2S-CDPW49th-W34-20260429-Gottschalck.pdf</li>
+<li>JMA CPS4·확률예보: ds.data.jma.go.jp/wmc/products/model/outline/cps_description.html, …/probfcst/doc/document.html</li>
+<li>Manzanas et al. 2019 Clim Dyn doi:10.1007/s00382-019-04640-4; Hemri et al. 2020 Clim Dyn</li>
+<li>Eade et al. 2014 GRL (PMC4373130); Shi et al. 2015 (PMC4459196); Roberts &amp; Vitart 2024 arXiv 2411.17694; Roberts &amp; Leutbecher 2024 arXiv 2410.06162; Roberts 2026 arXiv 2602.15830v2</li>
+<li>Mouatadid et al. 2023 Nat Commun doi:10.1038/s41467-023-38874-y (ABC); PBC arXiv 2604.16238; AIFS-SUBS arXiv 2607.05100; FuXi-S2S arXiv 2312.09926</li>
+<li>ECMWF AI Weather Quest 과학 블로그 2026, Newsletter 187; S2S AI Challenge (s2s-ai-challenge.github.io), Landry 2022 워크숍 발표</li>
+<li>Tokuda &amp; Dirmeyer 2026 PNAS (PMC13079945, LEAS); Yang et al. 2022 HESS 26:941 (BJP-ti)</li>
+<li>기상청 1개월·3개월 전망 해설서(weather.go.kr, 2026-11-23, 2026-12-10)</li>
+<li>초록 등급: Kim et al. 2022 <em>대기</em> 32(4); Hyun et al. 2022 <em>대기</em> 32(2); MDPI Atmosphere 14:438 (2023), 13:701; Kang et al. 2009 MWR</li>
+</ul><footer>원본: <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/docs/bias_correction_rethink.md">docs/bias_correction_rethink.md</a> · 이 페이지는 <code>final_synthesis/src/09_site.py</code>가 만들었다.</footer></main></div><script>
+const links=[...document.querySelectorAll('nav.toc a')],heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+addEventListener('scroll',()=>{let c=null;for(const h of heads){if(h.getBoundingClientRect().top<90)c=h}links.forEach(a=>a.classList.toggle('cur',c&&decodeURIComponent(a.hash.slice(1))===c.id))},{passive:true});
+</script></body></html>
