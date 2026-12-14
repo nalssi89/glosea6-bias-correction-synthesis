@@ -1,0 +1,9 @@
+product,leads,method,bias_claude,bias_gpt,bias_gemini,spread_clim_gemini
+t15m_week,W03-W06,M1,-0.042,-0.042,-0.042,0.941
+t15m_week,W03-W06,M2,0.328,-0.039,-0.039,0.937
+t15m_mon,M01-M03,M1,0.002,0.002,0.002,1.031
+t15m_mon,M01-M03,M2,0.594,-0.084,-0.093,0.946
+prcp_week,W03-W06,M1,0.354,0.354,0.354,1.105
+prcp_week,W03-W06,M2,2.396,0.902,0.878,0.777
+prcp_mon,M01-M03,M1,-3.385,-3.385,-3.385,1.097
+prcp_mon,M01-M03,M2,9.058,0.35,0.245,0.777
