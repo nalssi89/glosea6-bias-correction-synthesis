@@ -51,6 +51,7 @@ footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
 </li>
 <li><a href="#7-원시-예측과-보정-예측의-비교">7. 원시 예측과 보정 예측의 비교</a><ul>
 <li><a href="#71-acc와-1090-범위-적중률">7.1 ACC와 10–90% 범위 적중률</a></li>
+<li><a href="#72-rmse평균-오차msssroc-auc">7.2 RMSE·평균 오차·MSSS·ROC-AUC</a></li>
 </ul>
 </li>
 <li><a href="#8-검증과-점검">8. 검증과 점검</a><ul>
@@ -1730,6 +1731,261 @@ footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
 <li>이 적중률은 멤버의 경험 분위수(선형 보간)로 센 값이고 달력 월 균형 평균이다. PIT로 세고 단순 평균한 6.4절의 '80% 구간 포함률'보다 약 0.02–0.04 낮게 나온다.</li>
 </ul>
 <p>리드별 전체 값은 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/acc.csv">final_synthesis/results/acc.csv</a>, 격자별 시간 ACC는 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/acc_map.csv">acc_map.csv</a>와 대시보드의 <a href="dashboard/index.html#acc">ACC·적중률</a> 구역에 있다.</p>
+<h3 id="72-rmse평균-오차msssroc-auc">7.2 RMSE·평균 오차·MSSS·ROC-AUC</h3>
+<p>기상청 다년 예측 보고서에서 쓰는 결정론·범주 지표를 같은 검증 틀(달력 월 균형 평균, 발행 8회 블록 재표집 2,000회, 90% 구간)로 원시와 보정에 계산했다(<a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/src/03d_verif.py">03d_verif.py</a>). 저장된 격자 자료만 다시 읽었고 모델은 다시 돌리지 않았다.</p>
+<ul>
+<li><strong>RMSE</strong>: 앙상블 평균 편차와 관측 편차의 평균제곱근 오차. 발행분·리드마다 403격자 가중 평균 MSE → 달력 월 균형 평균 → 제곱근. <strong>기후값 RMSE</strong>는 고정 기후값(1991–2020 평균, 편차 0) 예측의 값이다.</li>
+<li><strong>MSSS</strong> = 1 − MSE/MSE_기후값. <strong>평균 오차</strong> = 앙상블 평균 − 관측(격자 가중 평균). 7절 원시 대 보정 표의 평균 오차와 같은 값이다.</li>
+<li><strong>ROC-AUC</strong>: 관측 범주(1991–2020 30개 값의 삼분위)가 '낮음', '높음'일 때 예측 확률이 비사건보다 높을 확률(동률 1/2). 리드마다 발행분×격자 표본을 격자 가중 × 달력 월 균형 가중으로 모아 구했다. 0.5가 무판별이다. 고정 기후값 R0는 확률이 늘 1/3이라 0.5이고, 기온은 추세 기후값 R1의 값과 '보정 − R1'을 함께 적었다. 강수 주별 보정은 평년 혼합 후 확률이다.</li>
+</ul>
+<p><strong>결정론 지표</strong> (RMSE와 평균 오차는 점추정, MSSS는 90% 구간)</p>
+<table>
+<thead>
+<tr>
+<th>상품·리드</th>
+<th style="text-align: right;">RMSE 원시 → 보정</th>
+<th style="text-align: right;">기후값 RMSE</th>
+<th style="text-align: right;">MSSS 원시</th>
+<th style="text-align: right;">MSSS 보정</th>
+<th style="text-align: right;">평균 오차 원시 → 보정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별 W03</td>
+<td style="text-align: right;">2.57 → 2.13 ℃</td>
+<td style="text-align: right;">2.53</td>
+<td style="text-align: right;">-0.034 [-0.134, 0.055]</td>
+<td style="text-align: right;">0.295 [0.208, 0.378]</td>
+<td style="text-align: right;">-0.86 → -0.04</td>
+</tr>
+<tr>
+<td>기온 주별 W03–W06</td>
+<td style="text-align: right;">2.75 → 2.25 ℃</td>
+<td style="text-align: right;">2.54</td>
+<td style="text-align: right;">-0.176 [-0.268, -0.085]</td>
+<td style="text-align: right;">0.213 [0.131, 0.294]</td>
+<td style="text-align: right;">-0.91 → -0.04</td>
+</tr>
+<tr>
+<td>기온 월별 M01</td>
+<td style="text-align: right;">2.08 → 1.28 ℃</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">-0.423 [-0.620, -0.238]</td>
+<td style="text-align: right;">0.460 [0.334, 0.595]</td>
+<td style="text-align: right;">-0.86 → -0.00</td>
+</tr>
+<tr>
+<td>기온 월별 M01–M03</td>
+<td style="text-align: right;">2.12 → 1.30 ℃</td>
+<td style="text-align: right;">1.74</td>
+<td style="text-align: right;">-0.495 [-0.649, -0.342]</td>
+<td style="text-align: right;">0.441 [0.353, 0.531]</td>
+<td style="text-align: right;">-0.79 → +0.01</td>
+</tr>
+<tr>
+<td>강수 주별 W03</td>
+<td style="text-align: right;">30.9 → 30.0 mm</td>
+<td style="text-align: right;">29.5</td>
+<td style="text-align: right;">-0.097 [-0.147, -0.047]</td>
+<td style="text-align: right;">-0.034 [-0.109, 0.031]</td>
+<td style="text-align: right;">+0.6 → +0.4</td>
+</tr>
+<tr>
+<td>강수 주별 W03–W06</td>
+<td style="text-align: right;">30.9 → 30.1 mm</td>
+<td style="text-align: right;">29.4</td>
+<td style="text-align: right;">-0.104 [-0.146, -0.064]</td>
+<td style="text-align: right;">-0.045 [-0.079, -0.014]</td>
+<td style="text-align: right;">+0.1 → +0.2</td>
+</tr>
+<tr>
+<td>강수 월별 M01</td>
+<td style="text-align: right;">68.7 → 59.6 mm</td>
+<td style="text-align: right;">60.4</td>
+<td style="text-align: right;">-0.296 [-0.413, -0.179]</td>
+<td style="text-align: right;">0.026 [-0.033, 0.094]</td>
+<td style="text-align: right;">-1.3 → -0.7</td>
+</tr>
+<tr>
+<td>강수 월별 M01–M03</td>
+<td style="text-align: right;">68.7 → 58.4 mm</td>
+<td style="text-align: right;">60.4</td>
+<td style="text-align: right;">-0.292 [-0.387, -0.201]</td>
+<td style="text-align: right;">0.066 [0.033, 0.100]</td>
+<td style="text-align: right;">-5.3 → -3.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ROC-AUC</strong> (90% 구간)</p>
+<table>
+<thead>
+<tr>
+<th>상품·리드</th>
+<th style="text-align: right;">범주</th>
+<th style="text-align: right;">원시</th>
+<th style="text-align: right;">보정</th>
+<th style="text-align: right;">보정 − 원시</th>
+<th style="text-align: right;">R1 (기온) / 혼합 전 M1 (강수 주별)</th>
+<th style="text-align: right;">보정 − R1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기온 주별 W03</td>
+<td style="text-align: right;">낮음</td>
+<td style="text-align: right;">0.667 [0.624, 0.714]</td>
+<td style="text-align: right;">0.714 [0.667, 0.759]</td>
+<td style="text-align: right;">+0.047 [+0.005, +0.081]</td>
+<td style="text-align: right;">0.577 [0.535, 0.614]</td>
+<td style="text-align: right;">+0.137 [+0.096, +0.178]</td>
+</tr>
+<tr>
+<td>기온 주별 W03</td>
+<td style="text-align: right;">높음</td>
+<td style="text-align: right;">0.657 [0.627, 0.692]</td>
+<td style="text-align: right;">0.698 [0.662, 0.737]</td>
+<td style="text-align: right;">+0.041 [+0.016, +0.065]</td>
+<td style="text-align: right;">0.582 [0.553, 0.611]</td>
+<td style="text-align: right;">+0.117 [+0.083, +0.150]</td>
+</tr>
+<tr>
+<td>기온 주별 W03–W06</td>
+<td style="text-align: right;">낮음</td>
+<td style="text-align: right;">0.615 [0.574, 0.664]</td>
+<td style="text-align: right;">0.644 [0.598, 0.691]</td>
+<td style="text-align: right;">+0.029 [-0.009, +0.061]</td>
+<td style="text-align: right;">0.579 [0.543, 0.613]</td>
+<td style="text-align: right;">+0.065 [+0.025, +0.107]</td>
+</tr>
+<tr>
+<td>기온 주별 W03–W06</td>
+<td style="text-align: right;">높음</td>
+<td style="text-align: right;">0.614 [0.583, 0.650]</td>
+<td style="text-align: right;">0.647 [0.612, 0.687]</td>
+<td style="text-align: right;">+0.033 [+0.009, +0.057]</td>
+<td style="text-align: right;">0.583 [0.558, 0.609]</td>
+<td style="text-align: right;">+0.064 [+0.035, +0.096]</td>
+</tr>
+<tr>
+<td>기온 월별 M01</td>
+<td style="text-align: right;">낮음</td>
+<td style="text-align: right;">0.658 [0.606, 0.714]</td>
+<td style="text-align: right;">0.722 [0.627, 0.810]</td>
+<td style="text-align: right;">+0.064 [-0.019, +0.148]</td>
+<td style="text-align: right;">0.616 [0.510, 0.703]</td>
+<td style="text-align: right;">+0.106 [+0.004, +0.232]</td>
+</tr>
+<tr>
+<td>기온 월별 M01</td>
+<td style="text-align: right;">높음</td>
+<td style="text-align: right;">0.597 [0.547, 0.656]</td>
+<td style="text-align: right;">0.677 [0.626, 0.741]</td>
+<td style="text-align: right;">+0.081 [+0.035, +0.131]</td>
+<td style="text-align: right;">0.610 [0.562, 0.652]</td>
+<td style="text-align: right;">+0.067 [+0.011, +0.139]</td>
+</tr>
+<tr>
+<td>기온 월별 M01–M03</td>
+<td style="text-align: right;">낮음</td>
+<td style="text-align: right;">0.625 [0.585, 0.670]</td>
+<td style="text-align: right;">0.702 [0.634, 0.770]</td>
+<td style="text-align: right;">+0.077 [+0.003, +0.155]</td>
+<td style="text-align: right;">0.616 [0.551, 0.678]</td>
+<td style="text-align: right;">+0.086 [+0.027, +0.148]</td>
+</tr>
+<tr>
+<td>기온 월별 M01–M03</td>
+<td style="text-align: right;">높음</td>
+<td style="text-align: right;">0.578 [0.535, 0.629]</td>
+<td style="text-align: right;">0.652 [0.609, 0.705]</td>
+<td style="text-align: right;">+0.074 [+0.031, +0.129]</td>
+<td style="text-align: right;">0.613 [0.582, 0.645]</td>
+<td style="text-align: right;">+0.039 [-0.005, +0.096]</td>
+</tr>
+<tr>
+<td>강수 주별 W03</td>
+<td style="text-align: right;">낮음</td>
+<td style="text-align: right;">0.573 [0.545, 0.601]</td>
+<td style="text-align: right;">0.577 [0.546, 0.606]</td>
+<td style="text-align: right;">+0.004 [-0.012, +0.019]</td>
+<td style="text-align: right;">혼합 전 M1 0.581 [0.551, 0.611]</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>강수 주별 W03</td>
+<td style="text-align: right;">높음</td>
+<td style="text-align: right;">0.584 [0.551, 0.617]</td>
+<td style="text-align: right;">0.579 [0.542, 0.615]</td>
+<td style="text-align: right;">-0.005 [-0.026, +0.015]</td>
+<td style="text-align: right;">혼합 전 M1 0.592 [0.555, 0.625]</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>강수 주별 W03–W06</td>
+<td style="text-align: right;">낮음</td>
+<td style="text-align: right;">0.566 [0.544, 0.589]</td>
+<td style="text-align: right;">0.553 [0.536, 0.569]</td>
+<td style="text-align: right;">-0.013 [-0.036, +0.009]</td>
+<td style="text-align: right;">혼합 전 M1 0.578 [0.557, 0.601]</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>강수 주별 W03–W06</td>
+<td style="text-align: right;">높음</td>
+<td style="text-align: right;">0.564 [0.543, 0.585]</td>
+<td style="text-align: right;">0.536 [0.520, 0.552]</td>
+<td style="text-align: right;">-0.028 [-0.045, -0.010]</td>
+<td style="text-align: right;">혼합 전 M1 0.575 [0.554, 0.594]</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>강수 월별 M01</td>
+<td style="text-align: right;">낮음</td>
+<td style="text-align: right;">0.541 [0.502, 0.584]</td>
+<td style="text-align: right;">0.599 [0.564, 0.639]</td>
+<td style="text-align: right;">+0.058 [+0.029, +0.086]</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>강수 월별 M01</td>
+<td style="text-align: right;">높음</td>
+<td style="text-align: right;">0.535 [0.507, 0.569]</td>
+<td style="text-align: right;">0.592 [0.557, 0.630]</td>
+<td style="text-align: right;">+0.057 [+0.031, +0.086]</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>강수 월별 M01–M03</td>
+<td style="text-align: right;">낮음</td>
+<td style="text-align: right;">0.530 [0.498, 0.564]</td>
+<td style="text-align: right;">0.602 [0.576, 0.630]</td>
+<td style="text-align: right;">+0.072 [+0.053, +0.090]</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>강수 월별 M01–M03</td>
+<td style="text-align: right;">높음</td>
+<td style="text-align: right;">0.543 [0.520, 0.566]</td>
+<td style="text-align: right;">0.613 [0.590, 0.639]</td>
+<td style="text-align: right;">+0.070 [+0.052, +0.090]</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>기온은 보정으로 RMSE가 고정 기후값보다 작아진다.</strong> W03 2.57→2.13 ℃(기후값 2.53), M01 2.08→1.28 ℃(기후값 1.75). MSSS는 W03 -0.034→+0.295, M01 -0.423→+0.460이다. 원시의 RMSE가 기후값보다 큰 것은 약 −0.9 ℃의 평균 오차 때문이다.</li>
+<li><strong>기온 ROC-AUC는 보정 후 W03·M01에서 0.68–0.72이고, 온난화 추세만 쓴 R1보다 유의하게 높다.</strong> W03 높음 0.698(R1 0.582, 차이 +0.117 [+0.083, +0.150]), M01 높음 0.677(R1 0.610, 차이 +0.067 [+0.011, +0.139]). 핵심 묶음 M01–M03 높음은 차이 +0.039 [-0.005, +0.096]로 구간에 0이 들어간다.</li>
+<li><strong>기온은 '낮음' 판별력이 '높음'과 같거나 높다</strong>(W03 낮음 0.714, 높음 0.698; M01 낮음 0.722, 높음 0.677). 다년 예측 보고서의 '높음 범주 우위'(온난화 추세가 만드는 판별력)는 주·월 예측에서 나타나지 않는다. R1과의 차이와 함께 보면 이 판별력은 추세만으로 설명되지 않는다.</li>
+<li><strong>강수 주별은 평년 혼합이 판별력을 조금 낮춘다.</strong> W03–W06 높음은 혼합 전 M1 0.575 [0.554, 0.594], 혼합 후 0.536이다(낮음 0.578 → 0.553). 혼합 가중이 발행분마다 달라 발행분 사이의 확률 순서가 바뀌기 때문이다. 혼합은 신뢰도와 CRPS를 위한 것이고(6.4절), 판별력 손실은 그 대가다. W07–W08은 가중이 1에 가까워 0.5가 된다.</li>
+<li><strong>강수 월별은 보정으로 판별력도 오른다</strong>(M01 높음 0.535→0.592, 차이 +0.057 [+0.031, +0.086]). RMSE는 68.7→59.6 mm로 기후값(60.4 mm) 수준이 된다.</li>
+<li>ROC-AUC는 확률의 순서만 보므로 신뢰도(확률 크기가 맞는지)는 따로 봐야 한다(6.4절 신뢰도 곡선). 구간은 발행분 재표집만 반영하고 격자 간 상관은 그대로 둔다.</li>
+</ul>
+<p>리드별 전체 값은 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/verif.csv">final_synthesis/results/verif.csv</a>, 격자별 ROC-AUC는 <a href="https://github.com/nalssi89/glosea6-bias-correction-synthesis/blob/main/final_synthesis/results/verif_map.csv">verif_map.csv</a>와 대시보드의 <a href="dashboard/index.html#verif">RMSE·ROC</a> 구역에 있다.</p>
 <h2 id="8-검증과-점검">8. 검증과 점검</h2>
 <h3 id="81-자동-시험">8.1 자동 시험</h3>
 <table>
@@ -1763,8 +2019,8 @@ footer{color:var(--ink2);font-size:12.5px;margin-top:30px}
 <tr>
 <td>종합판</td>
 <td><code>gemini/.venv/bin/python -m pytest final_synthesis/tests -q</code> (루트에서)</td>
-<td>37 통과</td>
-<td>혼합 가중 검증, 결측 발행 차단(종료 코드 1), 발행 전 검사, 변조 9종 검출, 재표집 방식, 설정 읽기</td>
+<td>61 통과</td>
+<td>혼합 가중 검증, 결측 발행 차단(종료 코드 1), 발행 전 검사, 변조 9종 검출, 재표집 방식, 설정 읽기, 확장 기법, ROC-AUC 대 쌍별 직접 계산, 달력 월 균형 가중</td>
 </tr>
 </tbody>
 </table>
@@ -1968,6 +2224,7 @@ $PY final_synthesis/src/03_analyze.py         # 집계와 판정 (약 10분)
 $PY final_synthesis/src/03b_raw.py            # 원시 대 보정 비교 (약 15초)
 $PY final_synthesis/src/02c_acc.py            # ACC·10–90% 적중률 격자 성분 (약 1분)
 $PY final_synthesis/src/03c_acc.py            # ACC·적중률 집계 (약 1분)
+$PY final_synthesis/src/03d_verif.py          # RMSE·평균 오차·MSSS·ROC-AUC 집계 (약 30초)
 $PY final_synthesis/src/10_ext_run.py         # 확장 기법 실험 (약 9분)
 $PY final_synthesis/src/11_ext_analyze.py     # 확장 기법 판정 (약 5분)
 $PY final_synthesis/src/04_figures.py         # 그림
@@ -1977,7 +2234,7 @@ $PY final_synthesis/src/07_dashboard.py       # 검증 대시보드
 $PY final_synthesis/src/08_master_report.py   # 이 문서 (REPORT.md)
 $PY final_synthesis/src/12_m1_fields.py       # M1 보정량 요약 (약 10초)
 $PY final_synthesis/src/13_m1_report.py       # M1 상세 보고서 (M1_REPORT.md)
-$PY -m pytest final_synthesis/tests -q        # 회귀 시험 55개
+$PY -m pytest final_synthesis/tests -q        # 회귀 시험 61개
 uv run --no-project --python 3.12 --with markdown==3.7 python final_synthesis/src/09_site.py   # GitHub Pages용 site/
 </code></pre>
 <h3 id="114-결과-대조">11.4 결과 대조</h3>

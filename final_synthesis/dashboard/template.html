@@ -93,7 +93,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   <h1>GloSea6 한반도 편의보정 종합 검증</h1>
   <p id="hsub"></p>
   <nav aria-label="구역">
-    <a href="#terms">용어</a><a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#acc">ACC·적중률</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a><a href="#ext">확장 기법</a>
+    <a href="#terms">용어</a><a href="#summary">결론</a><a href="#raw">원시 대 보정</a><a href="#acc">ACC·적중률</a><a href="#verif">RMSE·ROC</a><a href="#skill">리드별 숙련도</a><a href="#decisions">설정 판정</a><a href="#methods">다른 기법</a><a href="#ext">확장 기법</a>
     <a href="#reliability">확률 신뢰도</a><a href="#space">공간·계절·구간</a><a href="#mix">평년 혼합</a><a href="#forecast">최근 발행분</a><a href="#limits">한계</a>
   </nav>
 </header>
@@ -166,6 +166,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   <p class="lead">격자마다 230회 발행분의 편차 시계열 상관이다. 파랑일수록 높다. 관측과 예측에 같은 평년을 쓰므로 온난화 추세와 원시의 달별 계통 오차도 상관에 반영된다.</p>
   <div class="grid gmap" id="accmapgrid"></div>
   <details><summary>ACC·적중률 표 전체</summary><div class="tw" id="acctable"></div></details>
+</section>
+
+<section id="verif">
+  <h2>RMSE·평균 오차·MSSS·ROC-AUC</h2>
+  <p class="lead">앙상블 평균의 오차와 삼분위 범주의 판별력이다. <b>RMSE</b>는 앙상블 평균 편차와 관측 편차의 평균제곱근 오차(격자 가중 평균 → 달력 월 균형 평균), <b>평균 오차</b>는 앙상블 평균 − 관측, <b>MSSS</b>는 1 − MSE/MSE<sub>기후값</sub>로 고정 기후값(1991–2020 평균)보다 나은 정도다. <b>ROC-AUC</b>는 관측이 '평년보다 낮음'·'평년보다 높음' 범주일 때 예측 확률이 더 높았던 정도이고 0.5가 무판별, 1이 완벽이다. 기온 ROC에는 <b>추세 기후값(R1)</b>의 값을 함께 그려, 온난화 추세만으로 얻는 판별력을 뺀 몫을 볼 수 있게 했다. 점은 추정값, 세로선은 90% 구간이다.</p>
+  <div class="ctl"><span>지표</span><div class="seg" data-key="vm"><button data-v="rmse">RMSE</button><button data-v="msss">MSSS</button><button data-v="bias">평균 오차</button><button data-v="roc_bn">ROC 낮음</button><button data-v="roc_an">ROC 높음</button></div></div>
+  <div class="legend"><span><i class="dm" style="background:var(--raw)"></i>원시 GloSea6</span><span><i class="sq" style="background:var(--fin)"></i>보정 (최종 설정)</span><span><i style="background:var(--neutral)"></i>기준: 고정 기후값(RMSE), 추세 기후값 R1(기온 ROC)</span><span><i style="background:var(--mix)"></i>혼합 전 M1 (강수 주별 ROC)</span><span><i class="band" style="background:var(--band2)"></i>최우선 리드</span><span><i class="band" style="background:var(--band)"></i>핵심 리드</span></div>
+  <div class="grid g2" id="vgrid"></div>
+  <p class="take" id="vtake"></p>
+  <h3>격자별 ROC-AUC (최우선 리드)</h3>
+  <div class="ctl"><span>범주</span><div class="seg" data-key="vc"><button data-v="an">평년보다 높음</button><button data-v="bn">평년보다 낮음</button></div><span>예측</span><div class="seg" data-key="vf"><button data-v="final">보정 (최종 설정)</button><button data-v="raw">원시 (RAW)</button></div></div>
+  <p class="lead">격자마다 230회 발행분으로 구한 ROC-AUC다(달력 월 균형 가중). 파랑은 0.5보다 높음(판별력 있음), 빨강은 낮음이다. 격자 하나의 표본이 230개뿐이라 격자 간 차이에는 표본 잡음이 크다.</p>
+  <div class="grid gmap" id="rocmapgrid"></div>
+  <details><summary>RMSE·ROC 표 전체</summary><div class="tw" id="vtable"></div></details>
 </section>
 
 <section id="skill">
@@ -318,7 +332,7 @@ const dq=(d,p,l)=>D.decisions.find(r=>r.decision===d&&r.product===p&&r.leads===l
 const dash=s=>s.replace('-','–');
 function ticks(a,b,n){const st=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(st))),f=st/p,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(10));o.step=s;return o}
 const tf=(v,st)=>(v<0?'−':'')+Math.abs(v).toFixed(st>=1?0:st>=0.1?1:2);
-const state={dl:'core',cp:'t15m_week',cl:'top',rf:'final',rl:'top',gl:'top',fp:'t15m_week',fl:'W03',fr:'all',rm:'crpss',rr:'r0',am:'acc_temporal',af:'final',xm:'tail',xl:'top',rb:'raw',sm:'final',fm:'final'};
+const state={dl:'core',cp:'t15m_week',cl:'top',rf:'final',rl:'top',gl:'top',fp:'t15m_week',fl:'W03',fr:'all',rm:'crpss',rr:'r0',am:'acc_temporal',af:'final',vm:'rmse',vc:'an',vf:'final',xm:'tail',xl:'top',rb:'raw',sm:'final',fm:'final'};
 const charts=[]; function reg(fn){charts.push(fn)}
 
 /* ---------- 구간 그림 (범주 x, 세로 구간) */
@@ -493,6 +507,39 @@ D.products.forEach(p=>{const ref=vr(p)==='t15m'?'r1':'r0',r=sk(p,fin(p),TOP(p)),
   [TOP(p),CORE(p),...D.leads[sc(p)].filter(l=>l!==TOP(p))].forEach(l=>['acc_temporal','acc_spatial','hit1090'].forEach((m,i)=>{const r=ac(p,l,m);
    h+=`<tr${l===TOP(p)?' class="top"':''}><td>${i?'':dash(l)}</td><td>${MN[m]}</td><td>${c3(r,'raw')}</td><td>${c3(r,'final')}</td><td>${sg(r.diff)} [${sg(r.diff_lo)}, ${sg(r.diff_hi)}]</td></tr>`}));h+='</table><br>'});
  $('acctable').innerHTML=h}
+
+/* ---------- RMSE·평균 오차·MSSS·ROC-AUC */
+{const vf=(p,l,m)=>D.verif.find(r=>r.product===p&&r.leads===l&&r.metric===m),
+  MN={rmse:'RMSE',msss:'MSSS',bias:'평균 오차',roc_bn:'ROC-AUC 낮음',roc_an:'ROC-AUC 높음'},
+  un=(p,m)=>(m==='rmse'||m==='bias')?' '+unit(p):'',nd=(p,m)=>(m==='rmse'||m==='bias')&&vr(p)==='prcp'?1:3,
+  fx=(v,n)=>v==null?'–':v.toFixed(n),cx=(r,k,n)=>`${fx(r[k],n)} [${fx(r[k+'_lo'],n)}, ${fx(r[k+'_hi'],n)}]`,
+  REF={bias:0,msss:0,roc_bn:.5,roc_an:.5};
+ D.products.forEach(p=>{const pn=H('div','panel',$('vgrid')),h=H('h3','',pn),el=H('div','plot',pn);const cats=D.leads[sc(p)],core={week:['W03','W04','W05','W06'],mon:['M01','M02','M03']}[sc(p)];
+  reg(()=>{const m=state.vm,n=nd(p,m);h.innerHTML=`${D.pname[p]} <span style="font-weight:400;color:var(--ink2)">· ${MN[m]}${un(p,m)}</span>`;
+   const mk=(f,nm)=>Object.fromEntries(cats.map(l=>{const r=vf(p,l,m);if(r[f]==null)return [l,null];
+     let tip=`<b>${l} · ${nm}</b><br>${MN[m]} ${cx(r,f,n)}${un(p,m)}`;
+     if(f==='final')tip+=`<br>보정 − 원시 ${sg(r.diff,n)} [${sg(r.diff_lo,n)}, ${sg(r.diff_hi,n)}]`+(r.diffr1!=null?`<br>보정 − R1 ${sg(r.diffr1)} [${sg(r.diffr1_lo)}, ${sg(r.diffr1_hi)}]`:'');
+     return [l,{v:r[f],lo:r[f+'_lo'],hi:r[f+'_hi'],tip}]}).filter(e=>e[1]));
+   const ser=[{color:C2.raw,shape:'dm',pts:mk('raw','원시')},{color:C2.fin,shape:'sq',pts:mk('final','보정')}];
+   if(m==='rmse')ser.push({color:C.neutral,pts:mk('r0','고정 기후값')});
+   if(m.startsWith('roc')&&vr(p)==='t15m')ser.push({color:C.neutral,pts:mk('r1','추세 기후값 R1')});
+   if(m.startsWith('roc')&&D.mixed.includes(p))ser.splice(1,0,{color:css('--mix'),pts:mk('m1','혼합 전 M1')});
+   intervalChart(el,{cats,series:ser,ref:REF[m]??null,label:`${D.pname[p]} ${MN[m]}`,band:l=>l===TOP(p)?2:core.includes(l)?1:0})})});
+ const g=(p,l,m)=>vf(p,l,m),tw=g('t15m_week','W03','roc_an'),tm=g('t15m_mon','M01','roc_an'),tb=g('t15m_week','W03','roc_bn'),mb=g('t15m_mon','M01','roc_bn'),
+  rw_=g('t15m_week','W03','rmse'),rm_=g('t15m_mon','M01','rmse'),pw=g('prcp_week','W03-W06','roc_an'),pm=g('prcp_mon','M01','roc_an');
+ $('vtake').textContent=`기온 RMSE는 W03 ${fx(rw_.raw,2)}→${fx(rw_.final,2)} ℃, M01 ${fx(rm_.raw,2)}→${fx(rm_.final,2)} ℃로 줄어 고정 기후값(${fx(rw_.r0,2)}, ${fx(rm_.r0,2)} ℃)보다 작아진다. `+
+  `기온 ROC-AUC는 W03 낮음 ${fx(tb.final,2)}, 높음 ${fx(tw.final,2)}, M01 낮음 ${fx(mb.final,2)}, 높음 ${fx(tm.final,2)}이고, 추세 기후값 R1(W03 높음 ${fx(tw.r1,2)}, M01 높음 ${fx(tm.r1,2)})보다 높다(W03 높음 차이 ${sg(tw.diffr1,2)} [${sg(tw.diffr1_lo,2)}, ${sg(tw.diffr1_hi,2)}]). `+
+  `강수 주별은 평년 혼합이 판별력을 조금 낮춘다(W03–W06 높음: 혼합 전 ${fx(pw.m1,3)}, 혼합 후 ${fx(pw.final,3)}). 강수 월별 M01 높음은 ${fx(pm.raw,2)}→${fx(pm.final,2)}이다`;
+ D.products.forEach(p=>{const pn=H('div','panel',$('rocmapgrid')),h=H('h3','',pn),el=H('div','plot',pn);
+  const col=v=>v==null?C.grid:div(v-.5,.3,true);cbar(pn,v=>div(v-.5,.3,true),.2,.8,['0.2','0.5','0.8']);const cap=H('div','mapcap',pn);
+  reg(()=>{const f=state.vf,k=state.vc,vals=D.rocmap[p][f][k],nm=f==='raw'?'원시':'보정',cn=k==='an'?'높음':'낮음';h.textContent=`${D.pname[p]} ${TOP(p)} · ${nm} · ${cn}`;
+   mapChart(el,vals,col,(v,la,lo)=>`<b>${D.pname[p]} ${TOP(p)} · ${nm}</b><br>${ll(la,lo)}<br>ROC-AUC ${cn} ${v==null?'–':v.toFixed(3)}`);
+   const a=vals.filter(x=>x!=null).sort((x,y)=>x-y);cap.textContent=`격자 범위 ${fx(a[0],2)} ~ ${fx(a[a.length-1],2)}, 중앙값 ${fx(a[a.length>>1],2)}, 0.5보다 높은 격자 ${Math.round(100*a.filter(x=>x>.5).length/a.length)}%`})});
+ let h='';D.products.forEach(p=>{h+=`<table><tr><th>${D.pname[p]}</th><th>지표</th><th>원시</th><th>보정</th><th>보정 − 원시</th><th>기준</th></tr>`;
+  [TOP(p),CORE(p),...D.leads[sc(p)].filter(l=>l!==TOP(p))].forEach(l=>['rmse','msss','bias','roc_bn','roc_an'].forEach((m,i)=>{const r=vf(p,l,m),n=nd(p,m);
+   const ref=m==='rmse'?`고정 기후값 ${fx(r.r0,n)}`:(m.startsWith('roc')&&r.r1!=null)?`R1 ${cx(r,'r1',3)}`:(m.startsWith('roc')&&r.m1!=null)?`혼합 전 M1 ${cx(r,'m1',3)}`:'';
+   h+=`<tr${l===TOP(p)?' class="top"':''}><td>${i?'':dash(l)}</td><td>${MN[m]}${un(p,m)}</td><td>${cx(r,'raw',n)}</td><td>${cx(r,'final',n)}</td><td>${sg(r.diff,n)} [${sg(r.diff_lo,n)}, ${sg(r.diff_hi,n)}]</td><td>${ref}</td></tr>`}));h+='</table><br>'});
+ $('vtable').innerHTML=h}
 
 
 /* ---------- 확장 기법 */

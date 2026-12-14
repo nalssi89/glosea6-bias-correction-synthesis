@@ -1,7 +1,7 @@
 """프로젝트 전체 종합 문서(REPORT.md, 저장소 루트)를 만든다. 계획서, 세 구현, 종합판, 점검과 검증, 재현 절차를 한 문서에 모은다.
 
 사용 (프로젝트 루트에서):  gemini/.venv/bin/python final_synthesis/src/08_master_report.py
-입력: final_synthesis/results/*.csv (03_analyze.py, 03b_raw.py, 03c_acc.py), final_synthesis/output/<init>/area_summary.csv, config/final_method.yaml
+입력: final_synthesis/results/*.csv (03_analyze.py, 03b_raw.py, 03c_acc.py, 03d_verif.py), final_synthesis/output/<init>/area_summary.csv, config/final_method.yaml
 출력: REPORT.md, final_synthesis/charts/master_raw_vs_final.{json,png} (ztd-charts)
 수치는 모두 결과 표에서 읽는다. 문장 속 서술은 각 구현의 보고서와 계획서에서 옮겼다.
 """
@@ -351,13 +351,61 @@ for line in ACC_NOTES(ACC):
     add(line)
 add("")
 add("리드별 전체 값은 [final_synthesis/results/acc.csv](final_synthesis/results/acc.csv), 격자별 시간 ACC는 [acc_map.csv](final_synthesis/results/acc_map.csv)와 대시보드의 [ACC·적중률](final_synthesis/dashboard/index.html#acc) 구역에 있다.\n")
+add("### 7.2 RMSE·평균 오차·MSSS·ROC-AUC\n")
+add("기상청 다년 예측 보고서에서 쓰는 결정론·범주 지표를 같은 검증 틀(달력 월 균형 평균, 발행 8회 블록 재표집 2,000회, 90% 구간)로 원시와 보정에 계산했다"
+    "([03d_verif.py](final_synthesis/src/03d_verif.py)). 저장된 격자 자료만 다시 읽었고 모델은 다시 돌리지 않았다.\n")
+add("- **RMSE**: 앙상블 평균 편차와 관측 편차의 평균제곱근 오차. 발행분·리드마다 403격자 가중 평균 MSE → 달력 월 균형 평균 → 제곱근. **기후값 RMSE**는 고정 기후값(1991–2020 평균, 편차 0) 예측의 값이다.")
+add("- **MSSS** = 1 − MSE/MSE_기후값. **평균 오차** = 앙상블 평균 − 관측(격자 가중 평균). 7절 원시 대 보정 표의 평균 오차와 같은 값이다.")
+add("- **ROC-AUC**: 관측 범주(1991–2020 30개 값의 삼분위)가 '낮음', '높음'일 때 예측 확률이 비사건보다 높을 확률(동률 1/2). 리드마다 발행분×격자 표본을 격자 가중 × 달력 월 균형 가중으로 모아 구했다. "
+    "0.5가 무판별이다. 고정 기후값 R0는 확률이 늘 1/3이라 0.5이고, 기온은 추세 기후값 R1의 값과 '보정 − R1'을 함께 적었다. 강수 주별 보정은 평년 혼합 후 확률이다.\n")
+VF = pd.read_csv(R / "verif.csv").set_index(["product", "leads", "metric"])
+nd = lambda v, m: 1 if (v == "prcp" and m in ("rmse", "bias")) else (2 if m in ("rmse", "bias") else 3)
+cv = lambda r, k, n: "–" if pd.isna(r[k]) else f"{r[k]:.{n}f} [{r[k + '_lo']:.{n}f}, {r[k + '_hi']:.{n}f}]"
+rows = []
+for v, s in PRODUCTS:
+    p = f"{v}_{s}"; u = "℃" if v == "t15m" else "mm"
+    for l in (TOP[s], CORE[s]):
+        r_, m_, b_ = (VF.loc[(p, l, m)] for m in ("rmse", "msss", "bias"))
+        rows.append([f"{PNAME[(v, s)]} {dash(l)}", f"{r_['raw']:.{nd(v, 'rmse')}f} → {r_['final']:.{nd(v, 'rmse')}f} {u}", f"{r_['r0']:.{nd(v, 'rmse')}f}",
+                     cv(m_, "raw", 3), cv(m_, "final", 3), f"{b_['raw']:+.{nd(v, 'bias')}f} → {b_['final']:+.{nd(v, 'bias')}f}"])
+add("**결정론 지표** (RMSE와 평균 오차는 점추정, MSSS는 90% 구간)\n")
+add(table(["상품·리드", "RMSE 원시 → 보정", "기후값 RMSE", "MSSS 원시", "MSSS 보정", "평균 오차 원시 → 보정"], rows))
+rows = []
+for v, s in PRODUCTS:
+    p = f"{v}_{s}"
+    for l in (TOP[s], CORE[s]):
+        for k, nm in (("roc_bn", "낮음"), ("roc_an", "높음")):
+            r = VF.loc[(p, l, k)]
+            refc = cv(r, "r1", 3) if not pd.isna(r.get("r1")) else ("혼합 전 M1 " + cv(r, "m1", 3) if not pd.isna(r.get("m1")) else "")
+            d2 = f"{r['diffr1']:+.3f} [{r['diffr1_lo']:+.3f}, {r['diffr1_hi']:+.3f}]" if not pd.isna(r.get("diffr1")) else ""
+            rows.append([f"{PNAME[(v, s)]} {dash(l)}", nm, cv(r, "raw", 3), cv(r, "final", 3), f"{r['diff']:+.3f} [{r['diff_lo']:+.3f}, {r['diff_hi']:+.3f}]", refc, d2])
+add("**ROC-AUC** (90% 구간)\n")
+add(table(["상품·리드", "범주", "원시", "보정", "보정 − 원시", "R1 (기온) / 혼합 전 M1 (강수 주별)", "보정 − R1"], rows))
+g = lambda p, l, m: VF.loc[(p, l, m)]
+tw, tb, tm, tmb = g("t15m_week", "W03", "roc_an"), g("t15m_week", "W03", "roc_bn"), g("t15m_mon", "M01", "roc_an"), g("t15m_mon", "M01", "roc_bn")
+cw = g("t15m_week", "W03-W06", "roc_an"); cm = g("t15m_mon", "M01-M03", "roc_an")
+rw_, rm_ = g("t15m_week", "W03", "rmse"), g("t15m_mon", "M01", "rmse"); sw, sm = g("t15m_week", "W03", "msss"), g("t15m_mon", "M01", "msss")
+pw, pwb = g("prcp_week", "W03-W06", "roc_an"), g("prcp_week", "W03-W06", "roc_bn"); pm, pr = g("prcp_mon", "M01", "roc_an"), g("prcp_mon", "M01", "rmse")
+add(f"- **기온은 보정으로 RMSE가 고정 기후값보다 작아진다.** W03 {rw_['raw']:.2f}→{rw_['final']:.2f} ℃(기후값 {rw_['r0']:.2f}), M01 {rm_['raw']:.2f}→{rm_['final']:.2f} ℃(기후값 {rm_['r0']:.2f}). "
+    f"MSSS는 W03 {sw['raw']:+.3f}→{sw['final']:+.3f}, M01 {sm['raw']:+.3f}→{sm['final']:+.3f}이다. 원시의 RMSE가 기후값보다 큰 것은 약 −0.9 ℃의 평균 오차 때문이다.")
+lo_, hi_ = min(tw["final"], tb["final"], tm["final"], tmb["final"]), max(tw["final"], tb["final"], tm["final"], tmb["final"])
+add(f"- **기온 ROC-AUC는 보정 후 W03·M01에서 {lo_:.2f}–{hi_:.2f}이고, 온난화 추세만 쓴 R1보다 유의하게 높다.** W03 높음 {tw['final']:.3f}(R1 {tw['r1']:.3f}, 차이 {tw['diffr1']:+.3f} [{tw['diffr1_lo']:+.3f}, {tw['diffr1_hi']:+.3f}]), "
+    f"M01 높음 {tm['final']:.3f}(R1 {tm['r1']:.3f}, 차이 {tm['diffr1']:+.3f} [{tm['diffr1_lo']:+.3f}, {tm['diffr1_hi']:+.3f}]). "
+    f"핵심 묶음 M01–M03 높음은 차이 {cm['diffr1']:+.3f} [{cm['diffr1_lo']:+.3f}, {cm['diffr1_hi']:+.3f}]로 구간에 0이 들어간다.")
+add(f"- **기온은 '낮음' 판별력이 '높음'과 같거나 높다**(W03 낮음 {tb['final']:.3f}, 높음 {tw['final']:.3f}; M01 낮음 {tmb['final']:.3f}, 높음 {tm['final']:.3f}). "
+    "다년 예측 보고서의 '높음 범주 우위'(온난화 추세가 만드는 판별력)는 주·월 예측에서 나타나지 않는다. R1과의 차이와 함께 보면 이 판별력은 추세만으로 설명되지 않는다.")
+add(f"- **강수 주별은 평년 혼합이 판별력을 조금 낮춘다.** W03–W06 높음은 혼합 전 M1 {pw['m1']:.3f} [{pw['m1_lo']:.3f}, {pw['m1_hi']:.3f}], 혼합 후 {pw['final']:.3f}이다"
+    f"(낮음 {pwb['m1']:.3f} → {pwb['final']:.3f}). 혼합 가중이 발행분마다 달라 발행분 사이의 확률 순서가 바뀌기 때문이다. 혼합은 신뢰도와 CRPS를 위한 것이고(6.4절), 판별력 손실은 그 대가다. W07–W08은 가중이 1에 가까워 0.5가 된다.")
+add(f"- **강수 월별은 보정으로 판별력도 오른다**(M01 높음 {pm['raw']:.3f}→{pm['final']:.3f}, 차이 {pm['diff']:+.3f} [{pm['diff_lo']:+.3f}, {pm['diff_hi']:+.3f}]). RMSE는 {pr['raw']:.1f}→{pr['final']:.1f} mm로 기후값({pr['r0']:.1f} mm) 수준이 된다.")
+add("- ROC-AUC는 확률의 순서만 보므로 신뢰도(확률 크기가 맞는지)는 따로 봐야 한다(6.4절 신뢰도 곡선). 구간은 발행분 재표집만 반영하고 격자 간 상관은 그대로 둔다.\n")
+add("리드별 전체 값은 [final_synthesis/results/verif.csv](final_synthesis/results/verif.csv), 격자별 ROC-AUC는 [verif_map.csv](final_synthesis/results/verif_map.csv)와 대시보드의 [RMSE·ROC](final_synthesis/dashboard/index.html#verif) 구역에 있다.\n")
 add("## 8. 검증과 점검\n")
 add("### 8.1 자동 시험\n")
 add(table(["대상", "명령 (해당 폴더에서)", "결과", "주요 내용"], [
     ["Claude", "`.venv/bin/pytest -q`", "47 통과", "CRPS 정의, 보간, 평년 창, 기법별 성질, 실제 자료 누설 검사"],
     ["Gemini", "`.venv/bin/pytest -q` (`-m \"not slow\"`)", "10 통과", "scoringrules 대조, P0 불변식, 분할기 누설, CLI 회귀와 관측 변조 누설(slow)"],
     ["GPT", "`.venv/bin/pytest -q`", "49 통과", "합성자료 해석해, 아카이브 불변식, 발행분 격리 실행, state 재생"],
-    ["종합판", "`gemini/.venv/bin/python -m pytest final_synthesis/tests -q` (루트에서)", "37 통과", "혼합 가중 검증, 결측 발행 차단(종료 코드 1), 발행 전 검사, 변조 9종 검출, 재표집 방식, 설정 읽기"]], ["---", "---", "---", "---"]))
+    ["종합판", "`gemini/.venv/bin/python -m pytest final_synthesis/tests -q` (루트에서)", "61 통과", "혼합 가중 검증, 결측 발행 차단(종료 코드 1), 발행 전 검사, 변조 9종 검출, 재표집 방식, 설정 읽기, 확장 기법, ROC-AUC 대 쌍별 직접 계산, 달력 월 균형 가중"]], ["---", "---", "---", "---"]))
 add("### 8.2 외부 점검 (completion_audit)\n")
 add("[completion_audit/](completion_audit/README.md)는 종합판의 완결성을 따로 점검한 기록이다(21항목: 통과 8, 정정·수정·보완·검토 필요 11, 미검증 2). 104개 산출물 재현과 5,060건 점수가 일치했다. "
     "점검 기록 자체는 바꾸지 않았고, 조치 내역은 [final_synthesis/README.md §14](final_synthesis/README.md#14-완결성-점검-반영-내역)에 있다.\n")
@@ -439,6 +487,7 @@ add("```sh\nPY=gemini/.venv/bin/python\nmkdir -p final_synthesis/work/archive\n"
     "$PY final_synthesis/src/03b_raw.py            # 원시 대 보정 비교 (약 15초)\n"
     "$PY final_synthesis/src/02c_acc.py            # ACC·10–90% 적중률 격자 성분 (약 1분)\n"
     "$PY final_synthesis/src/03c_acc.py            # ACC·적중률 집계 (약 1분)\n"
+    "$PY final_synthesis/src/03d_verif.py          # RMSE·평균 오차·MSSS·ROC-AUC 집계 (약 30초)\n"
     "$PY final_synthesis/src/10_ext_run.py         # 확장 기법 실험 (약 9분)\n"
     "$PY final_synthesis/src/11_ext_analyze.py     # 확장 기법 판정 (약 5분)\n"
     "$PY final_synthesis/src/04_figures.py         # 그림\n"
@@ -448,7 +497,7 @@ add("```sh\nPY=gemini/.venv/bin/python\nmkdir -p final_synthesis/work/archive\n"
     "$PY final_synthesis/src/08_master_report.py   # 이 문서 (REPORT.md)\n"
     "$PY final_synthesis/src/12_m1_fields.py       # M1 보정량 요약 (약 10초)\n"
     "$PY final_synthesis/src/13_m1_report.py       # M1 상세 보고서 (M1_REPORT.md)\n"
-    "$PY -m pytest final_synthesis/tests -q        # 회귀 시험 55개\n"
+    "$PY -m pytest final_synthesis/tests -q        # 회귀 시험 61개\n"
     "uv run --no-project --python 3.12 --with markdown==3.7 python final_synthesis/src/09_site.py   # GitHub Pages용 site/\n```\n")
 add("### 11.4 결과 대조\n")
 add("- 저장소에 들어 있는 `final_synthesis/results/*.csv`와 다시 만든 표를 비교한다. 점수 성분(`results/cases/*.csv.gz`)은 소수 6자리로 저장된다.")

@@ -304,6 +304,7 @@
 | [src/01b_cumulative.py](src/01b_cumulative.py) | 강수 주별 누적 학습 (Gemini 실험 C 경로). Gemini 가상환경으로 실행한다 |
 | [src/02b_raw.py](src/02b_raw.py), [src/03b_raw.py](src/03b_raw.py) | 원시 예측(RAW)의 채점과 보정 예측과의 비교. Gemini P0의 보간 큐브를 읽는다 |
 | [src/02c_acc.py](src/02c_acc.py), [src/03c_acc.py](src/03c_acc.py) | 원시와 최종 설정의 ACC(시간·공간)와 10–90% 범위 적중률. results/acc.csv, acc_map.csv |
+| [src/03d_verif.py](src/03d_verif.py) | 원시와 최종 설정의 RMSE, 평균 오차, MSSS, ROC-AUC(낮음·높음, 기준 R1 포함). results/verif.csv, verif_map.csv |
 | [src/ext/](src/ext), [src/10_ext_run.py](src/10_ext_run.py), [src/11_ext_analyze.py](src/11_ext_analyze.py), [config/ext_rule.yaml](config/ext_rule.yaml) | 확장 기법 9종의 분위수·꼬리 지표 실험과 판정. results/ext/ |
 | [src/product.py](src/product.py) | 최종 산출물의 구성, 영역 요약, 발행 전 검사 |
 | [tests/](tests/) | 혼합 가중 검증, 결측 발행 차단, 발행 전 검사, 재표집 방식, 설정 읽기의 회귀 시험 |
@@ -327,6 +328,7 @@ $PY final_synthesis/src/03_analyze.py         # 집계와 판정 (약 10분). �
 $PY final_synthesis/src/03b_raw.py            # 원시 대 보정 비교 (약 15초)
 $PY final_synthesis/src/02c_acc.py            # ACC·10–90% 적중률 격자 성분 (약 1분)
 $PY final_synthesis/src/03c_acc.py            # ACC·적중률 집계 (약 1분)
+$PY final_synthesis/src/03d_verif.py          # RMSE·평균 오차·MSSS·ROC-AUC 집계 (약 30초)
 $PY final_synthesis/src/10_ext_run.py         # 확장 기법 실험 (약 9분)
 $PY final_synthesis/src/11_ext_analyze.py     # 확장 기법 판정 (약 5분)
 $PY final_synthesis/src/04_figures.py
