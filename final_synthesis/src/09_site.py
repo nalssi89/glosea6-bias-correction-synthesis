@@ -20,6 +20,7 @@ REPO = "https://github.com/nalssi89/glosea6-bias-correction-synthesis"; BRANCH =
 DOCS = {  # 원본 경로: (사이트 경로, 메뉴 이름)
     "REPORT.md": ("index.html", "종합 문서"),
     "M1_REPORT.md": ("docs/m1_report.html", "M1 방법·검증 보고서"),
+    "docs/bias_correction_rethink.md": ("docs/bias_correction_rethink.html", "편의보정 재검토"),
     "final_synthesis/README.md": ("docs/final_synthesis.html", "종합 검증 보고서"),
     "docs/implementation_plan.md": ("docs/implementation_plan.html", "구현계획서 v4.6"),
     "claude/reports/final_report.md": ("docs/claude_report.html", "Claude 구현 보고서"),
